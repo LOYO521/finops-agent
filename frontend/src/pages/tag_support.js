@@ -33,13 +33,21 @@ async function loadData() {
   return cache;
 }
 
-function apiChips(apis) {
+function apiChips(apis, cls) {
   if (!apis || !apis.length) return el("span", { className: "muted", text: "-" });
   return el(
     "span",
     { className: "chip-row" },
-    apis.map((a) => el("span", { className: "chip ok mono", text: a })),
+    apis.map((a) => el("span", { className: `chip ${cls || "ok"} mono`, text: a })),
   );
+}
+
+function queryChips(row) {
+  return apiChips(row.query_apis, "ok");
+}
+
+function writeChips(row) {
+  return apiChips(row.write_apis, "warn");
 }
 
 function codeCell(row) {
@@ -92,7 +100,8 @@ function renderTable(rows) {
       { key: "code", label: "产品 / 商品 code", render: (r) => codeCell(r) },
       { key: "name", label: "产品中文名", render: (r) => cnCell(r) },
       { key: "bill_detail", label: "分账粒度", render: (r) => billDetailCell(r) },
-      { key: "std_apis", label: "标准标签 API", render: (r) => apiChips(r.std_apis) },
+      { key: "query_apis", label: "① 查询 API（按 ARN）", render: (r) => queryChips(r) },
+      { key: "write_apis", label: "② 修改 API", render: (r) => writeChips(r) },
       { key: "legacy_apis", label: "旧式标签 API", render: (r) => apiChips(r.legacy_apis) },
     ],
     rows,
@@ -199,7 +208,9 @@ export async function render(container) {
     el(
       "ul",
       { className: "list" },
-      el("li", { text: "「标签 API」= 产品是否提供 TagResources / UntagResources / ListTagResources 等打标接口。✅ 支持 = 能打标签；❌ 不支持 = 该产品没有标签能力。" }),
+      el("li", { text: "调用顺序：① 先用「查询 API」按 ARN 查出资源 ID 与已有标签（ListTagResources / DescribeTags 等）；② 再调「修改 API」打标或解标（TagResources / UntagResources）。" }),
+      el("li", { text: "① 查询 API（绿色）= 只读，按 ARN 过滤；② 修改 API（橙色）= 写操作，需传资源 ID。" }),
+      el("li", { text: "「标签 API」= 产品是否提供打标接口。✅ 支持 = 能打标签；❌ 不支持 = 该产品没有标签能力。" }),
       el("li", { text: "「标签分账」两种模式：实例型 = 按实例粒度默认分账（ECS/SLB/EIP/RDS 等）；分拆型 = 出账粒度粗于资源粒度，官方按资源自动拆分（如 OSS 拆到 bucket）。" }),
       el("li", { text: "⚠️ 本表只收录了「有标签 API」与「官方分拆清单」两类，因此不含「两项都不支持」的产品（如域名、云监控按量项）。未见某个产品名 ≠ 一定不支持，请先按 code 搜索确认。" }),
       el("li", { text: notes.limitation || "TAG_BILL_SUPPORT 能力位属运行时数据，需 ListSupportResourceTypes 权限查询。" }),

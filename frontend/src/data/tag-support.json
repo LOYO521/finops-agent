@@ -37,7 +37,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "agentloop",
@@ -53,7 +60,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "alb",
@@ -72,7 +86,16 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UnTagResources"
+   ]
   },
   {
    "code": "alidns",
@@ -90,7 +113,15 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "DescribeTags"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "alikafka",
@@ -106,7 +137,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "apig",
@@ -122,7 +160,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "appstream-center",
@@ -138,7 +183,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "arms",
@@ -153,7 +205,12 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "baas",
@@ -169,7 +226,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "bpstudio",
@@ -183,7 +247,11 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": []
   },
   {
    "code": "bssopenapi",
@@ -198,7 +266,12 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "cas",
@@ -216,7 +289,15 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "ListTagKeys"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "cassandra",
@@ -232,7 +313,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UnTagResources"
+   ]
   },
   {
    "code": "cbn",
@@ -248,7 +336,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "cddc",
@@ -264,7 +359,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "cdn",
@@ -280,7 +382,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "clickhouse",
@@ -296,7 +405,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "cloudapi",
@@ -312,7 +428,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "cloudphone",
@@ -331,7 +454,16 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "cloudsso",
@@ -347,7 +479,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "cms",
@@ -363,7 +502,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "composer",
@@ -379,7 +525,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "computenest",
@@ -398,7 +551,16 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UnTagResources"
+   ]
   },
   {
    "code": "computenestsupplier",
@@ -417,7 +579,16 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UnTagResources"
+   ]
   },
   {
    "code": "config",
@@ -433,7 +604,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "cr",
@@ -449,7 +627,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "cs",
@@ -465,7 +650,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "ddosbgp",
@@ -483,7 +675,15 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "ListTagKeys"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "dds",
@@ -501,7 +701,15 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "DescribeTags"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "dlfnext",
@@ -515,7 +723,11 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": [
+    "UntagResources"
+   ]
   },
   {
    "code": "drds",
@@ -531,7 +743,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "dts",
@@ -550,7 +769,16 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "DescribeTagKeys",
+    "DescribeTagValues"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "dysmsapi",
@@ -566,7 +794,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "eais",
@@ -582,7 +817,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "ebs",
@@ -598,7 +840,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "ecd",
@@ -614,7 +863,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "eci",
@@ -630,7 +886,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "ecs",
@@ -646,7 +909,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "edas",
@@ -662,7 +932,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "eds-aic",
@@ -678,7 +955,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "eflo-cnp",
@@ -694,7 +978,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "eflo-controller",
@@ -710,7 +1001,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "ehpc",
@@ -726,7 +1024,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UnTagResources"
+   ]
   },
   {
    "code": "ehpcinstant",
@@ -742,7 +1047,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UnTagResources"
+   ]
   },
   {
    "code": "eipanycast",
@@ -758,7 +1070,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "elasticsearch",
@@ -774,7 +1093,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "emr",
@@ -790,7 +1116,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "ens",
@@ -806,7 +1139,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "epg",
@@ -822,7 +1162,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "esa",
@@ -838,7 +1185,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "ess",
@@ -857,7 +1211,16 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "expressconnectrouter",
@@ -873,7 +1236,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "fc",
@@ -889,7 +1259,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "foasconsole",
@@ -905,7 +1282,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "ga",
@@ -921,7 +1305,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "gpdb",
@@ -939,7 +1330,15 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "DescribeTags"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "gwlb",
@@ -955,7 +1354,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "hbase",
@@ -971,7 +1377,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UnTagResources"
+   ]
   },
   {
    "code": "hitsdb",
@@ -987,7 +1400,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "hologram",
@@ -1004,7 +1424,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "DescribeTags"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "ims",
@@ -1020,7 +1447,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "kms",
@@ -1036,7 +1470,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "maxcompute",
@@ -1052,7 +1493,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "milvus",
@@ -1067,7 +1515,12 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": [
+    "TagResources",
+    "UnTagResources"
+   ]
   },
   {
    "code": "mse",
@@ -1083,7 +1536,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "nas",
@@ -1099,7 +1559,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "nlb",
@@ -1115,7 +1582,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "ons",
@@ -1131,7 +1605,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "onsmqtt",
@@ -1147,7 +1628,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "oos",
@@ -1166,7 +1654,16 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "opensearch",
@@ -1182,7 +1679,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "outboundbot",
@@ -1198,7 +1702,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "pai-dlc",
@@ -1213,7 +1724,12 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "paistudio",
@@ -1229,7 +1745,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "polardb",
@@ -1245,7 +1768,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "polardbx",
@@ -1263,7 +1793,15 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "DescribeTags"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "privatelink",
@@ -1279,7 +1817,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "pvtz",
@@ -1297,7 +1842,15 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "DescribeTags"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "r-kvstore",
@@ -1315,7 +1868,15 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "DescribeTags"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "ram",
@@ -1331,7 +1892,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "rds",
@@ -1349,7 +1917,15 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "DescribeTags"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "resourcedirectorymaster",
@@ -1368,7 +1944,16 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "resourcemanager",
@@ -1387,7 +1972,16 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "resourcesharing",
@@ -1403,7 +1997,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "rocketmq",
@@ -1419,7 +2020,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "ros",
@@ -1438,7 +2046,16 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "sae",
@@ -1454,7 +2071,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "searchengine",
@@ -1470,7 +2094,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "selectdb",
@@ -1485,7 +2116,12 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "servicemesh",
@@ -1501,7 +2137,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "sgw",
@@ -1517,7 +2160,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "slb",
@@ -1535,7 +2185,15 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "DescribeTags"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "sls",
@@ -1551,7 +2209,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "smc",
@@ -1567,7 +2232,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "starrocks",
@@ -1582,7 +2254,12 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": [
+    "TagResources",
+    "UnTagResources"
+   ]
   },
   {
    "code": "swas-open",
@@ -1598,7 +2275,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "tablestore",
@@ -1614,7 +2298,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "tag",
@@ -1633,7 +2324,16 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "vpc",
@@ -1652,7 +2352,16 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "DescribeTagKeys",
+    "DescribeTags"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UnTagResources"
+   ]
   },
   {
    "code": "vpcipam",
@@ -1668,7 +2377,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "vpcpeer",
@@ -1684,7 +2400,14 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UnTagResources"
+   ]
   },
   {
    "code": "waf-openapi",
@@ -1703,7 +2426,16 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "yundun-bastionhost",
@@ -1721,7 +2453,15 @@
    "tag_supported": true,
    "tag_level": "std",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagResources",
+    "ListTagKeys"
+   ],
+   "write_apis": [
+    "TagResources",
+    "UntagResources"
+   ]
   },
   {
    "code": "cbwp",
@@ -1734,7 +2474,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dbfs",
@@ -1749,7 +2491,12 @@
    "tag_supported": true,
    "tag_level": "legacy",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "write_apis": []
   },
   {
    "code": "dcdn",
@@ -1762,7 +2509,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "ddoscoo",
@@ -1776,7 +2525,11 @@
    "tag_supported": true,
    "tag_level": "legacy",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "DescribeTagKeys"
+   ],
+   "write_apis": []
   },
   {
    "code": "dypls_addedService_public_cn",
@@ -1789,7 +2542,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dypls_ecommerce_public_cn",
@@ -1802,7 +2557,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dypls_privateCall_public_cn",
@@ -1815,7 +2572,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dypls_privateNumber_public_cn",
@@ -1828,7 +2587,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dypls_privateSMS_public_cn",
@@ -1841,7 +2602,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dypls_smartlogistics_public_cn",
@@ -1854,7 +2617,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dypns_bioassay_public_cn",
@@ -1867,7 +2632,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dypns_omniVerify_public_cn",
@@ -1880,7 +2647,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dypns_smsverifyPro_public_cn",
@@ -1893,7 +2662,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dypns_verify",
@@ -1906,7 +2677,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dysms_card_public_cn",
@@ -1919,7 +2692,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dysms_intl",
@@ -1932,7 +2707,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dysms_operation",
@@ -1945,7 +2722,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dysms_system",
@@ -1958,7 +2737,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dyvms_obmccagent_public_cn",
@@ -1971,7 +2752,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dyvms_voiceCaptcha_public_cn",
@@ -1984,7 +2767,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dyvms_voiceData_public_cn",
@@ -1997,7 +2782,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dyvms_voiceDoubleCall_public_cn",
@@ -2010,7 +2797,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dyvms_voiceIvr_public_cn",
@@ -2023,7 +2812,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dyvms_voiceNotify_public_cn",
@@ -2036,7 +2827,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dyvms_voiceNumber_public_cn",
@@ -2049,7 +2842,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dyvms_voiceSip_public_cn",
@@ -2062,7 +2857,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "dyvms_voiceSmartcall_public_cn",
@@ -2075,7 +2872,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "live",
@@ -2088,7 +2887,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "newdysms_digital",
@@ -2101,7 +2902,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "oceanbasepro",
@@ -2115,7 +2918,11 @@
    "tag_supported": true,
    "tag_level": "legacy",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "DescribeTagValues"
+   ],
+   "write_apis": []
   },
   {
    "code": "oss",
@@ -2128,7 +2935,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "oss_deepcoldarchive_public_cn",
@@ -2141,7 +2950,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "resourcecenter",
@@ -2156,7 +2967,12 @@
    "tag_supported": true,
    "tag_level": "legacy",
    "bill_mode": "instance",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "write_apis": []
   },
   {
    "code": "snapshot",
@@ -2169,7 +2985,9 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   },
   {
    "code": "vod",
@@ -2182,7 +3000,13 @@
    "tag_supported": false,
    "tag_level": "none",
    "bill_mode": "split",
-   "bill_supported": true
+   "bill_supported": true,
+   "query_apis": [],
+   "write_apis": []
   }
- ]
+ ],
+ "api_legend": {
+  "query": "查询/读：ListTagResources / ListTagKeys / DescribeTags — 先按 ARN 查出资源与已有标签",
+  "write": "修改/写：TagResources（打标）/ UntagResources（解标）— 拿到资源 ID 后再调用"
+ }
 }
