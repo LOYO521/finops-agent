@@ -152,6 +152,8 @@ export async function render(container) {
     kpiCard({ label: "不支持标签", value: counts.tag_unsupported ?? "-" }),
     kpiCard({ label: "支持分账", value: counts.bill_supported ?? "-" }),
     kpiCard({ label: "其中分拆型", value: counts.bill_split ?? "-" }),
+    kpiCard({ label: "只查询无修改", value: counts.query_only ?? "-" }),
+    kpiCard({ label: "只修改无查询", value: counts.write_only ?? "-" }),
   );
 
   const filtered = { rows };
