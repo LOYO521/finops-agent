@@ -1,0 +1,1630 @@
+{
+ "generated": "2026-12-22",
+ "sources": {
+  "tag_api": "aliyun-cli v3.7.1 embedded OpenAPI canonical metadata (offline)",
+  "split_bill": "https://help.aliyun.com/zh/user-center/splitting-bill",
+  "names": "aliyun-cli v3.7.1 OpenAPI metadata 产品名 + 分账明细官方商品名"
+ },
+ "notes": {
+  "tag_api": "标准标签 API 三件套：TagResources / UntagResources / ListTagResources",
+  "split_bill": "分拆型：出账粒度粗于资源粒度，官方按资源粒度自动拆分（如 OSS region→bucket）",
+  "instance_level": "实例型（ECS/SLB/EIP/RDS 等）默认按实例分账，无需白名单；标签绑定并启用费用标签后即出现在账单明细",
+  "limitation": "TAG_BILL_SUPPORT 能力位属运行时数据，CLI 元数据不含；需 ListSupportResourceTypes + AliyunTagReadOnlyAccess"
+ },
+ "counts": {
+  "tag_api_products": 107,
+  "split_bill_products": 32,
+  "total_rows": 138
+ },
+ "products": [
+  {
+   "code": "adb",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "AnalyticDB MySQL"
+  },
+  {
+   "code": "agentloop",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "AgentLoop"
+  },
+  {
+   "code": "alb",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UnTagResources"
+   ],
+   "legacy_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "应用型负载均衡 ALB"
+  },
+  {
+   "code": "alidns",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "DescribeTags"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云解析 DNS"
+  },
+  {
+   "code": "alikafka",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "消息队列 Kafka"
+  },
+  {
+   "code": "apig",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云原生 API 网关"
+  },
+  {
+   "code": "appstream-center",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "App Stream"
+  },
+  {
+   "code": "arms",
+   "std_apis": [
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "应用实时监控服务 ARMS"
+  },
+  {
+   "code": "baas",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "区块链服务 BaaS"
+  },
+  {
+   "code": "bpstudio",
+   "std_apis": [
+    "ListTagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云架构设计工具 BPStudio"
+  },
+  {
+   "code": "bssopenapi",
+   "std_apis": [
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "费用与成本"
+  },
+  {
+   "code": "cas",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "ListTagKeys"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "SSL 证书"
+  },
+  {
+   "code": "cassandra",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UnTagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云数据库 Cassandra"
+  },
+  {
+   "code": "cbn",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云企业网 CEN"
+  },
+  {
+   "code": "cddc",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "ApsaraDB for MyBase"
+  },
+  {
+   "code": "cdn",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "域名",
+   "name": "CDN"
+  },
+  {
+   "code": "clickhouse",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云数据库 ClickHouse"
+  },
+  {
+   "code": "cloudapi",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "API 网关"
+  },
+  {
+   "code": "cloudphone",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "弹性云手机"
+  },
+  {
+   "code": "cloudsso",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云 SSO"
+  },
+  {
+   "code": "cms",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "Cloud Monitor"
+  },
+  {
+   "code": "composer",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "逻辑编排"
+  },
+  {
+   "code": "computenest",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UnTagResources"
+   ],
+   "legacy_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "计算巢"
+  },
+  {
+   "code": "computenestsupplier",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UnTagResources"
+   ],
+   "legacy_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "计算巢供应商"
+  },
+  {
+   "code": "config",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "配置审计"
+  },
+  {
+   "code": "cr",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "容器镜像服务"
+  },
+  {
+   "code": "cs",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "容器服务 Kubernetes"
+  },
+  {
+   "code": "ddosbgp",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "ListTagKeys"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "DDoS 原生防护"
+  },
+  {
+   "code": "dds",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "DescribeTags"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云数据库 MongoDB"
+  },
+  {
+   "code": "dlfnext",
+   "std_apis": [
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "数据湖构建 DLF"
+  },
+  {
+   "code": "drds",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "分布式关系型数据库 DRDS"
+  },
+  {
+   "code": "dts",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "DescribeTagKeys",
+    "DescribeTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "数据传输服务 DTS"
+  },
+  {
+   "code": "dysmsapi",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "短信服务"
+  },
+  {
+   "code": "eais",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "弹性加速计算实例 EAIS"
+  },
+  {
+   "code": "ebs",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "块存储 EBS"
+  },
+  {
+   "code": "ecd",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "无影云桌面"
+  },
+  {
+   "code": "eci",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "弹性容器实例 ECI"
+  },
+  {
+   "code": "ecs",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云服务器 ECS"
+  },
+  {
+   "code": "edas",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "企业级分布式应用服务 EDAS"
+  },
+  {
+   "code": "eds-aic",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "无影云电脑企业版"
+  },
+  {
+   "code": "eflo-cnp",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "E-Link 云网聚合"
+  },
+  {
+   "code": "eflo-controller",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "E-Link"
+  },
+  {
+   "code": "ehpc",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UnTagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "弹性高性能计算 EHPC"
+  },
+  {
+   "code": "ehpcinstant",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UnTagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "EHPC  instant"
+  },
+  {
+   "code": "eipanycast",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "任播弹性公网 IP"
+  },
+  {
+   "code": "elasticsearch",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "Elasticsearch"
+  },
+  {
+   "code": "emr",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "E-MapReduce"
+  },
+  {
+   "code": "ens",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "边缘节点服务 ENS"
+  },
+  {
+   "code": "epg",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "ELP"
+  },
+  {
+   "code": "esa",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "边缘安全加速 ESA"
+  },
+  {
+   "code": "ess",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "弹性伸缩 ESS"
+  },
+  {
+   "code": "expressconnectrouter",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "高速通道 ECR"
+  },
+  {
+   "code": "fc",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "函数计算 FC"
+  },
+  {
+   "code": "foasconsole",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "实时计算 Flink 控制台"
+  },
+  {
+   "code": "ga",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "全球加速 GA"
+  },
+  {
+   "code": "gpdb",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "DescribeTags"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "AnalyticDB PostgreSQL"
+  },
+  {
+   "code": "gwlb",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "网关型负载均衡"
+  },
+  {
+   "code": "hbase",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UnTagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云数据库 HBase"
+  },
+  {
+   "code": "hitsdb",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "Lindorm"
+  },
+  {
+   "code": "hologram",
+   "std_apis": [
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "DescribeTags"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "Hologres"
+  },
+  {
+   "code": "ims",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "身份管理服务 IMS"
+  },
+  {
+   "code": "kms",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "密钥管理服务 KMS"
+  },
+  {
+   "code": "maxcompute",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "MaxCompute"
+  },
+  {
+   "code": "milvus",
+   "std_apis": [
+    "TagResources",
+    "UnTagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "向量检索 Milvus"
+  },
+  {
+   "code": "mse",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "微服务引擎 MSE"
+  },
+  {
+   "code": "nas",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "文件存储 NAS"
+  },
+  {
+   "code": "nlb",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "网络型负载均衡 NLB"
+  },
+  {
+   "code": "ons",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "消息队列 RocketMQ"
+  },
+  {
+   "code": "onsmqtt",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "消息队列 MQTT"
+  },
+  {
+   "code": "oos",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "运维编排 OOS"
+  },
+  {
+   "code": "opensearch",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "Open Search"
+  },
+  {
+   "code": "outboundbot",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "智能外呼机器人"
+  },
+  {
+   "code": "pai-dlc",
+   "std_apis": [
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "PAI-DLC"
+  },
+  {
+   "code": "paistudio",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "PAI Studio"
+  },
+  {
+   "code": "polardb",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云数据库 PolarDB"
+  },
+  {
+   "code": "polardbx",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "DescribeTags"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "PolarDB-X"
+  },
+  {
+   "code": "privatelink",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "私网连接"
+  },
+  {
+   "code": "pvtz",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "DescribeTags"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云解析 PrivateZone"
+  },
+  {
+   "code": "r-kvstore",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "DescribeTags"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云数据库 Tair（兼容 Redis）"
+  },
+  {
+   "code": "ram",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "访问控制 RAM"
+  },
+  {
+   "code": "rds",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "DescribeTags"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云数据库 RDS"
+  },
+  {
+   "code": "resourcedirectorymaster",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "资源目录"
+  },
+  {
+   "code": "resourcemanager",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "资源管理"
+  },
+  {
+   "code": "resourcesharing",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "资源共享"
+  },
+  {
+   "code": "rocketmq",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "消息队列 RocketMQ"
+  },
+  {
+   "code": "ros",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "资源编排 ROS"
+  },
+  {
+   "code": "sae",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "SAE"
+  },
+  {
+   "code": "searchengine",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "智能开放搜索"
+  },
+  {
+   "code": "selectdb",
+   "std_apis": [
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云数据库 SelectDB"
+  },
+  {
+   "code": "servicemesh",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "服务网格 ASM"
+  },
+  {
+   "code": "sgw",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云存储网关"
+  },
+  {
+   "code": "slb",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "DescribeTags"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "负载均衡 SLB"
+  },
+  {
+   "code": "sls",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "日志服务 SLS"
+  },
+  {
+   "code": "smc",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "服务器迁移中心 SMC"
+  },
+  {
+   "code": "starrocks",
+   "std_apis": [
+    "TagResources",
+    "UnTagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云数据库 StarRocks"
+  },
+  {
+   "code": "swas-open",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "轻量应用服务器"
+  },
+  {
+   "code": "tablestore",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "表格存储 Tablestore"
+  },
+  {
+   "code": "tag",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "标签服务 Tag"
+  },
+  {
+   "code": "vpc",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UnTagResources"
+   ],
+   "legacy_apis": [
+    "DescribeTagKeys",
+    "DescribeTags"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "专有网络 VPC"
+  },
+  {
+   "code": "vpcipam",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "VPC IPAM"
+  },
+  {
+   "code": "vpcpeer",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UnTagResources"
+   ],
+   "legacy_apis": [],
+   "split_bill": false,
+   "split_item": "",
+   "name": "VPC 对等连接"
+  },
+  {
+   "code": "waf-openapi",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "Web 应用防火墙"
+  },
+  {
+   "code": "yundun-bastionhost",
+   "std_apis": [
+    "ListTagResources",
+    "TagResources",
+    "UntagResources"
+   ],
+   "legacy_apis": [
+    "ListTagKeys"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "堡垒机"
+  },
+  {
+   "code": "cbwp",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "弹性公网IP",
+   "split_name": "共享带宽（后付费）",
+   "name": "共享带宽（后付费）"
+  },
+  {
+   "code": "dbfs",
+   "std_apis": [],
+   "legacy_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "数据库文件存储 DBFS"
+  },
+  {
+   "code": "dcdn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "域名",
+   "split_name": "全站加速",
+   "name": "全站加速"
+  },
+  {
+   "code": "ddoscoo",
+   "std_apis": [],
+   "legacy_apis": [
+    "DescribeTagKeys"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "DDoS 高防"
+  },
+  {
+   "code": "dypls_addedService_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "隐私号号池",
+   "split_name": "隐私号增值服务",
+   "name": "隐私号增值服务"
+  },
+  {
+   "code": "dypls_ecommerce_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "隐私号号池",
+   "split_name": "电商AXN分机号",
+   "name": "电商AXN分机号"
+  },
+  {
+   "code": "dypls_privateCall_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "隐私号号池",
+   "split_name": "隐私号通话",
+   "name": "隐私号通话"
+  },
+  {
+   "code": "dypls_privateNumber_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "隐私号号池",
+   "split_name": "隐私号号码",
+   "name": "隐私号号码"
+  },
+  {
+   "code": "dypls_privateSMS_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "隐私号号池",
+   "split_name": "隐私号短信",
+   "name": "隐私号短信"
+  },
+  {
+   "code": "dypls_smartlogistics_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "隐私号号池",
+   "split_name": "电商智能隐私通讯",
+   "name": "电商智能隐私通讯"
+  },
+  {
+   "code": "dypns_bioassay_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "认证方案",
+   "split_name": "活体认证",
+   "name": "活体认证"
+  },
+  {
+   "code": "dypns_omniVerify_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "认证方案",
+   "split_name": "融合认证",
+   "name": "融合认证"
+  },
+  {
+   "code": "dypns_smsverifyPro_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "认证方案",
+   "split_name": "短信认证",
+   "name": "短信认证"
+  },
+  {
+   "code": "dypns_verify",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "认证方案",
+   "split_name": "号码认证",
+   "name": "号码认证"
+  },
+  {
+   "code": "dysms_card_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "短信模板",
+   "split_name": "卡片短信",
+   "name": "卡片短信"
+  },
+  {
+   "code": "dysms_intl",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "短信模板",
+   "split_name": "国际短信",
+   "name": "国际短信"
+  },
+  {
+   "code": "dysms_operation",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "短信模板",
+   "split_name": "推广短信",
+   "name": "推广短信"
+  },
+  {
+   "code": "dysms_system",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "短信模板",
+   "split_name": "系统短信",
+   "name": "系统短信"
+  },
+  {
+   "code": "dyvms_obmccagent_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "语音号码",
+   "split_name": "行业云联络中心",
+   "name": "行业云联络中心"
+  },
+  {
+   "code": "dyvms_voiceCaptcha_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "语音号码",
+   "split_name": "语音验证码",
+   "name": "语音验证码"
+  },
+  {
+   "code": "dyvms_voiceData_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "语音号码",
+   "split_name": "数据语音",
+   "name": "数据语音"
+  },
+  {
+   "code": "dyvms_voiceDoubleCall_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "语音号码",
+   "split_name": "语音双呼",
+   "name": "语音双呼"
+  },
+  {
+   "code": "dyvms_voiceIvr_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "语音号码",
+   "split_name": "语音IVR",
+   "name": "语音IVR"
+  },
+  {
+   "code": "dyvms_voiceNotify_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "语音号码",
+   "split_name": "语音通知",
+   "name": "语音通知"
+  },
+  {
+   "code": "dyvms_voiceNumber_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "语音号码",
+   "split_name": "语音号码",
+   "name": "语音号码"
+  },
+  {
+   "code": "dyvms_voiceSip_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "语音号码",
+   "split_name": "语音SIP",
+   "name": "语音SIP"
+  },
+  {
+   "code": "dyvms_voiceSmartcall_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "语音号码",
+   "split_name": "智能语音机器人",
+   "name": "智能语音机器人"
+  },
+  {
+   "code": "live",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "域名",
+   "split_name": "视频直播",
+   "name": "视频直播"
+  },
+  {
+   "code": "newdysms_digital",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "短信模板",
+   "split_name": "数字短信",
+   "name": "数字短信"
+  },
+  {
+   "code": "oceanbasepro",
+   "std_apis": [],
+   "legacy_apis": [
+    "DescribeTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "云数据库 OceanBase"
+  },
+  {
+   "code": "oss",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "bucket",
+   "split_name": "对象存储OSS",
+   "name": "对象存储OSS"
+  },
+  {
+   "code": "oss_deepcoldarchive_public_cn",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "bucket",
+   "split_name": "对象存储 OSS 深度冷归档存储容量",
+   "name": "对象存储 OSS 深度冷归档存储容量"
+  },
+  {
+   "code": "resourcecenter",
+   "std_apis": [],
+   "legacy_apis": [
+    "ListTagKeys",
+    "ListTagValues"
+   ],
+   "split_bill": false,
+   "split_item": "",
+   "name": "资源中心"
+  },
+  {
+   "code": "snapshot",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "云服务器ECS的资源实例ID",
+   "split_name": "快照",
+   "name": "快照"
+  },
+  {
+   "code": "vod",
+   "std_apis": [],
+   "legacy_apis": [],
+   "split_bill": true,
+   "split_item": "域名",
+   "split_name": "视频点播",
+   "name": "视频点播"
+  }
+ ]
+}

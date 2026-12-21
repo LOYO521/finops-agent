@@ -88,6 +88,8 @@ services:
       NEO4J_PASSWORD: ${NEO4J_PASSWORD:-}
     volumes:
       - finops_data:/data
+      # 前端静态资源直挂宿主机目录：改 frontend/ 无需重建镜像、重启容器即生效
+      - ./frontend:/app/frontend:ro
     ports:
       # 宿主机端口可用 API_HOST_PORT 覆盖（默认 8000；Windows 下 8000 被系统占用时改 18000）
       - "${API_HOST_PORT:-127.0.0.1:8010}:8000"
