@@ -1,0 +1,33 @@
+# 闲置资源判定规则（由 infrastructure/config/yaml_idle_rules.py 读取，domain/resource/idle.py 评估）
+# field 取自 resources.metrics JSON；op 支持 >= > <= < == !=
+rules:
+  - id: ecs_stopped
+    resource_type: ecs
+    field: stopped_days
+    op: ">="
+    value: 7
+    reason: "ECS 停机超过 7 天"
+  - id: ecs_low_cpu
+    resource_type: ecs
+    field: cpu_avg_pct
+    op: "<"
+    value: 5
+    reason: "近 7 天 CPU 均值低于 5%"
+  - id: rds_idle
+    resource_type: rds
+    field: connections_avg
+    op: "<"
+    value: 1
+    reason: "RDS 平均连接数低于 1"
+  - id: eip_unbound
+    resource_type: eip
+    field: bound
+    op: "=="
+    value: false
+    reason: "EIP 未绑定任何资源"
+  - id: oss_low_access
+    resource_type: oss
+    field: requests_7d
+    op: "<"
+    value: 100
+    reason: "OSS 近 7 天请求数低于 100"

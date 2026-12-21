@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FinOps Agent · 阿里云成本看板</title>
+    <link rel="stylesheet" href="./src/styles/global.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <a class="brand" href="#/">
+          <span class="brand-mark">F</span>
+          <span>
+            <strong>FinOps Agent</strong>
+            <small>阿里云成本分析</small>
+          </span>
+        </a>
+        <nav class="nav" id="nav">
+          <a href="#/" data-route="/">总览</a>
+          <a href="#/bills" data-route="/bills">账单</a>
+          <a href="#/cost-centers" data-route="/cost-centers">成本中心</a>
+          <a href="#/resources" data-route="/resources">资源标签</a>
+          <a href="#/allocation" data-route="/allocation">标签分账</a>
+          <a href="#/analysis" data-route="/analysis">Agent 分析</a>
+          <a href="#/knowledge" data-route="/knowledge">知识库</a>
+          <a href="#/graph" data-route="/graph">知识图谱</a>
+          <a href="#/insights" data-route="/insights">技术透视</a>
+          <a href="#/monitoring" data-route="/monitoring">系统监控</a>
+        </nav>
+        <div class="sidebar-foot">
+          <div class="health" id="health">
+            <span class="dot" data-dep="sqlite"></span>SQLite
+            <span class="dot" data-dep="milvus"></span>Milvus
+            <span class="dot" data-dep="llm"></span>LLM
+          </div>
+          <p class="muted small">只读分析 · 金额来自 Skills 工具返回</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1 id="page-title">总览</h1>
+            <p class="muted small" id="page-subtitle">成本 KPI、趋势与 Top 产品</p>
+          </div>
+          <details class="settings">
+            <summary>连接设置</summary>
+            <form id="settings-form" class="settings-panel">
+              <label>
+                API Base
+                <input id="api-base" placeholder="/api/v1" autocomplete="off" />
+              </label>
+              <label>
+                API Key
+                <input id="api-key" type="password" placeholder="X-API-Key" autocomplete="off" />
+              </label>
+              <button type="submit" class="btn primary">保存并刷新</button>
+              <p class="muted small">仅保存在浏览器 localStorage，不会上传。</p>
+            </form>
+          </details>
+        </header>
+        <section id="view" class="view" aria-live="polite"></section>
+      </main>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

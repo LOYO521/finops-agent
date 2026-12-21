@@ -1,0 +1,95 @@
+"""标签分账用例：归集账单成本并按需持久化分账结果。"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+
+from finops.application.common import not_synced_409, parse_period_or_422
+from finops.domain.billing.ports import BillingRepositoryPort
+from finops.domain.billing.tags import apply_resource_tags
+from finops.domain.resource.ports import ResourceRepositoryPort
+from finops.domain.shared.errors import DomainError
+from finops.domain.tagging.ports import TagAllocationRepositoryPort
+from finops.domain.tagging.services import CostAllocator, discover_tag_keys
+from finops.schemas.tags import (
+    AllocationItemOut,
+    AllocationOut,
+    TagKeyStatOut,
+    UnallocatedItemOut,
+)
+
+
+class TagAllocationService:
+    """分账应用服务。"""
+
+    def __init__(
+        self,
+        billing_repository: BillingRepositoryPort,
+        allocation_repository: TagAllocationRepositoryPort,
+        resource_repository: ResourceRepositoryPort | None = None,
+    ) -> None:
+        self._billing = billing_repository
+        self._allocations = allocation_repository
+        self._resources = resource_repository
+
+    def _resource_tags(self) -> dict[str, dict[str, str]]:
+        if self._resources is None:
+            return {}
+        return {row.resource_id: dict(row.tags or {}) for row in self._resources.iter_all()}
+
+    def allocate(
+        self,
+        period: str,
+        tag_key: str,
+        mapping: Mapping[str, str] | None = None,
+        *,
+        persist: bool,
+    ) -> AllocationOut:
+        month = parse_period_or_422(period)
+        records = self._billing.fetch_range(month.bounds())
+        resource_tags = self._resource_tags()
+        enriched = apply_resource_tags(records, resource_tags)
+        try:
+            allocation = CostAllocator.allocate(month, tag_key, enriched, mapping)
+        except DomainError as exc:
+            raise not_synced_409(period) from exc
+        if persist:
+            self._allocations.replace(allocation)
+        return AllocationOut(
+            period=period,
+            tag_key=tag_key,
+            items=[
+                AllocationItemOut(
+                    tag_value=item.tag_value,
+                    business_unit=item.business_unit,
+                    cost=item.cost.render(),
+                    share=item.share.render(),
+                )
+                for item in allocation.items
+            ],
+            unallocated_cost=allocation.unallocated.render(),
+            total=allocation.total.render(),
+            available_keys=[
+                TagKeyStatOut(
+                    tag_key=stat.tag_key,
+                    covered_cost=stat.covered_cost.render(),
+                    coverage=stat.coverage.render(),
+                    value_count=stat.value_count,
+                )
+                for stat in discover_tag_keys(enriched)
+            ],
+            unallocated_items=[
+                UnallocatedItemOut(
+                    product_code=item.product_code,
+                    product_name=item.product_name,
+                    product_category=item.product_category,
+                    instance_id=item.instance_id,
+                    cost=item.cost.render(),
+                    share=item.share.render(),
+                    in_snapshot=bool(
+                        item.instance_id and item.instance_id in resource_tags
+                    ),
+                )
+                for item in allocation.unallocated_items
+            ],
+        )

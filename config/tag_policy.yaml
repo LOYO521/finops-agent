@@ -1,0 +1,9 @@
+# 资源标签合规策略（infrastructure/config/yaml_tag_policy.py 读取，domain/resource/tags.py 评估）
+# 必打标签（标签标准）：AppCode / AppName / BU / CostCenter / Environment
+# required: 必填标签键映射；allowed_values 非空时校验取值白名单，{} 表示只要求存在且非空
+required:
+  AppCode: {}
+  AppName: {}
+  BU: {}
+  CostCenter: {}
+  Environment: {}
