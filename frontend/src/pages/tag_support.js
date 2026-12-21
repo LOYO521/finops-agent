@@ -15,6 +15,7 @@ import { el, panel } from "../components/dom.js";
 import { kpiCard } from "../components/kpi.js";
 import { emptyState, errorState, loadingState } from "../components/state.js";
 import { dataTable } from "../components/table.js";
+import { openApiDoc } from "../components/api_doc_modal.js";
 
 export const meta = {
   title: "标签支持度",
@@ -33,18 +34,21 @@ async function loadData() {
   return cache;
 }
 
-function apiChip(api, cls, url) {
-  if (url) {
-    return el("a", {
-      className: `chip ${cls || "ok"} mono`,
-      href: url,
-      target: "_blank",
-      rel: "noopener noreferrer",
-      title: `${api} 接口文档 ↗`,
-      text: api,
-    });
-  }
-  return el("span", { className: `chip ${cls || "ok"} mono`, text: api });
+function apiChip(api, cls, url, row) {
+  if (!url) return el("span", { className: `chip ${cls || "ok"} mono`, text: api });
+  return el("button", {
+    className: `chip ${cls || "ok"} mono`,
+    type: "button",
+    title: `查看 ${api} 接口文档`,
+    text: api,
+    onClick: () =>
+      openApiDoc({
+        api,
+        product: row ? row.code : "",
+        productName: row ? row.name : "",
+        docUrl: url,
+      }),
+  });
 }
 
 function apiChips(apis, cls, row) {
@@ -53,7 +57,7 @@ function apiChips(apis, cls, row) {
   return el(
     "span",
     { className: "chip-row" },
-    apis.map((a) => apiChip(a, cls, docs[a])),
+    apis.map((a) => apiChip(a, cls, docs[a], row)),
   );
 }
 

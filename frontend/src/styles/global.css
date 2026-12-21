@@ -391,8 +391,11 @@ textarea:focus {
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 12px;
+  font-family: inherit;
+  line-height: 1.5;
   color: #374151;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .chip:hover {
@@ -1250,4 +1253,62 @@ th.num {
   .mini-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── API 文档预览弹层 ───────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  width: min(760px, 100%);
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-body {
+  padding: 14px 16px;
+  overflow: auto;
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.modal-body h4 {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
+.doc-snippet {
+  margin: 0;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+  line-height: 1.7;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
