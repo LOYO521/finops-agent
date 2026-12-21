@@ -26,11 +26,16 @@ def _rrf(rank: int, k: int = RRF_K) -> float:
 # 实体识别：资源实例 ID（i-xxx）、成本中心（纯数字 4-6 位）、账期（YYYY-MM）
 RESOURCE_ID_RE = re.compile(r"\bi-[0-9a-z]{8,}\b")
 COST_CENTER_RE = re.compile(r"成本中心\s*[:：]?\s*(\d{3,6})")
-PERIOD_RE = re.compile(r"\b(20\d{2})[-/年](\d{1,2})月?\b")
+# 注意：尾部不能用 \b —— 「2026年12月成本」中「月」与「成」都是词字符，
+# 中间没有边界，\b 会让整条正则匹配失败；改用 (?![0-9]) 排除更长数字串。
+PERIOD_RE = re.compile(r"(20\d{2})[-/年](\d{1,2})月?(?![0-9])")
 # 未打标意图：覆盖「未打标 / 没有标签 / 没打标签 / 无标签」等问法
 UNTAGGED_RE = re.compile(r"(未打标|没有?打?标签|没打标|未配置标签|缺少标签|无标签)")
 # 标签键值：AppCode=FDE / AppCode 是 FDE
-TAG_KV_RE = re.compile(r"([A-Za-z][A-Za-z0-9_:]{1,24})\s*(?:=|是|为)\s*([A-Za-z0-9_:\u4e00-\u9fa5.\-]{1,40})")
+TAG_KV_RE = re.compile(
+    r"([A-Za-z][A-Za-z0-9_:]{1,24})\s*(?:=|是|为)\s*"
+    r"([A-Za-z0-9_:\u4e00-\u9fa5.\-]{1,40})"
+)
 
 
 def extract_entities(query: str) -> dict[str, Any]:
@@ -110,7 +115,8 @@ class GraphRetriever:
                 elif resources:
                     text = (
                         f"当前 {resources} 个云资源全部已打标，没有未打标资源；"
-                        f"另有 {billing_items} 个账单计费项（BillingItem）不打标，属于分账粒度而非标签治理问题。"
+                        f"另有 {billing_items} 个账单计费项（BillingItem）不打标，"
+                        f"属于分账粒度而非标签治理问题。"
                     )
                 else:
                     text = ""
@@ -131,7 +137,10 @@ class GraphRetriever:
                 )
                 for index, row in enumerate(rows[:top_k], start=1):
                     hits.append({
-                        "chunk_id": f"graph:tag:{entities['tag_key']}:{entities['tag_value']}:{row.get('resource')}",
+                        "chunk_id": (
+                            f"graph:tag:{entities['tag_key']}:"
+                            f"{entities['tag_value']}:{row.get('resource')}"
+                        ),
                         "score": _rrf(index),
                         "source": "graph/tag_resources",
                         "title": f"图谱 · 标签 {entities['tag_key']}={entities['tag_value']}",
@@ -153,7 +162,10 @@ class GraphRetriever:
                         f"分账 ¥{float(row.get('cost') or 0):.2f}（标签 {row.get('tag_key')}）。"
                     )
                     hits.append({
-                        "chunk_id": f"graph:cost_center:{row.get('cost_center')}:{row.get('period')}",
+                        "chunk_id": (
+                            f"graph:cost_center:{row.get('cost_center')}:"
+                            f"{row.get('period')}"
+                        ),
                         "score": _rrf(index),
                         "source": "graph/cost_center_allocation",
                         "title": f"图谱 · 成本中心 {row.get('cost_center')} 分账",

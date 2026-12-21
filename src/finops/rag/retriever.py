@@ -66,7 +66,11 @@ async def _run(query: str, top_k: int) -> tuple[dict[str, Any], list[dict[str, A
         }
         for hit in hits
     ]
-    fused = fuse_rrf(vector_ranked, graph_hits, top_k=recall_limit * 2) if (vector_ranked and graph_hits) else []
+    fused = (
+        fuse_rrf(vector_ranked, graph_hits, top_k=recall_limit * 2)
+        if (vector_ranked and graph_hits)
+        else []
+    )
     # 没图谱命中就沿用向量顺序，避免无谓的重排扰动
     ordered = fused if fused else vector_ranked
 
