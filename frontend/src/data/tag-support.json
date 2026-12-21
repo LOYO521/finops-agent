@@ -20,7 +20,25 @@
   "bill_supported": 138,
   "bill_split": 32,
   "bill_instance": 106,
-  "bill_unsupported": 0
+  "bill_unsupported": 0,
+  "query_only": 5,
+  "write_only": 7,
+  "query_only_codes": [
+   "bpstudio",
+   "dbfs",
+   "ddoscoo",
+   "oceanbasepro",
+   "resourcecenter"
+  ],
+  "write_only_codes": [
+   "arms",
+   "bssopenapi",
+   "dlfnext",
+   "milvus",
+   "pai-dlc",
+   "selectdb",
+   "starrocks"
+  ]
  },
  "products": [
   {

@@ -116,6 +116,8 @@ function filterRows(rows, keyword, mode) {
   if (mode === "bill_yes") out = out.filter((r) => r.bill_supported);
   if (mode === "bill_no") out = out.filter((r) => !r.bill_supported);
   if (mode === "split") out = out.filter((r) => r.bill_mode === "split");
+  if (mode === "query_only") out = out.filter((r) => (r.query_apis || []).length && !(r.write_apis || []).length);
+  if (mode === "write_only") out = out.filter((r) => (r.write_apis || []).length && !(r.query_apis || []).length);
 
   const kw = keyword.trim().toLowerCase();
   if (!kw) return out;
@@ -177,6 +179,8 @@ export async function render(container) {
     { id: "bill_yes", label: "✅ 支持分账" },
     { id: "bill_no", label: "❌ 不支持分账" },
     { id: "split", label: "分拆型" },
+    { id: "query_only", label: "只查询无修改" },
+    { id: "write_only", label: "只修改无查询" },
   ];
 
   const modeButtons = modes.map((m) =>
@@ -187,7 +191,7 @@ export async function render(container) {
       onClick: () => {
         currentMode = m.id;
         for (const b of modeButtons) b.classList.remove("active");
-        modeButtons.find((b) => b.textContent === m.label).classList.add("ok");
+        modeButtons.find((b) => b.textContent === m.label).classList.add("active");
         redraw(searchInput.value);
       },
     }),
@@ -211,6 +215,7 @@ export async function render(container) {
       el("li", { text: "调用顺序：① 先用「查询 API」按 ARN 查出资源 ID 与已有标签（ListTagResources / DescribeTags 等）；② 再调「修改 API」打标或解标（TagResources / UntagResources）。" }),
       el("li", { text: "① 查询 API（绿色）= 只读，按 ARN 过滤；② 修改 API（橙色）= 写操作，需传资源 ID。" }),
       el("li", { text: "「标签 API」= 产品是否提供打标接口。✅ 支持 = 能打标签；❌ 不支持 = 该产品没有标签能力。" }),
+      el("li", { text: "⚠️ 「只查询无修改」：能查标签但改不了（如 bpstudio / dbfs / ddoscoo / oceanbasepro / resourcecenter，多为旧式 DescribeTagKeys 这类接口）。「只修改无查询」：只能凭资源 ID 直接打标、没法按 ARN 先查（arms / bssopenapi / dlfnext / milvus / pai-dlc / selectdb / starrocks），不适合「先查后改」自动化。" }),
       el("li", { text: "「标签分账」两种模式：实例型 = 按实例粒度默认分账（ECS/SLB/EIP/RDS 等）；分拆型 = 出账粒度粗于资源粒度，官方按资源自动拆分（如 OSS 拆到 bucket）。" }),
       el("li", { text: "⚠️ 本表只收录了「有标签 API」与「官方分拆清单」两类，因此不含「两项都不支持」的产品（如域名、云监控按量项）。未见某个产品名 ≠ 一定不支持，请先按 code 搜索确认。" }),
       el("li", { text: notes.limitation || "TAG_BILL_SUPPORT 能力位属运行时数据，需 ListSupportResourceTypes 权限查询。" }),
