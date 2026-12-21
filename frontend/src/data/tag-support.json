@@ -62,7 +62,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/adb/2021-12-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/adb/2019-03-15/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/adb/2019-03-15/UntagResources"
+   }
   },
   {
    "code": "agentloop",
@@ -85,7 +90,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/agentloop/2026-05-20/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/agentloop/2026-05-20/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/agentloop/2026-05-20/UntagResources"
+   }
   },
   {
    "code": "alb",
@@ -113,7 +123,14 @@
    "write_apis": [
     "TagResources",
     "UnTagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/alb/2020-06-16/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/alb/2020-06-16/TagResources",
+    "UnTagResources": "https://api.aliyun.com/document/alb/2020-06-16/UnTagResources",
+    "ListTagKeys": "https://api.aliyun.com/document/alb/2020-06-16/ListTagKeys",
+    "ListTagValues": "https://api.aliyun.com/document/alb/2020-06-16/ListTagValues"
+   }
   },
   {
    "code": "alidns",
@@ -139,7 +156,13 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/alidns/2015-01-09/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/alidns/2015-01-09/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/alidns/2015-01-09/UntagResources",
+    "DescribeTags": "https://api.aliyun.com/document/alidns/2015-01-09/DescribeTags"
+   }
   },
   {
    "code": "alikafka",
@@ -162,7 +185,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/alikafka/2019-09-16/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/alikafka/2019-09-16/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/alikafka/2019-09-16/UntagResources"
+   }
   },
   {
    "code": "apig",
@@ -185,7 +213,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/apig/2024-03-27/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/apig/2024-03-27/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/apig/2024-03-27/UntagResources"
+   }
   },
   {
    "code": "appstream-center",
@@ -208,7 +241,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/appstream-center/2021-09-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/appstream-center/2021-09-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/appstream-center/2021-09-01/UntagResources"
+   }
   },
   {
    "code": "arms",
@@ -228,7 +266,11 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "TagResources": "https://api.aliyun.com/document/arms/2019-08-08/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/arms/2019-08-08/UntagResources"
+   }
   },
   {
    "code": "baas",
@@ -251,7 +293,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/baas/2018-12-21/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/baas/2018-12-21/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/baas/2018-12-21/UntagResources"
+   }
   },
   {
    "code": "bpstudio",
@@ -269,7 +316,10 @@
    "query_apis": [
     "ListTagResources"
    ],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/bpstudio/2021-09-31/ListTagResources"
+   }
   },
   {
    "code": "bssopenapi",
@@ -289,7 +339,11 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "TagResources": "https://api.aliyun.com/document/bssopenapi/2017-12-14/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/bssopenapi/2017-12-14/UntagResources"
+   }
   },
   {
    "code": "cas",
@@ -315,7 +369,13 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/cas/2020-06-30/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/cas/2020-06-30/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/cas/2020-06-30/UntagResources",
+    "ListTagKeys": "https://api.aliyun.com/document/cas/2020-04-07/ListTagKeys"
+   }
   },
   {
    "code": "cassandra",
@@ -338,7 +398,12 @@
    "write_apis": [
     "TagResources",
     "UnTagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/cassandra/2019-01-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/cassandra/2019-01-01/TagResources",
+    "UnTagResources": "https://api.aliyun.com/document/cassandra/2019-01-01/UnTagResources"
+   }
   },
   {
    "code": "cbn",
@@ -361,7 +426,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/cbn/2017-09-12/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/cbn/2017-09-12/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/cbn/2017-09-12/UntagResources"
+   }
   },
   {
    "code": "cddc",
@@ -384,7 +454,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/cddc/2020-03-20/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/cddc/2020-03-20/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/cddc/2020-03-20/UntagResources"
+   }
   },
   {
    "code": "cdn",
@@ -407,7 +482,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/cdn/2018-05-10/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/cdn/2018-05-10/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/cdn/2018-05-10/UntagResources"
+   }
   },
   {
    "code": "clickhouse",
@@ -430,7 +510,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/clickhouse/2019-11-11/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/clickhouse/2019-11-11/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/clickhouse/2019-11-11/UntagResources"
+   }
   },
   {
    "code": "cloudapi",
@@ -453,7 +538,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/cloudapi/2016-07-14/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/cloudapi/2016-07-14/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/cloudapi/2016-07-14/UntagResources"
+   }
   },
   {
    "code": "cloudphone",
@@ -481,7 +571,14 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/cloudphone/2020-12-30/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/cloudphone/2020-12-30/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/cloudphone/2020-12-30/UntagResources",
+    "ListTagKeys": "https://api.aliyun.com/document/cloudphone/2020-12-30/ListTagKeys",
+    "ListTagValues": "https://api.aliyun.com/document/cloudphone/2020-12-30/ListTagValues"
+   }
   },
   {
    "code": "cloudsso",
@@ -504,7 +601,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/cloudsso/2021-05-15/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/cloudsso/2021-05-15/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/cloudsso/2021-05-15/UntagResources"
+   }
   },
   {
    "code": "cms",
@@ -527,7 +629,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/cms/2024-03-30/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/cms/2024-03-30/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/cms/2024-03-30/UntagResources"
+   }
   },
   {
    "code": "composer",
@@ -550,7 +657,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/composer/2018-12-12/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/composer/2018-12-12/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/composer/2018-12-12/UntagResources"
+   }
   },
   {
    "code": "computenest",
@@ -578,7 +690,14 @@
    "write_apis": [
     "TagResources",
     "UnTagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/computenest/2021-06-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/computenest/2021-06-01/TagResources",
+    "UnTagResources": "https://api.aliyun.com/document/computenest/2021-06-01/UnTagResources",
+    "ListTagKeys": "https://api.aliyun.com/document/computenest/2021-06-01/ListTagKeys",
+    "ListTagValues": "https://api.aliyun.com/document/computenest/2021-06-01/ListTagValues"
+   }
   },
   {
    "code": "computenestsupplier",
@@ -606,7 +725,14 @@
    "write_apis": [
     "TagResources",
     "UnTagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/computenestsupplier/2021-05-21/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/computenestsupplier/2021-05-21/TagResources",
+    "UnTagResources": "https://api.aliyun.com/document/computenestsupplier/2021-05-21/UnTagResources",
+    "ListTagKeys": "https://api.aliyun.com/document/computenestsupplier/2021-05-21/ListTagKeys",
+    "ListTagValues": "https://api.aliyun.com/document/computenestsupplier/2021-05-21/ListTagValues"
+   }
   },
   {
    "code": "config",
@@ -629,7 +755,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/config/2020-09-07/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/config/2020-09-07/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/config/2020-09-07/UntagResources"
+   }
   },
   {
    "code": "cr",
@@ -652,7 +783,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/cr/2018-12-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/cr/2018-12-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/cr/2018-12-01/UntagResources"
+   }
   },
   {
    "code": "cs",
@@ -675,7 +811,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/cs/2015-12-15/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/cs/2015-12-15/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/cs/2015-12-15/UntagResources"
+   }
   },
   {
    "code": "ddosbgp",
@@ -701,7 +842,13 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/ddosbgp/2018-07-20/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/ddosbgp/2018-07-20/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/ddosbgp/2018-07-20/UntagResources",
+    "ListTagKeys": "https://api.aliyun.com/document/ddosbgp/2018-07-20/ListTagKeys"
+   }
   },
   {
    "code": "dds",
@@ -727,7 +874,13 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/dds/2015-12-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/dds/2015-12-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/dds/2015-12-01/UntagResources",
+    "DescribeTags": "https://api.aliyun.com/document/dds/2015-12-01/DescribeTags"
+   }
   },
   {
    "code": "dlfnext",
@@ -745,7 +898,10 @@
    "query_apis": [],
    "write_apis": [
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "UntagResources": "https://api.aliyun.com/document/dlfnext/2025-03-10/UntagResources"
+   }
   },
   {
    "code": "drds",
@@ -768,7 +924,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/drds/2019-01-23/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/drds/2019-01-23/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/drds/2019-01-23/UntagResources"
+   }
   },
   {
    "code": "dts",
@@ -796,7 +957,14 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/dts/2020-01-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/dts/2020-01-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/dts/2020-01-01/UntagResources",
+    "DescribeTagKeys": "https://api.aliyun.com/document/dts/2020-01-01/DescribeTagKeys",
+    "DescribeTagValues": "https://api.aliyun.com/document/dts/2020-01-01/DescribeTagValues"
+   }
   },
   {
    "code": "dysmsapi",
@@ -819,7 +987,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/dysmsapi/2017-05-25/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/dysmsapi/2017-05-25/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/dysmsapi/2017-05-25/UntagResources"
+   }
   },
   {
    "code": "eais",
@@ -842,7 +1015,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/eais/2019-06-24/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/eais/2019-06-24/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/eais/2019-06-24/UntagResources"
+   }
   },
   {
    "code": "ebs",
@@ -865,7 +1043,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/ebs/2021-07-30/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/ebs/2021-07-30/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/ebs/2021-07-30/UntagResources"
+   }
   },
   {
    "code": "ecd",
@@ -888,7 +1071,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/ecd/2020-09-30/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/ecd/2020-09-30/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/ecd/2020-09-30/UntagResources"
+   }
   },
   {
    "code": "eci",
@@ -911,7 +1099,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/eci/2018-08-08/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/eci/2018-08-08/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/eci/2018-08-08/UntagResources"
+   }
   },
   {
    "code": "ecs",
@@ -934,7 +1127,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/ecs/2014-05-26/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/ecs/2014-05-26/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/ecs/2014-05-26/UntagResources"
+   }
   },
   {
    "code": "edas",
@@ -957,7 +1155,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/edas/2017-08-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/edas/2017-08-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/edas/2017-08-01/UntagResources"
+   }
   },
   {
    "code": "eds-aic",
@@ -980,7 +1183,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/eds-aic/2023-09-30/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/eds-aic/2023-09-30/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/eds-aic/2023-09-30/UntagResources"
+   }
   },
   {
    "code": "eflo-cnp",
@@ -1003,7 +1211,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/eflo-cnp/2023-08-28/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/eflo-cnp/2023-08-28/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/eflo-cnp/2023-08-28/UntagResources"
+   }
   },
   {
    "code": "eflo-controller",
@@ -1026,7 +1239,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/eflo-controller/2022-12-15/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/eflo-controller/2022-12-15/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/eflo-controller/2022-12-15/UntagResources"
+   }
   },
   {
    "code": "ehpc",
@@ -1049,7 +1267,12 @@
    "write_apis": [
     "TagResources",
     "UnTagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/ehpc/2018-04-12/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/ehpc/2018-04-12/TagResources",
+    "UnTagResources": "https://api.aliyun.com/document/ehpc/2018-04-12/UnTagResources"
+   }
   },
   {
    "code": "ehpcinstant",
@@ -1072,7 +1295,12 @@
    "write_apis": [
     "TagResources",
     "UnTagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/ehpcinstant/2023-07-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/ehpcinstant/2023-07-01/TagResources",
+    "UnTagResources": "https://api.aliyun.com/document/ehpcinstant/2023-07-01/UnTagResources"
+   }
   },
   {
    "code": "eipanycast",
@@ -1095,7 +1323,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/eipanycast/2020-03-09/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/eipanycast/2020-03-09/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/eipanycast/2020-03-09/UntagResources"
+   }
   },
   {
    "code": "elasticsearch",
@@ -1118,7 +1351,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/elasticsearch/2017-06-13/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/elasticsearch/2017-06-13/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/elasticsearch/2017-06-13/UntagResources"
+   }
   },
   {
    "code": "emr",
@@ -1141,7 +1379,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/emr/2021-03-20/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/emr/2021-03-20/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/emr/2021-03-20/UntagResources"
+   }
   },
   {
    "code": "ens",
@@ -1164,7 +1407,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/ens/2017-11-10/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/ens/2017-11-10/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/ens/2017-11-10/UntagResources"
+   }
   },
   {
    "code": "epg",
@@ -1187,7 +1435,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/epg/2026-07-15/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/epg/2026-07-15/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/epg/2026-07-15/UntagResources"
+   }
   },
   {
    "code": "esa",
@@ -1210,7 +1463,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/esa/2024-09-10/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/esa/2024-09-10/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/esa/2024-09-10/UntagResources"
+   }
   },
   {
    "code": "ess",
@@ -1238,7 +1496,14 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/ess/2022-02-22/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/ess/2022-02-22/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/ess/2022-02-22/UntagResources",
+    "ListTagKeys": "https://api.aliyun.com/document/ess/2022-02-22/ListTagKeys",
+    "ListTagValues": "https://api.aliyun.com/document/ess/2022-02-22/ListTagValues"
+   }
   },
   {
    "code": "expressconnectrouter",
@@ -1261,7 +1526,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/expressconnectrouter/2023-09-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/expressconnectrouter/2023-09-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/expressconnectrouter/2023-09-01/UntagResources"
+   }
   },
   {
    "code": "fc",
@@ -1284,7 +1554,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/fc/2023-03-30/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/fc/2023-03-30/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/fc/2023-03-30/UntagResources"
+   }
   },
   {
    "code": "foasconsole",
@@ -1307,7 +1582,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/foasconsole/2021-10-28/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/foasconsole/2021-10-28/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/foasconsole/2021-10-28/UntagResources"
+   }
   },
   {
    "code": "ga",
@@ -1330,7 +1610,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/ga/2019-11-20/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/ga/2019-11-20/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/ga/2019-11-20/UntagResources"
+   }
   },
   {
    "code": "gpdb",
@@ -1356,7 +1641,13 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/gpdb/2016-05-03/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/gpdb/2016-05-03/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/gpdb/2016-05-03/UntagResources",
+    "DescribeTags": "https://api.aliyun.com/document/gpdb/2016-05-03/DescribeTags"
+   }
   },
   {
    "code": "gwlb",
@@ -1379,7 +1670,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/gwlb/2024-04-15/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/gwlb/2024-04-15/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/gwlb/2024-04-15/UntagResources"
+   }
   },
   {
    "code": "hbase",
@@ -1402,7 +1698,12 @@
    "write_apis": [
     "TagResources",
     "UnTagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/hbase/2019-01-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/hbase/2019-01-01/TagResources",
+    "UnTagResources": "https://api.aliyun.com/document/hbase/2019-01-01/UnTagResources"
+   }
   },
   {
    "code": "hitsdb",
@@ -1425,7 +1726,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/hitsdb/2020-06-15/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/hitsdb/2020-06-15/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/hitsdb/2020-06-15/UntagResources"
+   }
   },
   {
    "code": "hologram",
@@ -1449,7 +1755,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "TagResources": "https://api.aliyun.com/document/hologram/2022-06-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/hologram/2022-06-01/UntagResources",
+    "DescribeTags": "https://api.aliyun.com/document/hologram/2022-06-01/DescribeTags"
+   }
   },
   {
    "code": "ims",
@@ -1472,7 +1783,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/ims/2019-08-15/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/ims/2019-08-15/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/ims/2019-08-15/UntagResources"
+   }
   },
   {
    "code": "kms",
@@ -1495,7 +1811,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/kms/2016-01-20/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/kms/2016-01-20/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/kms/2016-01-20/UntagResources"
+   }
   },
   {
    "code": "maxcompute",
@@ -1518,7 +1839,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/maxcompute/2022-01-04/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/maxcompute/2022-01-04/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/maxcompute/2022-01-04/UntagResources"
+   }
   },
   {
    "code": "milvus",
@@ -1538,7 +1864,11 @@
    "write_apis": [
     "TagResources",
     "UnTagResources"
-   ]
+   ],
+   "api_docs": {
+    "TagResources": "https://api.aliyun.com/document/milvus/2023-10-12/TagResources",
+    "UnTagResources": "https://api.aliyun.com/document/milvus/2023-10-12/UnTagResources"
+   }
   },
   {
    "code": "mse",
@@ -1561,7 +1891,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/mse/2019-05-31/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/mse/2019-05-31/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/mse/2019-05-31/UntagResources"
+   }
   },
   {
    "code": "nas",
@@ -1584,7 +1919,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/nas/2017-06-26/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/nas/2017-06-26/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/nas/2017-06-26/UntagResources"
+   }
   },
   {
    "code": "nlb",
@@ -1607,7 +1947,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/nlb/2022-04-30/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/nlb/2022-04-30/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/nlb/2022-04-30/UntagResources"
+   }
   },
   {
    "code": "ons",
@@ -1630,7 +1975,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/ons/2019-02-14/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/ons/2019-02-14/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/ons/2019-02-14/UntagResources"
+   }
   },
   {
    "code": "onsmqtt",
@@ -1653,7 +2003,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/onsmqtt/2020-04-20/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/onsmqtt/2020-04-20/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/onsmqtt/2020-04-20/UntagResources"
+   }
   },
   {
    "code": "oos",
@@ -1681,7 +2036,14 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/oos/2019-06-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/oos/2019-06-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/oos/2019-06-01/UntagResources",
+    "ListTagKeys": "https://api.aliyun.com/document/oos/2019-06-01/ListTagKeys",
+    "ListTagValues": "https://api.aliyun.com/document/oos/2019-06-01/ListTagValues"
+   }
   },
   {
    "code": "opensearch",
@@ -1704,7 +2066,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/opensearch/2017-12-25/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/opensearch/2017-12-25/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/opensearch/2017-12-25/UntagResources"
+   }
   },
   {
    "code": "outboundbot",
@@ -1727,7 +2094,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/outboundbot/2019-12-26/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/outboundbot/2019-12-26/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/outboundbot/2019-12-26/UntagResources"
+   }
   },
   {
    "code": "pai-dlc",
@@ -1747,7 +2119,11 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "TagResources": "https://api.aliyun.com/document/pai-dlc/2020-12-03/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/pai-dlc/2020-12-03/UntagResources"
+   }
   },
   {
    "code": "paistudio",
@@ -1770,7 +2146,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/paistudio/2022-01-12/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/paistudio/2022-01-12/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/paistudio/2022-01-12/UntagResources"
+   }
   },
   {
    "code": "polardb",
@@ -1793,7 +2174,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/polardb/2017-08-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/polardb/2017-08-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/polardb/2017-08-01/UntagResources"
+   }
   },
   {
    "code": "polardbx",
@@ -1819,7 +2205,13 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/polardbx/2020-02-02/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/polardbx/2020-02-02/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/polardbx/2020-02-02/UntagResources",
+    "DescribeTags": "https://api.aliyun.com/document/polardbx/2020-02-02/DescribeTags"
+   }
   },
   {
    "code": "privatelink",
@@ -1842,7 +2234,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/privatelink/2020-04-15/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/privatelink/2020-04-15/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/privatelink/2020-04-15/UntagResources"
+   }
   },
   {
    "code": "pvtz",
@@ -1868,7 +2265,13 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/pvtz/2018-01-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/pvtz/2018-01-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/pvtz/2018-01-01/UntagResources",
+    "DescribeTags": "https://api.aliyun.com/document/pvtz/2018-01-01/DescribeTags"
+   }
   },
   {
    "code": "r-kvstore",
@@ -1894,7 +2297,13 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/r-kvstore/2015-01-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/r-kvstore/2015-01-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/r-kvstore/2015-01-01/UntagResources",
+    "DescribeTags": "https://api.aliyun.com/document/r-kvstore/2015-01-01/DescribeTags"
+   }
   },
   {
    "code": "ram",
@@ -1917,7 +2326,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/ram/2015-05-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/ram/2015-05-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/ram/2015-05-01/UntagResources"
+   }
   },
   {
    "code": "rds",
@@ -1943,7 +2357,13 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/rds/2014-08-15/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/rds/2014-08-15/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/rds/2014-08-15/UntagResources",
+    "DescribeTags": "https://api.aliyun.com/document/rds/2014-08-15/DescribeTags"
+   }
   },
   {
    "code": "resourcedirectorymaster",
@@ -1971,7 +2391,14 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/resourcedirectorymaster/2022-04-19/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/resourcedirectorymaster/2022-04-19/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/resourcedirectorymaster/2022-04-19/UntagResources",
+    "ListTagKeys": "https://api.aliyun.com/document/resourcedirectorymaster/2022-04-19/ListTagKeys",
+    "ListTagValues": "https://api.aliyun.com/document/resourcedirectorymaster/2022-04-19/ListTagValues"
+   }
   },
   {
    "code": "resourcemanager",
@@ -1999,7 +2426,14 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/resourcemanager/2020-03-31/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/resourcemanager/2020-03-31/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/resourcemanager/2020-03-31/UntagResources",
+    "ListTagKeys": "https://api.aliyun.com/document/resourcemanager/2020-03-31/ListTagKeys",
+    "ListTagValues": "https://api.aliyun.com/document/resourcemanager/2020-03-31/ListTagValues"
+   }
   },
   {
    "code": "resourcesharing",
@@ -2022,7 +2456,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/resourcesharing/2020-01-10/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/resourcesharing/2020-01-10/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/resourcesharing/2020-01-10/UntagResources"
+   }
   },
   {
    "code": "rocketmq",
@@ -2045,7 +2484,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/rocketmq/2022-08-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/rocketmq/2022-08-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/rocketmq/2022-08-01/UntagResources"
+   }
   },
   {
    "code": "ros",
@@ -2073,7 +2517,14 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/ros/2019-09-10/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/ros/2019-09-10/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/ros/2019-09-10/UntagResources",
+    "ListTagKeys": "https://api.aliyun.com/document/ros/2019-09-10/ListTagKeys",
+    "ListTagValues": "https://api.aliyun.com/document/ros/2019-09-10/ListTagValues"
+   }
   },
   {
    "code": "sae",
@@ -2096,7 +2547,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/sae/2019-05-06/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/sae/2019-05-06/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/sae/2019-05-06/UntagResources"
+   }
   },
   {
    "code": "searchengine",
@@ -2119,7 +2575,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/searchengine/2021-10-25/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/searchengine/2021-10-25/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/searchengine/2021-10-25/UntagResources"
+   }
   },
   {
    "code": "selectdb",
@@ -2139,7 +2600,11 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "TagResources": "https://api.aliyun.com/document/selectdb/2023-05-22/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/selectdb/2023-05-22/UntagResources"
+   }
   },
   {
    "code": "servicemesh",
@@ -2162,7 +2627,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/servicemesh/2020-01-11/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/servicemesh/2020-01-11/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/servicemesh/2020-01-11/UntagResources"
+   }
   },
   {
    "code": "sgw",
@@ -2185,7 +2655,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/sgw/2018-05-11/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/sgw/2018-05-11/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/sgw/2018-05-11/UntagResources"
+   }
   },
   {
    "code": "slb",
@@ -2211,7 +2686,13 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/slb/2014-05-15/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/slb/2014-05-15/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/slb/2014-05-15/UntagResources",
+    "DescribeTags": "https://api.aliyun.com/document/slb/2014-05-15/DescribeTags"
+   }
   },
   {
    "code": "sls",
@@ -2234,7 +2715,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/sls/2020-12-30/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/sls/2020-12-30/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/sls/2020-12-30/UntagResources"
+   }
   },
   {
    "code": "smc",
@@ -2257,7 +2743,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/smc/2019-06-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/smc/2019-06-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/smc/2019-06-01/UntagResources"
+   }
   },
   {
    "code": "starrocks",
@@ -2277,7 +2768,11 @@
    "write_apis": [
     "TagResources",
     "UnTagResources"
-   ]
+   ],
+   "api_docs": {
+    "TagResources": "https://api.aliyun.com/document/starrocks/2022-10-19/TagResources",
+    "UnTagResources": "https://api.aliyun.com/document/starrocks/2022-10-19/UnTagResources"
+   }
   },
   {
    "code": "swas-open",
@@ -2300,7 +2795,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/swas-open/2020-06-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/swas-open/2020-06-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/swas-open/2020-06-01/UntagResources"
+   }
   },
   {
    "code": "tablestore",
@@ -2323,7 +2823,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/tablestore/2020-12-09/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/tablestore/2020-12-09/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/tablestore/2020-12-09/UntagResources"
+   }
   },
   {
    "code": "tag",
@@ -2351,7 +2856,14 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/tag/2018-08-28/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/tag/2018-08-28/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/tag/2018-08-28/UntagResources",
+    "ListTagKeys": "https://api.aliyun.com/document/tag/2018-08-28/ListTagKeys",
+    "ListTagValues": "https://api.aliyun.com/document/tag/2018-08-28/ListTagValues"
+   }
   },
   {
    "code": "vpc",
@@ -2379,7 +2891,14 @@
    "write_apis": [
     "TagResources",
     "UnTagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/vpc/2016-04-28/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/vpc/2016-04-28/TagResources",
+    "UnTagResources": "https://api.aliyun.com/document/vpc/2016-04-28/UnTagResources",
+    "DescribeTagKeys": "https://api.aliyun.com/document/vpc/2016-04-28/DescribeTagKeys",
+    "DescribeTags": "https://api.aliyun.com/document/vpc/2016-04-28/DescribeTags"
+   }
   },
   {
    "code": "vpcipam",
@@ -2402,7 +2921,12 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/vpcipam/2023-02-28/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/vpcipam/2023-02-28/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/vpcipam/2023-02-28/UntagResources"
+   }
   },
   {
    "code": "vpcpeer",
@@ -2425,7 +2949,12 @@
    "write_apis": [
     "TagResources",
     "UnTagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/vpcpeer/2022-01-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/vpcpeer/2022-01-01/TagResources",
+    "UnTagResources": "https://api.aliyun.com/document/vpcpeer/2022-01-01/UnTagResources"
+   }
   },
   {
    "code": "waf-openapi",
@@ -2453,7 +2982,14 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/waf-openapi/2021-10-01/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/waf-openapi/2021-10-01/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/waf-openapi/2021-10-01/UntagResources",
+    "ListTagKeys": "https://api.aliyun.com/document/waf-openapi/2021-10-01/ListTagKeys",
+    "ListTagValues": "https://api.aliyun.com/document/waf-openapi/2021-10-01/ListTagValues"
+   }
   },
   {
    "code": "yundun-bastionhost",
@@ -2479,7 +3015,13 @@
    "write_apis": [
     "TagResources",
     "UntagResources"
-   ]
+   ],
+   "api_docs": {
+    "ListTagResources": "https://api.aliyun.com/document/yundun-bastionhost/2019-12-09/ListTagResources",
+    "TagResources": "https://api.aliyun.com/document/yundun-bastionhost/2019-12-09/TagResources",
+    "UntagResources": "https://api.aliyun.com/document/yundun-bastionhost/2019-12-09/UntagResources",
+    "ListTagKeys": "https://api.aliyun.com/document/yundun-bastionhost/2019-12-09/ListTagKeys"
+   }
   },
   {
    "code": "cbwp",
@@ -2494,7 +3036,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dbfs",
@@ -2514,7 +3057,11 @@
     "ListTagKeys",
     "ListTagValues"
    ],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {
+    "ListTagKeys": "https://api.aliyun.com/document/dbfs/2020-04-18/ListTagKeys",
+    "ListTagValues": "https://api.aliyun.com/document/dbfs/2020-04-18/ListTagValues"
+   }
   },
   {
    "code": "dcdn",
@@ -2529,7 +3076,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "ddoscoo",
@@ -2547,7 +3095,10 @@
    "query_apis": [
     "DescribeTagKeys"
    ],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {
+    "DescribeTagKeys": "https://api.aliyun.com/document/ddoscoo/2020-01-01/DescribeTagKeys"
+   }
   },
   {
    "code": "dypls_addedService_public_cn",
@@ -2562,7 +3113,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dypls_ecommerce_public_cn",
@@ -2577,7 +3129,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dypls_privateCall_public_cn",
@@ -2592,7 +3145,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dypls_privateNumber_public_cn",
@@ -2607,7 +3161,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dypls_privateSMS_public_cn",
@@ -2622,7 +3177,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dypls_smartlogistics_public_cn",
@@ -2637,7 +3193,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dypns_bioassay_public_cn",
@@ -2652,7 +3209,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dypns_omniVerify_public_cn",
@@ -2667,7 +3225,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dypns_smsverifyPro_public_cn",
@@ -2682,7 +3241,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dypns_verify",
@@ -2697,7 +3257,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dysms_card_public_cn",
@@ -2712,7 +3273,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dysms_intl",
@@ -2727,7 +3289,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dysms_operation",
@@ -2742,7 +3305,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dysms_system",
@@ -2757,7 +3321,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dyvms_obmccagent_public_cn",
@@ -2772,7 +3337,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dyvms_voiceCaptcha_public_cn",
@@ -2787,7 +3353,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dyvms_voiceData_public_cn",
@@ -2802,7 +3369,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dyvms_voiceDoubleCall_public_cn",
@@ -2817,7 +3385,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dyvms_voiceIvr_public_cn",
@@ -2832,7 +3401,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dyvms_voiceNotify_public_cn",
@@ -2847,7 +3417,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dyvms_voiceNumber_public_cn",
@@ -2862,7 +3433,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dyvms_voiceSip_public_cn",
@@ -2877,7 +3449,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "dyvms_voiceSmartcall_public_cn",
@@ -2892,7 +3465,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "live",
@@ -2907,7 +3481,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "newdysms_digital",
@@ -2922,7 +3497,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "oceanbasepro",
@@ -2940,7 +3516,10 @@
    "query_apis": [
     "DescribeTagValues"
    ],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {
+    "DescribeTagValues": "https://api.aliyun.com/document/oceanbasepro/2019-09-01/DescribeTagValues"
+   }
   },
   {
    "code": "oss",
@@ -2955,7 +3534,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "oss_deepcoldarchive_public_cn",
@@ -2970,7 +3550,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "resourcecenter",
@@ -2990,7 +3571,11 @@
     "ListTagKeys",
     "ListTagValues"
    ],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {
+    "ListTagKeys": "https://api.aliyun.com/document/resourcecenter/2022-12-01/ListTagKeys",
+    "ListTagValues": "https://api.aliyun.com/document/resourcecenter/2022-12-01/ListTagValues"
+   }
   },
   {
    "code": "snapshot",
@@ -3005,7 +3590,8 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   },
   {
    "code": "vod",
@@ -3020,11 +3606,13 @@
    "bill_mode": "split",
    "bill_supported": true,
    "query_apis": [],
-   "write_apis": []
+   "write_apis": [],
+   "api_docs": {}
   }
  ],
  "api_legend": {
   "query": "查询/读：ListTagResources / ListTagKeys / DescribeTags — 先按 ARN 查出资源与已有标签",
   "write": "修改/写：TagResources（打标）/ UntagResources（解标）— 拿到资源 ID 后再调用"
- }
+ },
+ "api_doc_pattern": "https://api.aliyun.com/document/<product>/<apiVersion>/<ApiName>（version 取自 aliyun-cli v3.7.1 内嵌 OpenAPI 元数据）"
 }

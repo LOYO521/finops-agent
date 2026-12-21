@@ -33,22 +33,38 @@ async function loadData() {
   return cache;
 }
 
-function apiChips(apis, cls) {
+function apiChip(api, cls, url) {
+  if (url) {
+    return el("a", {
+      className: `chip ${cls || "ok"} mono`,
+      href: url,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      title: `${api} 接口文档 ↗`,
+      text: api,
+    });
+  }
+  return el("span", { className: `chip ${cls || "ok"} mono`, text: api });
+}
+
+function apiChips(apis, cls, row) {
   if (!apis || !apis.length) return el("span", { className: "muted", text: "-" });
+  const docs = (row && row.api_docs) || {};
   return el(
     "span",
     { className: "chip-row" },
-    apis.map((a) => el("span", { className: `chip ${cls || "ok"} mono`, text: a })),
+    apis.map((a) => apiChip(a, cls, docs[a])),
   );
 }
 
 function queryChips(row) {
-  return apiChips(row.query_apis, "ok");
+  return apiChips(row.query_apis, "ok", row);
 }
 
 function writeChips(row) {
-  return apiChips(row.write_apis, "warn");
+  return apiChips(row.write_apis, "warn", row);
 }
+
 
 function codeCell(row) {
   return el("span", { className: "mono", text: row.code });
@@ -102,7 +118,7 @@ function renderTable(rows) {
       { key: "bill_detail", label: "分账粒度", render: (r) => billDetailCell(r) },
       { key: "query_apis", label: "① 查询 API（按 ARN）", render: (r) => queryChips(r) },
       { key: "write_apis", label: "② 修改 API", render: (r) => writeChips(r) },
-      { key: "legacy_apis", label: "旧式标签 API", render: (r) => apiChips(r.legacy_apis) },
+      { key: "legacy_apis", label: "旧式标签 API", render: (r) => apiChips(r.legacy_apis, "ok", r) },
     ],
     rows,
     empty: "没有匹配的产品",
@@ -214,6 +230,7 @@ export async function render(container) {
     el(
       "ul",
       { className: "list" },
+      el("li", { text: "点任意 API 名称可直接跳转阿里云官方接口文档（api.aliyun.com，带该产品的 apiVersion）。" }),
       el("li", { text: "调用顺序：① 先用「查询 API」按 ARN 查出资源 ID 与已有标签（ListTagResources / DescribeTags 等）；② 再调「修改 API」打标或解标（TagResources / UntagResources）。" }),
       el("li", { text: "① 查询 API（绿色）= 只读，按 ARN 过滤；② 修改 API（橙色）= 写操作，需传资源 ID。" }),
       el("li", { text: "「标签 API」= 产品是否提供打标接口。✅ 支持 = 能打标签；❌ 不支持 = 该产品没有标签能力。" }),
