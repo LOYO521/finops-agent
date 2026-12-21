@@ -12,9 +12,15 @@
   "limitation": "TAG_BILL_SUPPORT 能力位属运行时数据，CLI 元数据不含；需 ListSupportResourceTypes + AliyunTagReadOnlyAccess"
  },
  "counts": {
-  "tag_api_products": 107,
-  "split_bill_products": 32,
-  "total_rows": 138
+  "total_rows": 138,
+  "tag_supported": 107,
+  "tag_std": 103,
+  "tag_legacy_only": 4,
+  "tag_unsupported": 31,
+  "bill_supported": 138,
+  "bill_split": 32,
+  "bill_instance": 106,
+  "bill_unsupported": 0
  },
  "products": [
   {
@@ -27,7 +33,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "AnalyticDB MySQL"
+   "name": "AnalyticDB MySQL",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "agentloop",
@@ -39,7 +49,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "AgentLoop"
+   "name": "AgentLoop",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "alb",
@@ -54,7 +68,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "应用型负载均衡 ALB"
+   "name": "应用型负载均衡 ALB",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "alidns",
@@ -68,7 +86,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "云解析 DNS"
+   "name": "云解析 DNS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "alikafka",
@@ -80,7 +102,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "消息队列 Kafka"
+   "name": "消息队列 Kafka",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "apig",
@@ -92,7 +118,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "云原生 API 网关"
+   "name": "云原生 API 网关",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "appstream-center",
@@ -104,7 +134,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "App Stream"
+   "name": "App Stream",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "arms",
@@ -115,7 +149,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "应用实时监控服务 ARMS"
+   "name": "应用实时监控服务 ARMS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "baas",
@@ -127,7 +165,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "区块链服务 BaaS"
+   "name": "区块链服务 BaaS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "bpstudio",
@@ -137,7 +179,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "云架构设计工具 BPStudio"
+   "name": "云架构设计工具 BPStudio",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "bssopenapi",
@@ -148,7 +194,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "费用与成本"
+   "name": "费用与成本",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "cas",
@@ -162,7 +212,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "SSL 证书"
+   "name": "SSL 证书",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "cassandra",
@@ -174,7 +228,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "云数据库 Cassandra"
+   "name": "云数据库 Cassandra",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "cbn",
@@ -186,7 +244,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "云企业网 CEN"
+   "name": "云企业网 CEN",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "cddc",
@@ -198,7 +260,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "ApsaraDB for MyBase"
+   "name": "ApsaraDB for MyBase",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "cdn",
@@ -210,7 +276,11 @@
    "legacy_apis": [],
    "split_bill": true,
    "split_item": "域名",
-   "name": "CDN"
+   "name": "CDN",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "clickhouse",
@@ -222,7 +292,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "云数据库 ClickHouse"
+   "name": "云数据库 ClickHouse",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "cloudapi",
@@ -234,7 +308,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "API 网关"
+   "name": "API 网关",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "cloudphone",
@@ -249,7 +327,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "弹性云手机"
+   "name": "弹性云手机",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "cloudsso",
@@ -261,7 +343,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "云 SSO"
+   "name": "云 SSO",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "cms",
@@ -273,7 +359,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "Cloud Monitor"
+   "name": "Cloud Monitor",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "composer",
@@ -285,7 +375,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "逻辑编排"
+   "name": "逻辑编排",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "computenest",
@@ -300,7 +394,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "计算巢"
+   "name": "计算巢",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "computenestsupplier",
@@ -315,7 +413,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "计算巢供应商"
+   "name": "计算巢供应商",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "config",
@@ -327,7 +429,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "配置审计"
+   "name": "配置审计",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "cr",
@@ -339,7 +445,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "容器镜像服务"
+   "name": "容器镜像服务",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "cs",
@@ -351,7 +461,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "容器服务 Kubernetes"
+   "name": "容器服务 Kubernetes",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "ddosbgp",
@@ -365,7 +479,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "DDoS 原生防护"
+   "name": "DDoS 原生防护",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "dds",
@@ -379,7 +497,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "云数据库 MongoDB"
+   "name": "云数据库 MongoDB",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "dlfnext",
@@ -389,7 +511,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "数据湖构建 DLF"
+   "name": "数据湖构建 DLF",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "drds",
@@ -401,7 +527,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "分布式关系型数据库 DRDS"
+   "name": "分布式关系型数据库 DRDS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "dts",
@@ -416,7 +546,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "数据传输服务 DTS"
+   "name": "数据传输服务 DTS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "dysmsapi",
@@ -428,7 +562,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "短信服务"
+   "name": "短信服务",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "eais",
@@ -440,7 +578,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "弹性加速计算实例 EAIS"
+   "name": "弹性加速计算实例 EAIS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "ebs",
@@ -452,7 +594,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "块存储 EBS"
+   "name": "块存储 EBS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "ecd",
@@ -464,7 +610,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "无影云桌面"
+   "name": "无影云桌面",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "eci",
@@ -476,7 +626,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "弹性容器实例 ECI"
+   "name": "弹性容器实例 ECI",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "ecs",
@@ -488,7 +642,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "云服务器 ECS"
+   "name": "云服务器 ECS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "edas",
@@ -500,7 +658,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "企业级分布式应用服务 EDAS"
+   "name": "企业级分布式应用服务 EDAS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "eds-aic",
@@ -512,7 +674,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "无影云电脑企业版"
+   "name": "无影云电脑企业版",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "eflo-cnp",
@@ -524,7 +690,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "E-Link 云网聚合"
+   "name": "E-Link 云网聚合",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "eflo-controller",
@@ -536,7 +706,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "E-Link"
+   "name": "E-Link",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "ehpc",
@@ -548,7 +722,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "弹性高性能计算 EHPC"
+   "name": "弹性高性能计算 EHPC",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "ehpcinstant",
@@ -560,7 +738,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "EHPC  instant"
+   "name": "EHPC  instant",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "eipanycast",
@@ -572,7 +754,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "任播弹性公网 IP"
+   "name": "任播弹性公网 IP",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "elasticsearch",
@@ -584,7 +770,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "Elasticsearch"
+   "name": "Elasticsearch",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "emr",
@@ -596,7 +786,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "E-MapReduce"
+   "name": "E-MapReduce",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "ens",
@@ -608,7 +802,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "边缘节点服务 ENS"
+   "name": "边缘节点服务 ENS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "epg",
@@ -620,7 +818,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "ELP"
+   "name": "ELP",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "esa",
@@ -632,7 +834,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "边缘安全加速 ESA"
+   "name": "边缘安全加速 ESA",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "ess",
@@ -647,7 +853,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "弹性伸缩 ESS"
+   "name": "弹性伸缩 ESS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "expressconnectrouter",
@@ -659,7 +869,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "高速通道 ECR"
+   "name": "高速通道 ECR",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "fc",
@@ -671,7 +885,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "函数计算 FC"
+   "name": "函数计算 FC",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "foasconsole",
@@ -683,7 +901,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "实时计算 Flink 控制台"
+   "name": "实时计算 Flink 控制台",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "ga",
@@ -695,7 +917,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "全球加速 GA"
+   "name": "全球加速 GA",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "gpdb",
@@ -709,7 +935,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "AnalyticDB PostgreSQL"
+   "name": "AnalyticDB PostgreSQL",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "gwlb",
@@ -721,7 +951,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "网关型负载均衡"
+   "name": "网关型负载均衡",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "hbase",
@@ -733,7 +967,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "云数据库 HBase"
+   "name": "云数据库 HBase",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "hitsdb",
@@ -745,7 +983,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "Lindorm"
+   "name": "Lindorm",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "hologram",
@@ -758,7 +1000,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "Hologres"
+   "name": "Hologres",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "ims",
@@ -770,7 +1016,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "身份管理服务 IMS"
+   "name": "身份管理服务 IMS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "kms",
@@ -782,7 +1032,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "密钥管理服务 KMS"
+   "name": "密钥管理服务 KMS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "maxcompute",
@@ -794,7 +1048,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "MaxCompute"
+   "name": "MaxCompute",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "milvus",
@@ -805,7 +1063,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "向量检索 Milvus"
+   "name": "向量检索 Milvus",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "mse",
@@ -817,7 +1079,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "微服务引擎 MSE"
+   "name": "微服务引擎 MSE",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "nas",
@@ -829,7 +1095,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "文件存储 NAS"
+   "name": "文件存储 NAS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "nlb",
@@ -841,7 +1111,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "网络型负载均衡 NLB"
+   "name": "网络型负载均衡 NLB",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "ons",
@@ -853,7 +1127,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "消息队列 RocketMQ"
+   "name": "消息队列 RocketMQ",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "onsmqtt",
@@ -865,7 +1143,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "消息队列 MQTT"
+   "name": "消息队列 MQTT",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "oos",
@@ -880,7 +1162,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "运维编排 OOS"
+   "name": "运维编排 OOS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "opensearch",
@@ -892,7 +1178,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "Open Search"
+   "name": "Open Search",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "outboundbot",
@@ -904,7 +1194,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "智能外呼机器人"
+   "name": "智能外呼机器人",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "pai-dlc",
@@ -915,7 +1209,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "PAI-DLC"
+   "name": "PAI-DLC",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "paistudio",
@@ -927,7 +1225,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "PAI Studio"
+   "name": "PAI Studio",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "polardb",
@@ -939,7 +1241,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "云数据库 PolarDB"
+   "name": "云数据库 PolarDB",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "polardbx",
@@ -953,7 +1259,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "PolarDB-X"
+   "name": "PolarDB-X",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "privatelink",
@@ -965,7 +1275,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "私网连接"
+   "name": "私网连接",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "pvtz",
@@ -979,7 +1293,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "云解析 PrivateZone"
+   "name": "云解析 PrivateZone",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "r-kvstore",
@@ -993,7 +1311,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "云数据库 Tair（兼容 Redis）"
+   "name": "云数据库 Tair（兼容 Redis）",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "ram",
@@ -1005,7 +1327,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "访问控制 RAM"
+   "name": "访问控制 RAM",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "rds",
@@ -1019,7 +1345,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "云数据库 RDS"
+   "name": "云数据库 RDS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "resourcedirectorymaster",
@@ -1034,7 +1364,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "资源目录"
+   "name": "资源目录",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "resourcemanager",
@@ -1049,7 +1383,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "资源管理"
+   "name": "资源管理",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "resourcesharing",
@@ -1061,7 +1399,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "资源共享"
+   "name": "资源共享",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "rocketmq",
@@ -1073,7 +1415,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "消息队列 RocketMQ"
+   "name": "消息队列 RocketMQ",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "ros",
@@ -1088,7 +1434,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "资源编排 ROS"
+   "name": "资源编排 ROS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "sae",
@@ -1100,7 +1450,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "SAE"
+   "name": "SAE",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "searchengine",
@@ -1112,7 +1466,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "智能开放搜索"
+   "name": "智能开放搜索",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "selectdb",
@@ -1123,7 +1481,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "云数据库 SelectDB"
+   "name": "云数据库 SelectDB",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "servicemesh",
@@ -1135,7 +1497,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "服务网格 ASM"
+   "name": "服务网格 ASM",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "sgw",
@@ -1147,7 +1513,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "云存储网关"
+   "name": "云存储网关",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "slb",
@@ -1161,7 +1531,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "负载均衡 SLB"
+   "name": "负载均衡 SLB",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "sls",
@@ -1173,7 +1547,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "日志服务 SLS"
+   "name": "日志服务 SLS",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "smc",
@@ -1185,7 +1563,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "服务器迁移中心 SMC"
+   "name": "服务器迁移中心 SMC",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "starrocks",
@@ -1196,7 +1578,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "云数据库 StarRocks"
+   "name": "云数据库 StarRocks",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "swas-open",
@@ -1208,7 +1594,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "轻量应用服务器"
+   "name": "轻量应用服务器",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "tablestore",
@@ -1220,7 +1610,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "表格存储 Tablestore"
+   "name": "表格存储 Tablestore",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "tag",
@@ -1235,7 +1629,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "标签服务 Tag"
+   "name": "标签服务 Tag",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "vpc",
@@ -1250,7 +1648,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "专有网络 VPC"
+   "name": "专有网络 VPC",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "vpcipam",
@@ -1262,7 +1664,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "VPC IPAM"
+   "name": "VPC IPAM",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "vpcpeer",
@@ -1274,7 +1680,11 @@
    "legacy_apis": [],
    "split_bill": false,
    "split_item": "",
-   "name": "VPC 对等连接"
+   "name": "VPC 对等连接",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "waf-openapi",
@@ -1289,7 +1699,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "Web 应用防火墙"
+   "name": "Web 应用防火墙",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "yundun-bastionhost",
@@ -1303,7 +1717,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "堡垒机"
+   "name": "堡垒机",
+   "tag_supported": true,
+   "tag_level": "std",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "cbwp",
@@ -1312,7 +1730,11 @@
    "split_bill": true,
    "split_item": "弹性公网IP",
    "split_name": "共享带宽（后付费）",
-   "name": "共享带宽（后付费）"
+   "name": "共享带宽（后付费）",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dbfs",
@@ -1323,7 +1745,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "数据库文件存储 DBFS"
+   "name": "数据库文件存储 DBFS",
+   "tag_supported": true,
+   "tag_level": "legacy",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "dcdn",
@@ -1332,7 +1758,11 @@
    "split_bill": true,
    "split_item": "域名",
    "split_name": "全站加速",
-   "name": "全站加速"
+   "name": "全站加速",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "ddoscoo",
@@ -1342,7 +1772,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "DDoS 高防"
+   "name": "DDoS 高防",
+   "tag_supported": true,
+   "tag_level": "legacy",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "dypls_addedService_public_cn",
@@ -1351,7 +1785,11 @@
    "split_bill": true,
    "split_item": "隐私号号池",
    "split_name": "隐私号增值服务",
-   "name": "隐私号增值服务"
+   "name": "隐私号增值服务",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dypls_ecommerce_public_cn",
@@ -1360,7 +1798,11 @@
    "split_bill": true,
    "split_item": "隐私号号池",
    "split_name": "电商AXN分机号",
-   "name": "电商AXN分机号"
+   "name": "电商AXN分机号",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dypls_privateCall_public_cn",
@@ -1369,7 +1811,11 @@
    "split_bill": true,
    "split_item": "隐私号号池",
    "split_name": "隐私号通话",
-   "name": "隐私号通话"
+   "name": "隐私号通话",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dypls_privateNumber_public_cn",
@@ -1378,7 +1824,11 @@
    "split_bill": true,
    "split_item": "隐私号号池",
    "split_name": "隐私号号码",
-   "name": "隐私号号码"
+   "name": "隐私号号码",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dypls_privateSMS_public_cn",
@@ -1387,7 +1837,11 @@
    "split_bill": true,
    "split_item": "隐私号号池",
    "split_name": "隐私号短信",
-   "name": "隐私号短信"
+   "name": "隐私号短信",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dypls_smartlogistics_public_cn",
@@ -1396,7 +1850,11 @@
    "split_bill": true,
    "split_item": "隐私号号池",
    "split_name": "电商智能隐私通讯",
-   "name": "电商智能隐私通讯"
+   "name": "电商智能隐私通讯",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dypns_bioassay_public_cn",
@@ -1405,7 +1863,11 @@
    "split_bill": true,
    "split_item": "认证方案",
    "split_name": "活体认证",
-   "name": "活体认证"
+   "name": "活体认证",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dypns_omniVerify_public_cn",
@@ -1414,7 +1876,11 @@
    "split_bill": true,
    "split_item": "认证方案",
    "split_name": "融合认证",
-   "name": "融合认证"
+   "name": "融合认证",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dypns_smsverifyPro_public_cn",
@@ -1423,7 +1889,11 @@
    "split_bill": true,
    "split_item": "认证方案",
    "split_name": "短信认证",
-   "name": "短信认证"
+   "name": "短信认证",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dypns_verify",
@@ -1432,7 +1902,11 @@
    "split_bill": true,
    "split_item": "认证方案",
    "split_name": "号码认证",
-   "name": "号码认证"
+   "name": "号码认证",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dysms_card_public_cn",
@@ -1441,7 +1915,11 @@
    "split_bill": true,
    "split_item": "短信模板",
    "split_name": "卡片短信",
-   "name": "卡片短信"
+   "name": "卡片短信",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dysms_intl",
@@ -1450,7 +1928,11 @@
    "split_bill": true,
    "split_item": "短信模板",
    "split_name": "国际短信",
-   "name": "国际短信"
+   "name": "国际短信",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dysms_operation",
@@ -1459,7 +1941,11 @@
    "split_bill": true,
    "split_item": "短信模板",
    "split_name": "推广短信",
-   "name": "推广短信"
+   "name": "推广短信",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dysms_system",
@@ -1468,7 +1954,11 @@
    "split_bill": true,
    "split_item": "短信模板",
    "split_name": "系统短信",
-   "name": "系统短信"
+   "name": "系统短信",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dyvms_obmccagent_public_cn",
@@ -1477,7 +1967,11 @@
    "split_bill": true,
    "split_item": "语音号码",
    "split_name": "行业云联络中心",
-   "name": "行业云联络中心"
+   "name": "行业云联络中心",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dyvms_voiceCaptcha_public_cn",
@@ -1486,7 +1980,11 @@
    "split_bill": true,
    "split_item": "语音号码",
    "split_name": "语音验证码",
-   "name": "语音验证码"
+   "name": "语音验证码",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dyvms_voiceData_public_cn",
@@ -1495,7 +1993,11 @@
    "split_bill": true,
    "split_item": "语音号码",
    "split_name": "数据语音",
-   "name": "数据语音"
+   "name": "数据语音",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dyvms_voiceDoubleCall_public_cn",
@@ -1504,7 +2006,11 @@
    "split_bill": true,
    "split_item": "语音号码",
    "split_name": "语音双呼",
-   "name": "语音双呼"
+   "name": "语音双呼",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dyvms_voiceIvr_public_cn",
@@ -1513,7 +2019,11 @@
    "split_bill": true,
    "split_item": "语音号码",
    "split_name": "语音IVR",
-   "name": "语音IVR"
+   "name": "语音IVR",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dyvms_voiceNotify_public_cn",
@@ -1522,7 +2032,11 @@
    "split_bill": true,
    "split_item": "语音号码",
    "split_name": "语音通知",
-   "name": "语音通知"
+   "name": "语音通知",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dyvms_voiceNumber_public_cn",
@@ -1531,7 +2045,11 @@
    "split_bill": true,
    "split_item": "语音号码",
    "split_name": "语音号码",
-   "name": "语音号码"
+   "name": "语音号码",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dyvms_voiceSip_public_cn",
@@ -1540,7 +2058,11 @@
    "split_bill": true,
    "split_item": "语音号码",
    "split_name": "语音SIP",
-   "name": "语音SIP"
+   "name": "语音SIP",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "dyvms_voiceSmartcall_public_cn",
@@ -1549,7 +2071,11 @@
    "split_bill": true,
    "split_item": "语音号码",
    "split_name": "智能语音机器人",
-   "name": "智能语音机器人"
+   "name": "智能语音机器人",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "live",
@@ -1558,7 +2084,11 @@
    "split_bill": true,
    "split_item": "域名",
    "split_name": "视频直播",
-   "name": "视频直播"
+   "name": "视频直播",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "newdysms_digital",
@@ -1567,7 +2097,11 @@
    "split_bill": true,
    "split_item": "短信模板",
    "split_name": "数字短信",
-   "name": "数字短信"
+   "name": "数字短信",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "oceanbasepro",
@@ -1577,7 +2111,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "云数据库 OceanBase"
+   "name": "云数据库 OceanBase",
+   "tag_supported": true,
+   "tag_level": "legacy",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "oss",
@@ -1586,7 +2124,11 @@
    "split_bill": true,
    "split_item": "bucket",
    "split_name": "对象存储OSS",
-   "name": "对象存储OSS"
+   "name": "对象存储OSS",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "oss_deepcoldarchive_public_cn",
@@ -1595,7 +2137,11 @@
    "split_bill": true,
    "split_item": "bucket",
    "split_name": "对象存储 OSS 深度冷归档存储容量",
-   "name": "对象存储 OSS 深度冷归档存储容量"
+   "name": "对象存储 OSS 深度冷归档存储容量",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "resourcecenter",
@@ -1606,7 +2152,11 @@
    ],
    "split_bill": false,
    "split_item": "",
-   "name": "资源中心"
+   "name": "资源中心",
+   "tag_supported": true,
+   "tag_level": "legacy",
+   "bill_mode": "instance",
+   "bill_supported": true
   },
   {
    "code": "snapshot",
@@ -1615,7 +2165,11 @@
    "split_bill": true,
    "split_item": "云服务器ECS的资源实例ID",
    "split_name": "快照",
-   "name": "快照"
+   "name": "快照",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   },
   {
    "code": "vod",
@@ -1624,7 +2178,11 @@
    "split_bill": true,
    "split_item": "域名",
    "split_name": "视频点播",
-   "name": "视频点播"
+   "name": "视频点播",
+   "tag_supported": false,
+   "tag_level": "none",
+   "bill_mode": "split",
+   "bill_supported": true
   }
  ]
 }

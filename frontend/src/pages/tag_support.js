@@ -1,6 +1,10 @@
 /**
  * 标签支持度查询页：哪些云产品支持标签 API、哪些支持按资源粒度分账。
  *
+ * 结论列只有两个：
+ *   - 支持标签：✅ 支持 / ❌ 不支持（用户关心的直接答案）
+ *   - 支持分账：✅ 实例型按实例分账 / ✅ 分拆型按资源粒度分账 / ❌ 不支持
+ *
  * 数据来源（静态 JSON，随前端一起发布，无需后端接口）：
  *   /src/data/tag-support.json
  *     - tag API：aliyun-cli v3.7.1 内嵌 OpenAPI 元数据离线导出
@@ -14,7 +18,7 @@ import { dataTable } from "../components/table.js";
 
 export const meta = {
   title: "标签支持度",
-  subtitle: "哪些云产品支持标签 API、哪些能按资源粒度分账（数据来自官方 OpenAPI 元数据与分账明细文档）",
+  subtitle: "哪些云产品支持标签、哪些能按资源粒度分账（数据来自官方 OpenAPI 元数据与分账明细文档）",
 };
 
 const DATA_URL = "./src/data/tag-support.json";
@@ -38,12 +42,6 @@ function apiChips(apis) {
   );
 }
 
-function splitChip(row) {
-  return row.split_bill
-    ? el("span", { className: "chip ok", text: `✅ 分拆到 ${row.split_item || "资源粒度"}` })
-    : el("span", { className: "muted", text: "—" });
-}
-
 function codeCell(row) {
   return el("span", { className: "mono", text: row.code });
 }
@@ -54,44 +52,65 @@ function cnCell(row) {
   return el("span", { text: label });
 }
 
+function yesChip(text) {
+  return el("span", { className: "chip ok", text });
+}
+
+function noChip(text) {
+  return el("span", { className: "chip bad", text });
+}
+
+/** 第一列：支持标签（是/否），一眼可判。 */
+function tagVerdictCell(row) {
+  if (row.tag_supported) return yesChip("✅ 支持");
+  return noChip("❌ 不支持");
+}
+
+/** 第二列：支持分账，区分实例型 / 分拆型 / 不支持。 */
+function billVerdictCell(row) {
+  if (row.bill_mode === "split") return yesChip("✅ 分拆型");
+  if (row.bill_mode === "instance") return yesChip("✅ 实例型");
+  return noChip("❌ 不支持");
+}
+
+/** 补充说明：分账粒度。 */
+function billDetailCell(row) {
+  if (row.bill_mode === "split") {
+    return el("span", { className: "muted small", text: `按 ${row.split_item || "资源"} 拆分` });
+  }
+  if (row.bill_mode === "instance") {
+    return el("span", { className: "muted small", text: "按实例分账" });
+  }
+  return el("span", { className: "muted", text: "—" });
+}
+
 function renderTable(rows) {
   return dataTable({
     columns: [
-      {
-        key: "code",
-        label: "产品 / 商品 code",
-        render: (r) => codeCell(r),
-      },
-      {
-        key: "name",
-        label: "产品中文名",
-        render: (r) => cnCell(r),
-      },
-      {
-        key: "std_apis",
-        label: "标准标签 API",
-        render: (r) => apiChips(r.std_apis),
-      },
-      {
-        key: "legacy_apis",
-        label: "旧式标签 API",
-        render: (r) => apiChips(r.legacy_apis),
-      },
-      {
-        key: "split_bill",
-        label: "按资源粒度分账",
-        render: (r) => splitChip(r),
-      },
+      { key: "tag_supported", label: "标签 API", render: (r) => tagVerdictCell(r) },
+      { key: "bill_supported", label: "标签分账", render: (r) => billVerdictCell(r) },
+      { key: "code", label: "产品 / 商品 code", render: (r) => codeCell(r) },
+      { key: "name", label: "产品中文名", render: (r) => cnCell(r) },
+      { key: "bill_detail", label: "分账粒度", render: (r) => billDetailCell(r) },
+      { key: "std_apis", label: "标准标签 API", render: (r) => apiChips(r.std_apis) },
+      { key: "legacy_apis", label: "旧式标签 API", render: (r) => apiChips(r.legacy_apis) },
     ],
     rows,
     empty: "没有匹配的产品",
   });
 }
 
-function filterRows(rows, keyword) {
+function filterRows(rows, keyword, mode) {
+  let out = rows;
+  if (mode === "tag_yes") out = out.filter((r) => r.tag_supported);
+  if (mode === "tag_no") out = out.filter((r) => !r.tag_supported);
+  if (mode === "bill_yes") out = out.filter((r) => r.bill_supported);
+  if (mode === "bill_no") out = out.filter((r) => !r.bill_supported);
+  if (mode === "split") out = out.filter((r) => r.bill_mode === "split");
+
   const kw = keyword.trim().toLowerCase();
-  if (!kw) return rows;
-  return rows.filter(
+  if (!kw) return out;
+  return out.filter(
     (r) =>
       String(r.code || "").toLowerCase().includes(kw) ||
       String(r.name || "").toLowerCase().includes(kw) ||
@@ -117,18 +136,20 @@ export async function render(container) {
   const kpis = el(
     "div",
     { className: "grid kpis" },
-    kpiCard({ label: "有标签 API 的产品", value: counts.tag_api_products ?? "-" }),
-    kpiCard({ label: "分拆型分账产品", value: counts.split_bill_products ?? "-" }),
-    kpiCard({ label: "总条目", value: counts.total_rows ?? rows.length }),
-    kpiCard({ label: "数据生成日", value: data.generated ?? "-" }),
+    kpiCard({ label: "支持标签 API", value: counts.tag_supported ?? "-" }),
+    kpiCard({ label: "有标签 API（标准）", value: counts.tag_std ?? "-" }),
+    kpiCard({ label: "不支持标签", value: counts.tag_unsupported ?? "-" }),
+    kpiCard({ label: "支持分账", value: counts.bill_supported ?? "-" }),
+    kpiCard({ label: "其中分拆型", value: counts.bill_split ?? "-" }),
   );
 
   const filtered = { rows };
   const tableHost = el("div");
   const countLabel = el("span", { className: "muted small" });
+  let currentMode = "all";
 
   function redraw(keyword) {
-    filtered.rows = filterRows(rows, keyword || "");
+    filtered.rows = filterRows(rows, keyword || "", currentMode);
     tableHost.replaceChildren(renderTable(filtered.rows));
     countLabel.textContent = `共 ${filtered.rows.length} 条`;
   }
@@ -140,10 +161,35 @@ export async function render(container) {
     onInput: (e) => redraw(e.target.value),
   });
 
+  const modes = [
+    { id: "all", label: "全部" },
+    { id: "tag_yes", label: "✅ 支持标签" },
+    { id: "tag_no", label: "❌ 不支持标签" },
+    { id: "bill_yes", label: "✅ 支持分账" },
+    { id: "bill_no", label: "❌ 不支持分账" },
+    { id: "split", label: "分拆型" },
+  ];
+
+  const modeButtons = modes.map((m) =>
+    el("button", {
+      className: "chip",
+      text: m.label,
+      type: "button",
+      onClick: () => {
+        currentMode = m.id;
+        for (const b of modeButtons) b.classList.remove("active");
+        modeButtons.find((b) => b.textContent === m.label).classList.add("ok");
+        redraw(searchInput.value);
+      },
+    }),
+  );
+  modeButtons[0].classList.add("active");
+
   const searchPanel = panel(
     "产品标签 / 分账支持度查询",
     { actions: el("div", { className: "chip-row" }, countLabel) },
     el("div", { className: "toolbar" }, searchInput),
+    el("div", { className: "chip-row" }, modeButtons),
     tableHost,
   );
 
@@ -153,9 +199,9 @@ export async function render(container) {
     el(
       "ul",
       { className: "list" },
-      el("li", { text: notes.tag_api || "标准标签 API：TagResources / UntagResources / ListTagResources" }),
-      el("li", { text: notes.split_bill || "分拆型：出账粒度粗于资源粒度，官方按资源粒度自动拆分。" }),
-      el("li", { text: notes.instance_level || "实例型（ECS/SLB/EIP/RDS 等）默认按实例分账，无需白名单。" }),
+      el("li", { text: "「标签 API」= 产品是否提供 TagResources / UntagResources / ListTagResources 等打标接口。✅ 支持 = 能打标签；❌ 不支持 = 该产品没有标签能力。" }),
+      el("li", { text: "「标签分账」两种模式：实例型 = 按实例粒度默认分账（ECS/SLB/EIP/RDS 等）；分拆型 = 出账粒度粗于资源粒度，官方按资源自动拆分（如 OSS 拆到 bucket）。" }),
+      el("li", { text: "⚠️ 本表只收录了「有标签 API」与「官方分拆清单」两类，因此不含「两项都不支持」的产品（如域名、云监控按量项）。未见某个产品名 ≠ 一定不支持，请先按 code 搜索确认。" }),
       el("li", { text: notes.limitation || "TAG_BILL_SUPPORT 能力位属运行时数据，需 ListSupportResourceTypes 权限查询。" }),
     ),
     el(
