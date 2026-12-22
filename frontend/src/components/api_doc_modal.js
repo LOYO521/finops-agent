@@ -1,10 +1,15 @@
 /**
- * API 文档预览弹层：点 API chip 时调知识库检索，展示该接口的参数说明。
- * 同时保留「在阿里云打开」的外链。
+ * API 文档预览弹层：按产品 code 直接查静态 JSON（api-docs.json），
+ * 展示 summary / 参数表 / 返回字段 / 错误码，并保留阿里云外链。
+ *
+ * 不走 /knowledge/search：向量检索对短产品 code 区分度太低（cms/cdn 等在
+ * top-20 都找回不到自己），直接查静态表更准也更省一次 LLM 调用。
  */
 import { el } from "../components/dom.js";
-import { api } from "../api/client.js";
 
+const DOCS_URL = "./src/data/api-docs.json";
+
+let docsCache = null;
 let currentModal = null;
 
 function onEsc(e) {
@@ -19,16 +24,93 @@ function closeModal() {
   }
 }
 
-/** 去重取前 N 条片段 */
-function pickSnippets(hits, limit = 4) {
-  const out = [];
-  for (const h of hits || []) {
-    const t = String(h.text || "").trim();
-    if (!t || out.includes(t)) continue;
-    out.push(t);
-    if (out.length >= limit) break;
+async function loadDocs() {
+  if (docsCache) return docsCache;
+  const resp = await fetch(DOCS_URL, { cache: "no-store" });
+  if (!resp.ok) throw new Error(`加载接口文档失败（HTTP ${resp.status}）`);
+  docsCache = await resp.json();
+  return docsCache;
+}
+
+function paramTable(params) {
+  const head = el(
+    "tr",
+    {},
+    el("th", { text: "参数" }),
+    el("th", { text: "类型" }),
+    el("th", { text: "必填" }),
+    el("th", { text: "说明" }),
+  );
+  const rows = params.map((p) =>
+    el(
+      "tr",
+      {},
+      el("td", { className: "mono", text: p.name }),
+      el("td", { className: "mono small", text: p.type || "" }),
+      el("td", { text: p.required ? "是" : "否" }),
+      el("td", { className: "small", text: p.desc || "" }),
+    ),
+  );
+  return el("div", { className: "table-wrap" }, el("table", {}, el("thead", {}, head), el("tbody", {}, rows)));
+}
+
+function kvList(items, keyName, valName) {
+  return el(
+    "ul",
+    { className: "list" },
+    items.map((it) =>
+      el("li", {}, el("code", { text: it[keyName] || "" }), ` : ${it[valName] || ""}`),
+    ),
+  );
+}
+
+function renderDoc(container, rec, fallbackUrl) {
+  container.replaceChildren();
+
+  const head = el(
+    "div",
+    { className: "doc-head" },
+    rec.summary ? el("p", { text: rec.summary }) : null,
+    el(
+      "div",
+      { className: "chip-row small muted" },
+      rec.methods ? el("span", { text: rec.methods }) : null,
+      rec.version ? el("span", { text: `版本 ${rec.version}` }) : null,
+    ),
+  );
+  container.append(head);
+
+  if (rec.description) {
+    container.append(el("p", { className: "small", text: rec.description }));
   }
-  return out;
+
+  if (rec.params && rec.params.length) {
+    container.append(el("h4", { text: "请求参数" }));
+    container.append(paramTable(rec.params));
+  }
+
+  if (rec.responses && rec.responses.length) {
+    container.append(el("h4", { text: "返回字段" }));
+    container.append(kvList(rec.responses, "name", "desc"));
+  }
+
+  if (rec.errors && rec.errors.length) {
+    container.append(el("h4", { text: "错误码" }));
+    container.append(kvList(rec.errors, "code", "message"));
+  }
+
+  const url = rec.doc_url || fallbackUrl;
+  if (url) {
+    container.append(
+      el("a", {
+        className: "link",
+        href: url,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        text: "在阿里云查看完整文档 ↗",
+      }),
+    );
+  }
 }
 
 export async function openApiDoc({ api: apiName, product, productName, docUrl }) {
@@ -67,26 +149,20 @@ export async function openApiDoc({ api: apiName, product, productName, docUrl })
     ),
   );
 
-  body.append(el("div", { className: "muted small", text: "正在检索接口文档…" }));
+  body.append(el("div", { className: "muted small", text: "加载接口文档…" }));
   document.body.append(overlay);
   currentModal = overlay;
   document.addEventListener("keydown", onEsc);
 
   try {
-    const data = await api("/knowledge/search", {
-      method: "POST",
-      body: { query: `${apiName} ${product} 参数`, top_k: 6 },
-    });
-
-    // 优先保留该产品的文档片段
-    const all = data.hits || [];
-    const mine = all.filter((h) => String(h.source || "").includes(product));
-    const snippets = pickSnippets(mine.length ? mine : all);
-
-    body.replaceChildren();
-
-    if (docUrl) {
-      body.append(
+    const docs = await loadDocs();
+    const rec = (((docs || {})[product] || {}).apis || {})[apiName];
+    if (!rec) {
+      body.replaceChildren(
+        el("p", {
+          className: "muted small",
+          text: "静态文档表里没有这个接口，请用外链查看官方文档。",
+        }),
         el("a", {
           className: "link",
           href: docUrl,
@@ -95,21 +171,12 @@ export async function openApiDoc({ api: apiName, product, productName, docUrl })
           text: "在阿里云查看完整文档 ↗",
         }),
       );
+      return;
     }
-
-    if (snippets.length) {
-      body.append(el("h4", { text: "知识库检索片段" }));
-      for (const s of snippets) {
-        body.append(el("pre", { className: "doc-snippet", text: s }));
-      }
-    } else {
-      body.append(
-        el("p", { className: "muted small", text: "知识库中暂未检索到该接口文档，可点上方链接查看官方文档。" }),
-      );
-    }
+    renderDoc(body, rec, docUrl);
   } catch (err) {
     body.replaceChildren(
-      el("div", { className: "muted small", text: `检索失败：${err.message || err}` }),
+      el("div", { className: "muted small", text: `加载失败：${err.message || err}` }),
     );
   }
 }
