@@ -1,0 +1,70 @@
+# FinOps Agent 应用：单副本（SQLite ReadWriteOnce + 无状态化前不建议水平扩展）。
+# 镜像需先进入集群：kind load docker-image finops-agent:0.1.2 --name finops
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finops-api
+  namespace: finops
+  labels:
+    app: finops-api
+    app.kubernetes.io/part-of: finops-agent
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate # RWO 卷不支持滚动双实例
+  selector:
+    matchLabels:
+      app: finops-api
+  template:
+    metadata:
+      labels:
+        app: finops-api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+      containers:
+        - name: api
+          image: finops-agent:0.1.2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: finops-config
+            - secretRef:
+                name: finops-secret
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false # uvicorn/临时文件需要可写 /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: finops-data

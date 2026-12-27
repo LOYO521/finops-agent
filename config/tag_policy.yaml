@@ -1,0 +1,23 @@
+# 资源标签合规策略（infrastructure/config/yaml_tag_policy.py 读取，domain/resource/tags.py 评估）
+# 必打标签（标签标准）：AppCode / AppName / BU / CostCenter / Environment（5 键，勿随意改名）
+# 约定：键名/取值以英文枚举为主，禁中文值与空格；Environment 取值有限枚举
+# 覆盖率覆盖率阈值 <90% 标红告警；不支持标签的产品降级用资源组兜底
+coverage_threshold: 90
+required:
+  AppCode:
+    description: 应用编码
+  AppName:
+    description: 应用名称
+  BU:
+    description: 业务单元
+  CostCenter:
+    description: 成本中心
+  Environment:
+    description: 运行环境
+    allowed_values:
+      - prod
+      - staging
+      - test
+      - dev
+resource_group_fallback_products:
+  - slb

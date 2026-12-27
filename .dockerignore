@@ -1,0 +1,23 @@
+# 构建上下文裁剪：只保留运行所需文件
+.git
+.gitignore
+.venv
+.pytest_cache
+.ruff_cache
+.mypy_cache
+htmlcov
+.coverage
+tests
+docs
+specs
+deploy
+.ui-check
+data/sqlite
+data/milvus
+data/exports
+**/__pycache__
+*.pyc
+.env
+*.db
+*.db-wal
+*.db-shm

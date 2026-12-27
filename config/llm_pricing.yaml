@@ -1,0 +1,23 @@
+# 大模型估算单价（元 / 千 tokens）：系统监控页按调用用量估算费用，实际扣费以云厂商账单为准。
+# 模型名需与 LLM_MODEL / DEEPSEEK_MODEL / EMBEDDING_MODEL 一致；未列出的模型只统计 tokens、不计费用。
+# 每次读取监控总览时加载，修改后无需重启。
+currency: CNY
+models:
+  qwen-plus:
+    input_per_1k: 0.0008
+    output_per_1k: 0.002
+  qwen-max:
+    input_per_1k: 0.0024
+    output_per_1k: 0.0096
+  qwen-turbo:
+    input_per_1k: 0.0003
+    output_per_1k: 0.0006
+  deepseek-chat:
+    input_per_1k: 0.002
+    output_per_1k: 0.008
+  deepseek-reasoner:
+    input_per_1k: 0.004
+    output_per_1k: 0.016
+  text-embedding-v3:
+    input_per_1k: 0.0005
+    output_per_1k: 0

@@ -1,0 +1,37 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# --- 环境与密钥 ---
+.env
+.env.local
+
+# --- 数据产物（目录保留，内容不入库） ---
+data/sqlite/*.db
+data/sqlite/*.db-shm
+data/sqlite/*.db-wal
+data/exports/*
+data/milvus/
+data/logs/
+!data/sqlite/.gitkeep
+!data/exports/.gitkeep
+
+# --- 前端 ---
+frontend/node_modules/
+frontend/dist/
+
+# --- 系统/编辑器 ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.qoder/

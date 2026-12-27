@@ -1,0 +1,134 @@
+# 闲置资源判定规则（由 infrastructure/config/yaml_idle_rules.py 读取，domain/resource/idle.py 评估）
+# field 取自 resources.metrics JSON；op 支持 >= > <= < == !=
+rules:
+  - id: ecs_stopped
+    resource_type: ecs
+    field: stopped_days
+    op: ">="
+    value: 7
+    reason: "ECS 停机超过 7 天"
+  - id: ecs_low_cpu
+    resource_type: ecs
+    field: cpu_avg_pct
+    op: "<"
+    value: 5
+    reason: "近 7 天 CPU 均值低于 5%"
+  - id: rds_idle
+    resource_type: rds
+    field: connections_avg
+    op: "<"
+    value: 1
+    reason: "RDS 平均连接数低于 1"
+  - id: eip_unbound
+    resource_type: eip
+    field: bound
+    op: "=="
+    value: false
+    reason: "EIP 未绑定任何资源"
+  - id: oss_low_access
+    resource_type: oss
+    field: requests_7d
+    op: "<"
+    value: 100
+    reason: "OSS 近 7 天请求数低于 100"
+
+# 优化规则引擎（domain/analysis/optimization.py 评估、application/optimization_service.py 扫描）
+# conditions 字段取自 resources.metrics / resources.tags（键归一化匹配）或资源属性
+# （status/resource_type/region_id/resource_id/age_days）；op 支持 >= > <= < == != in；
+# value="@as_of" 表示扫描日；doc_id 为知识库文档稳定 ID（sha1(source)[:16]）。
+# 影响金额 = 资源账期账单成本（缺账单回退 metrics.monthly_cost）× saving_ratio。
+optimization_rules:
+  - code: IDLE_INSTANCE
+    title: 闲置实例
+    problem: 实例近 14 天 CPU 均值低于 5%，疑似长期闲置
+    resource_types: [ecs, rds]
+    conditions:
+      - {field: cpu_avg_pct, op: "<", value: 5}
+      - {field: cpu_low_days, op: ">=", value: 14}
+    window_days: 14
+    saving_ratio: 0.8
+    action: 停机 / 降配 / 释放
+    risk_level: mid
+    doc_id: "bd456d8fc556855d"
+  - code: RIGHTSIZING
+    title: 规格降配
+    problem: 实例近 30 天 CPU 峰值低于 30%，规格偏大
+    resource_types: [ecs, rds]
+    conditions:
+      - {field: cpu_max_pct, op: "<", value: 30}
+      - {field: cpu_max_window_days, op: ">=", value: 30}
+    window_days: 30
+    saving_ratio: 0.4
+    action: 降低一档规格
+    risk_level: low
+    doc_id: "bd456d8fc556855d"
+  - code: UNMOUNTED_DISK
+    title: 未挂载云盘
+    problem: 云盘处于 Available 状态超过 7 天且未挂载实例
+    resource_types: [disk]
+    conditions:
+      - {field: unmounted_days, op: ">", value: 7}
+      - {field: status, op: "==", value: Available}
+    window_days: 7
+    saving_ratio: 1.0
+    action: 快照后释放
+    risk_level: mid
+    doc_id: "01b29ee9a073690b"
+  - code: IDLE_EIP
+    title: 闲置弹性 IP
+    problem: 弹性公网 IP 未绑定任何资源
+    resource_types: [eip]
+    conditions:
+      - {field: bound, op: "==", value: false}
+    window_days: 0
+    saving_ratio: 1.0
+    action: 释放
+    risk_level: low
+    doc_id: "bd456d8fc556855d"
+  - code: PRICING_CONVERT
+    title: 付费方式转换
+    problem: 实例按量付费超过 3 个月且负载稳定，可转包年包月或节省计划
+    resource_types: [ecs, rds]
+    conditions:
+      - {field: charge_type, op: "==", value: postpaid}
+      - {field: postpaid_months, op: ">=", value: 3}
+      - {field: stable, op: "==", value: true}
+    window_days: 90
+    saving_ratio: 0.3
+    action: 转为包年包月 / 节省计划（省 20–40%）
+    risk_level: low
+    doc_id: "4efc8a92481f1603"
+  - code: SPOT_REPLACE
+    title: 抢占式替换
+    problem: 离线批处理实例可使用抢占式实例降低成本
+    resource_types: [ecs]
+    conditions:
+      - {field: workload_type, op: "==", value: batch}
+    window_days: 0
+    saving_ratio: 0.75
+    action: 替换为抢占式实例（省 70–80%）
+    risk_level: high
+    doc_id: "b82044eb80dfd262"
+  - code: SNAPSHOT_REDUNDANT
+    title: 快照冗余
+    problem: 自动快照保留周期超过 90 天，存在冗余快照成本
+    resource_types: [snapshot, disk]
+    conditions:
+      - {field: auto_snapshot_retention_days, op: ">", value: 90}
+    window_days: 90
+    saving_ratio: 0.6
+    action: 调整自动快照保留策略
+    risk_level: low
+    doc_id: "01b29ee9a073690b"
+  - code: TEMP_EXPIRED
+    title: 临时资源到期
+    problem: 临时资源（lifecycle=temp）已超过 expire_at 到期日
+    resource_types: []
+    conditions:
+      - {field: lifecycle, op: "==", value: temp}
+      - {field: expire_at, op: "<", value: "@as_of"}
+    window_days: 0
+    saving_ratio: 1.0
+    action: 通知 owner 清理
+    risk_level: mid
+    doc_id: "bd456d8fc556855d"

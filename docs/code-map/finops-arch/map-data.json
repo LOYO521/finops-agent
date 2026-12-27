@@ -1,0 +1,566 @@
+{
+  "meta": {
+    "title": "FinOps Agent 架构全景图 · 架构 Onboarding",
+    "h1": "FinOps Agent 架构全景图",
+    "subtitle": "项目 <b>finops-agent v0.1.2</b> · 阿里云 FinOps 智能成本分析系统 · 基线 <b>main@2026-12</b> · 入口 → 编排 → 技能 → 基础设施",
+    "stats": [
+      { "num": "77", "lbl": "Python 源码文件" },
+      { "num": "8", "lbl": "Agent Skills" },
+      { "num": "9", "lbl": "API 路由模块" },
+      { "num": "6", "lbl": "前端页面" }
+    ],
+    "project": "finops-agent",
+    "docCap": "模块说明 · 架构 Onboarding",
+    "slug": "finops-arch",
+    "welcomeSub": "FinOps Agent v0.1.2 · 分层全景 · 一次分析请求的完整生命周期",
+    "welcomeItems": [
+      { "icon": "🧭", "html": "点上方<b>「跟着流程走」</b>导航条，10 站走完一次分析请求：入口 → 编排 → 技能 → 存储 → 返回" },
+      { "icon": "🔍", "html": "左侧工程树按 <b>src/finops → frontend → deploy</b> 组织，支持搜索过滤" },
+      { "icon": "🔗", "html": "自由探索：树 / 图 / 右侧说明卡<b>三方点击联动</b>，每张卡含职责 + 关键类 + 改动高频区" }
+    ]
+  },
+  "tabs": ["over", "seq", "flow"],
+  "over": "flowchart LR\n    classDef newc fill:#e6f6ec,stroke:#17a45f,stroke-width:2px,color:#0b5c3a\n    classDef oldc fill:#f1f3f6,stroke:#9aa3af,stroke-width:1.2px,stroke-dasharray:5 3,color:#5a6068\n    classDef warnc fill:#fff4e0,stroke:#e6a23c,stroke-width:1.6px,color:#7a4101\n    classDef extc fill:#eaf1fe,stroke:#3574f0,stroke-width:1.6px,color:#1c3257\n    classDef errc fill:#fdecec,stroke:#e5484d,stroke-width:1.8px,color:#b3232a\n\n    subgraph ENTRY[\"🖥️ 入口层 · Entry\"]\n        direction TB\n        FE[\"浏览器看板 frontend/src/main.js<br/>原生 JS 单页 · 免构建\"]\n        FAPI[\"api/client.js<br/>fetch + X-API-Key\"]\n        APP[\"main.py · create_app<br/>lifespan · CORS · 静态挂载\"]\n        ROUTER[\"api/v1 路由汇总 · 9 模块<br/>health · bills · resources · tags<br/>knowledge · analysis · dashboard · skills · jobs\"]\n    end\n\n    subgraph COREG[\"🧱 核心层 · Core\"]\n        direction TB\n        CFG[\"core.config<br/>Settings · get_settings\"]\n        SECU[\"core.security<br/>require_api_key\"]\n        ERRH[\"core.errors<br/>AppError · 统一异常处理器\"]\n        PER[\"core.periods · money<br/>parse_period · period_bounds · 金额精度\"]\n        PROMPT[\"core.prompts<br/>prompt 模板渲染\"]\n    end\n\n    subgraph ORCH[\"⚙️ Agent 编排层 · Orchestration\"]\n        direction TB\n        RUNTIME[\"agent.runtime · run_analysis<br/>plan → act → reflect → final\"]\n        PLANNER[\"agent.planner<br/>plan / reflect 双规划 · 回退\"]\n        EXEC[\"agent.executor · execute(step)<br/>校验 · 超时 20s · 重试 1 次\"]\n        MEMORY[\"agent.memory · RunMemory<br/>预算 8 次 · 去重 · 失败记录\"]\n        REPORT[\"agent.reporter · compose(question, memory)<br/>结论组装 · 金额可追溯\"]\n    end\n\n    subgraph SVC[\"📦 业务服务层 · Services\"]\n        direction TB\n        ASVC[\"services.analysis<br/>create_run · stream_events\"]\n        BSVC[\"services.billing<br/>账期汇总 · 趋势补零\"]\n        CCSVC[\"services.costcenter<br/>CostCenter → AppCode → 产品\"]\n        DSVC[\"services.dashboard<br/>KPI · Top 产品\"]\n        ALLOC[\"services.allocation<br/>分账落库\"]\n        KSVC[\"services.knowledge<br/>检索问答 · 索引重建\"]\n        RSVC[\"services.resources<br/>清单 · 闲置识别\"]\n    end\n\n    subgraph SKILL[\"🧠 技能层 · Skills\"]\n        direction TB\n        REG[\"skills.registry · base<br/>BaseSkill 协议 · bootstrap\"]\n        SKBILL[\"billing.query_bill · summarize_cost\"]\n        SKTAG[\"tag.allocate_cost\"]\n        SKRES[\"resource.list_resources · idle_detection\"]\n        SKANA[\"analysis.detect_anomaly · recommendations\"]\n        SKKB[\"knowledge.search_best_practice\"]\n    end\n\n    subgraph DM[\"🧩 领域层 · Domain\"]\n        direction TB\n        ENT[\"domain.entities<br/>BillRecord · ResourceRecord · AnomalyFinding\"]\n        ENU[\"domain.enums<br/>RunStatus\"]\n    end\n\n    subgraph INFRA[\"🔌 基础设施 · Infrastructure\"]\n        direction TB\n        REPO[\"db.sqlite.repositories<br/>bills · resources · runs · jobs\"]\n        ORM[\"db.sqlite.models · session<br/>Bill · Resource · TagAllocation<br/>AnalysisRun · SyncJob\"]\n        MILC[\"db.milvus.client<br/>惰性连接 · upsert · search\"]\n        RAGP[\"rag.pipeline · answer()<br/>检索 → 上下文 → 引用回答\"]\n        LLMC[\"integrations.llm<br/>complete · embed（DashScope）\"]\n        ALIC[\"integrations.aliyun<br/>query_instance_bill · list_ecs_instances\"]\n        SYNC[\"scripts/sync_bills · seed_demo_data<br/>数据同步与演示数据\"]\n    end\n\n    subgraph EXT[\"☁️ 外部依赖\"]\n        direction TB\n        BSS[\"阿里云 BSS OpenAPI<br/>DescribeInstanceBill\"]\n        ECS[\"阿里云 ECS API<br/>DescribeInstances\"]\n        DS[\"DashScope<br/>qwen-plus · text-embedding-v3\"]\n        MVS[\"Milvus Server<br/>finops_knowledge\"]\n        DBF[(\"SQLite 文件<br/>data/sqlite/finops.db\")]\n    end\n\n    subgraph OPS[\"🧪 工程支撑\"]\n        direction TB\n        FPAGE[\"pages 六页<br/>overview · bills · costcenters<br/>allocation · knowledge · analysis\"]\n        FCOMP[\"components · chart · kpi · table<br/>markdown · dom · state\"]\n        TESTS[\"tests · ruff · pytest<br/>59 用例质量门禁\"]\n        DEPLOY[\"deploy · docker-compose · k8s<br/>compose 18000 · k8s 8012\"]\n    end\n\n    FE --> FAPI --> ROUTER\n    FE --> FPAGE --> FCOMP\n    APP --> ROUTER\n    ROUTER --> SECU\n    ROUTER --> ERRH\n    ROUTER --> ASVC\n    ROUTER --> BSVC\n    ROUTER --> CCSVC\n    ROUTER --> DSVC\n    ROUTER --> ALLOC\n    ROUTER --> KSVC\n    ROUTER --> RSVC\n    ASVC --> RUNTIME\n    RUNTIME --> PLANNER\n    RUNTIME --> EXEC\n    RUNTIME --> MEMORY\n    RUNTIME --> REPORT\n    PLANNER --> LLMC\n    PLANNER --> REG\n    EXEC --> REG\n    REG --> SKBILL\n    REG --> SKTAG\n    REG --> SKRES\n    REG --> SKANA\n    REG --> SKKB\n    BSVC --> SKBILL\n    CCSVC --> REPO\n    DSVC --> REPO\n    ALLOC --> SKTAG\n    RSVC --> SKRES\n    KSVC --> RAGP\n    SKBILL --> REPO\n    SKTAG --> REPO\n    SKRES --> REPO\n    SKANA --> REPO\n    SKKB --> RAGP\n    REPO --> ORM\n    REPO --> DBF\n    ORM --> DBF\n    RAGP --> MILC\n    RAGP --> LLMC\n    MILC --> MVS\n    LLMC --> DS\n    ALIC --> BSS\n    ALIC --> ECS\n    ALIC --> REPO\n    SYNC --> ALIC\n    CFG -.配置注入.-> APP\n    CFG -.配置注入.-> LLMC\n    PER -.账期口径.-> PLANNER\n\n    class FE,FAPI,APP,ROUTER,FPAGE,FCOMP newc\n    class RUNTIME,PLANNER,EXEC,MEMORY,REPORT warnc\n    class ASVC,BSVC,CCSVC,DSVC,ALLOC,KSVC,RSVC,SKBILL,SKTAG,SKRES,SKANA,SKKB,REG oldc\n    class ENT,ENU,CFG,SECU,PER,PROMPT oldc\n    class REPO,ORM,MILC,RAGP,LLMC,ALIC,SYNC oldc\n    class BSS,ECS,DS,MVS,DBF extc\n    class ERRH errc\n    class TESTS,DEPLOY oldc",
+  "seq": "sequenceDiagram\n    autonumber\n    participant FE as 浏览器看板<br/>frontend\n    participant API as analysis 路由<br/>POST /analysis/runs\n    participant SVC as services.analysis<br/>create_run · stream_events\n    participant RT as agent.runtime<br/>run_analysis\n    participant PL as agent.planner<br/>plan / reflect\n    participant EX as agent.executor<br/>execute(step)\n    participant REG as skills.registry<br/>get(step.skill)\n    participant SK as billing.summarize_cost<br/>run(payload)\n    participant DB as db.sqlite<br/>runs_repo · bills_repo\n    participant REP as agent.reporter<br/>compose(question, memory)\n\n    FE->>API: POST /analysis/runs 提交问题\n    API->>SVC: create_run(question)\n    SVC->>DB: 落库 run（status=running）\n    SVC-->>FE: 立即返回 run_id\n    FE->>API: GET /analysis/runs/run_id/stream\n    API->>SVC: stream_events(run_id)\n    SVC->>RT: run_analysis(question)\n    RT->>PL: plan(question, today)\n    PL->>PL: extract_period 解析账期 · LLM 或启发式\n    PL-->>RT: PlanStep 列表（最多 6 步）\n    SVC-->>FE: SSE event: plan\n    loop 每个 PlanStep（预算 8 次）\n        RT->>EX: execute(step)\n        EX->>REG: get(step.skill)\n        REG-->>EX: BaseSkill\n        EX->>EX: input_model 校验 · 超时 20s · 重试 1 次\n        EX->>SK: run(payload)\n        SK->>DB: 聚合账期账单\n        SK-->>EX: 输出模型\n        EX-->>RT: ToolResult（ok 或 error_code）\n        SVC->>DB: append_events(tool)\n        SVC-->>FE: SSE event: tool\n    end\n    RT->>PL: reflect(question, memory)\n    PL-->>RT: 补充步骤（最多 2 轮）\n    RT->>REP: compose(question, memory)\n    REP-->>RT: AgentResult（Markdown + 引用）\n    RT-->>SVC: event delta / final / done\n    SVC->>DB: finish_run(DONE, result)\n    SVC-->>FE: SSE 推送完毕\n    Note over FE,REP: 断线可 GET /analysis/runs 回放全部事件",
+  "flow": "flowchart TB\n    classDef newc fill:#e6f6ec,stroke:#17a45f,stroke-width:2px,color:#0b5c3a\n    classDef oldc fill:#f1f3f6,stroke:#9aa3af,stroke-width:1.2px,stroke-dasharray:5 3,color:#5a6068\n    classDef warnc fill:#fff4e0,stroke:#e6a23c,stroke-width:1.6px,color:#7a4101\n    classDef errc fill:#fdecec,stroke:#e5484d,stroke-width:1.8px,color:#b3232a\n    classDef extc fill:#eaf1fe,stroke:#3574f0,stroke-width:1.6px,color:#1c3257\n\n    START[\"agent.planner · plan(question, today)<br/>extract_period 先解析账期\"]\n    CK{\"LLMClient.configured<br/>DASHSCOPE_API_KEY ?\"}\n    LCALL[\"_llm_plan<br/>注入工具清单 + plan 模板\"]\n    POK{\"输出 JSON 可解析<br/>且步骤逐项校验通过 ?\"}\n    EMPTY{\"过滤执行依赖技能后<br/>仍有步骤 ?\"}\n    PIN1[\"pin_steps（LLM 计划）<br/>period 覆盖 · 账期口径固定\"]\n    RET1[\"返回 (steps, llm)\"]\n    WARN[\"LLMError / 解析失败<br/>warning 后静默回退\"]\n    HEUR[\"heuristic_plan<br/>关键词 → 意图 → 技能序列\"]\n    HIT{\"命中意图 ?\"}\n    OVER[\"兜底 summarize_cost<br/>账期概览\"]\n    SORT[\"_dedup 去重 · 最多 6 步<br/>汇总口径优先\"]\n    PIN2[\"pin_steps（启发式计划）\"]\n    RET2[\"返回 (steps, heuristic)\"]\n    PIN[\"pin_steps 统一固定口径<br/>query_bill → 固定 start/end<br/>allocate_cost → 固定 tag_key<br/>detect_anomaly → 维度白名单\"]\n\n    START --> CK\n    CK -- 未配置 --> HEUR\n    CK -- 已配置 --> LCALL --> POK\n    POK -- 否 --> WARN --> HEUR\n    POK -- 是 --> EMPTY\n    EMPTY -- 否 --> HEUR\n    EMPTY -- 是 --> PIN1 --> RET1\n    HEUR --> HIT\n    HIT -- 否 --> OVER --> SORT\n    HIT -- 是 --> SORT\n    SORT --> PIN2 --> RET2\n    PIN1 -.共用策略.-> PIN\n    PIN2 -.共用策略.-> PIN\n\n    class START,CK,LCALL,POK,EMPTY,HEUR,HIT,OVER,SORT newc\n    class PIN1,PIN2,PIN,RET1,RET2 warnc\n    class WARN errc",
+  "tree": [
+    {
+      "t": "module",
+      "n": "finops-agent",
+      "children": [
+        {
+          "t": "pkg",
+          "n": "src/finops",
+          "children": [
+            {
+              "t": "class",
+              "n": "main.py：FastAPI 入口",
+              "b": "new",
+              "doc": "entry",
+              "kw": ["main.py"],
+              "children": [
+                { "t": "method", "n": "create_app()：装配 + 静态挂载", "b": "new", "doc": "entry", "kw": ["create_app"] },
+                { "t": "method", "n": "lifespan：init_db + 恢复中断任务", "b": "new", "doc": "entry", "kw": ["lifespan"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "api/v1 · 9 路由",
+              "children": [
+                { "t": "class", "n": "__init__.py：路由汇总", "b": "new", "doc": "entry", "kw": ["api/v1"] },
+                { "t": "class", "n": "health.py", "b": "new", "doc": "entry", "kw": ["health"] },
+                { "t": "class", "n": "bills.py", "b": "new", "doc": "entry", "kw": ["bills"] },
+                { "t": "class", "n": "resources.py", "b": "new", "doc": "entry", "kw": ["resources"] },
+                { "t": "class", "n": "tags.py", "b": "new", "doc": "entry", "kw": ["tags"] },
+                { "t": "class", "n": "knowledge.py", "b": "new", "doc": "entry", "kw": ["knowledge"] },
+                { "t": "class", "n": "analysis.py", "b": "new", "doc": "entry", "kw": ["analysis"] },
+                { "t": "class", "n": "dashboard.py", "b": "new", "doc": "entry", "kw": ["dashboard"] },
+                { "t": "class", "n": "skills.py", "b": "new", "doc": "entry", "kw": ["skills"] },
+                { "t": "class", "n": "jobs.py", "b": "new", "doc": "entry", "kw": ["jobs"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "core · 核心",
+              "children": [
+                {
+                  "t": "class",
+                  "n": "config.py",
+                  "b": "old",
+                  "doc": "core",
+                  "kw": ["core.config"],
+                  "children": [
+                    { "t": "method", "n": "get_settings()：lru_cache 全局配置", "b": "old", "doc": "core", "kw": ["get_settings"] }
+                  ]
+                },
+                {
+                  "t": "class",
+                  "n": "security.py",
+                  "b": "new",
+                  "doc": "entry",
+                  "kw": ["core.security"],
+                  "children": [
+                    { "t": "method", "n": "require_api_key()：X-API-Key 校验", "b": "new", "doc": "entry", "kw": ["require_api_key"] }
+                  ]
+                },
+                {
+                  "t": "class",
+                  "n": "errors.py",
+                  "b": "new",
+                  "doc": "entry",
+                  "kw": ["core.errors"],
+                  "children": [
+                    { "t": "method", "n": "AppError + 统一异常处理器", "b": "new", "doc": "entry", "kw": ["AppError"] }
+                  ]
+                },
+                {
+                  "t": "class",
+                  "n": "periods.py · money.py",
+                  "b": "old",
+                  "doc": "core",
+                  "kw": ["core.periods"],
+                  "children": [
+                    { "t": "method", "n": "parse_period() / period_bounds()", "b": "old", "doc": "core", "kw": ["period_bounds"] }
+                  ]
+                },
+                { "t": "class", "n": "prompts.py", "b": "old", "doc": "core", "kw": ["core.prompts"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "agent · 编排",
+              "children": [
+                {
+                  "t": "class",
+                  "n": "runtime.py",
+                  "b": "mod",
+                  "doc": "agent",
+                  "kw": ["agent.runtime"],
+                  "children": [
+                    { "t": "method", "n": "run_analysis()：主循环 + 事件流", "b": "mod", "doc": "agent", "kw": ["run_analysis"] }
+                  ]
+                },
+                {
+                  "t": "class",
+                  "n": "planner.py",
+                  "b": "mod",
+                  "doc": "agent",
+                  "kw": ["agent.planner"],
+                  "children": [
+                    { "t": "method", "n": "plan()：LLM 优先，启发式回退", "b": "mod", "doc": "agent", "kw": ["plan / reflect"] },
+                    { "t": "method", "n": "extract_period()：账期解析", "b": "mod", "doc": "agent", "kw": ["extract_period"] },
+                    { "t": "method", "n": "heuristic_plan()：关键词意图", "b": "mod", "doc": "agent", "kw": ["heuristic_plan"] },
+                    { "t": "method", "n": "pin_steps()：账期口径代码层固定", "b": "mod", "doc": "agent", "kw": ["pin_steps"] },
+                    { "t": "method", "n": "reflect()：复盘补步（最多 2 轮）", "b": "mod", "doc": "agent", "kw": ["reflect(question, memory)"] }
+                  ]
+                },
+                {
+                  "t": "class",
+                  "n": "executor.py",
+                  "b": "mod",
+                  "doc": "agent",
+                  "kw": ["agent.executor"],
+                  "children": [
+                    { "t": "method", "n": "execute()：校验 + 超时 + 重试", "b": "mod", "doc": "agent", "kw": ["execute(step)"] }
+                  ]
+                },
+                {
+                  "t": "class",
+                  "n": "memory.py",
+                  "b": "mod",
+                  "doc": "agent",
+                  "kw": ["agent.memory"],
+                  "children": [
+                    { "t": "method", "n": "RunMemory：预算 8 · 去重 · last_ok", "b": "mod", "doc": "agent", "kw": ["RunMemory"] }
+                  ]
+                },
+                {
+                  "t": "class",
+                  "n": "reporter.py",
+                  "b": "mod",
+                  "doc": "agent",
+                  "kw": ["agent.reporter"],
+                  "children": [
+                    { "t": "method", "n": "compose()：Markdown 结论组装", "b": "mod", "doc": "agent", "kw": ["compose(question, memory)"] }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "services · 业务服务",
+              "children": [
+                {
+                  "t": "class",
+                  "n": "analysis.py",
+                  "b": "mod",
+                  "doc": "services",
+                  "kw": ["services.analysis"],
+                  "children": [
+                    { "t": "method", "n": "create_run()：后台任务", "b": "mod", "doc": "services", "kw": ["create_run"] },
+                    { "t": "method", "n": "stream_events()：SSE 增量 + 回放", "b": "mod", "doc": "services", "kw": ["stream_events"] }
+                  ]
+                },
+                { "t": "class", "n": "billing.py", "b": "mod", "doc": "services", "kw": ["services.billing"] },
+                { "t": "class", "n": "costcenter.py", "b": "mod", "doc": "services", "kw": ["services.costcenter"] },
+                { "t": "class", "n": "dashboard.py", "b": "mod", "doc": "services", "kw": ["services.dashboard"] },
+                { "t": "class", "n": "allocation.py", "b": "mod", "doc": "services", "kw": ["services.allocation"] },
+                { "t": "class", "n": "knowledge.py", "b": "mod", "doc": "services", "kw": ["services.knowledge"] },
+                { "t": "class", "n": "resources.py", "b": "mod", "doc": "services", "kw": ["services.resources"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "skills · 技能",
+              "children": [
+                { "t": "class", "n": "base.py：BaseSkill 协议", "b": "mod", "doc": "skills", "kw": ["BaseSkill"] },
+                {
+                  "t": "class",
+                  "n": "registry.py",
+                  "b": "mod",
+                  "doc": "skills",
+                  "kw": ["skills.registry"],
+                  "children": [
+                    { "t": "method", "n": "get()：查找 + lazy bootstrap", "b": "mod", "doc": "skills", "kw": ["get(step.skill)"] },
+                    { "t": "method", "n": "bootstrap()：导入即注册", "b": "mod", "doc": "skills", "kw": ["bootstrap"] }
+                  ]
+                },
+                {
+                  "t": "pkg",
+                  "n": "billing 域",
+                  "children": [
+                    { "t": "class", "n": "query_bill", "b": "mod", "doc": "skills", "kw": ["query_bill"] },
+                    { "t": "class", "n": "summarize_cost", "b": "mod", "doc": "skills", "kw": ["summarize_cost"] }
+                  ]
+                },
+                {
+                  "t": "pkg",
+                  "n": "tag 域",
+                  "children": [
+                    { "t": "class", "n": "allocate_cost", "b": "mod", "doc": "skills", "kw": ["allocate_cost"] }
+                  ]
+                },
+                {
+                  "t": "pkg",
+                  "n": "resource 域",
+                  "children": [
+                    { "t": "class", "n": "list_resources", "b": "mod", "doc": "skills", "kw": ["list_resources"] },
+                    { "t": "class", "n": "idle_detection", "b": "mod", "doc": "skills", "kw": ["idle_detection"] }
+                  ]
+                },
+                {
+                  "t": "pkg",
+                  "n": "analysis 域",
+                  "children": [
+                    { "t": "class", "n": "detect_anomaly", "b": "mod", "doc": "skills", "kw": ["detect_anomaly"] },
+                    { "t": "class", "n": "recommendations", "b": "mod", "doc": "skills", "kw": ["recommendations"] }
+                  ]
+                },
+                {
+                  "t": "pkg",
+                  "n": "knowledge 域",
+                  "children": [
+                    { "t": "class", "n": "search_best_practice", "b": "mod", "doc": "skills", "kw": ["search_best_practice"] }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "domain · 领域",
+              "children": [
+                {
+                  "t": "class",
+                  "n": "entities.py：frozen dataclass",
+                  "b": "old",
+                  "doc": "domain",
+                  "kw": ["domain.entities"],
+                  "children": [
+                    { "t": "method", "n": "BillRecord / ResourceRecord", "b": "old", "doc": "domain", "kw": ["BillRecord"] }
+                  ]
+                },
+                { "t": "class", "n": "enums.py", "b": "old", "doc": "domain", "kw": ["RunStatus"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "db · 存储",
+              "children": [
+                {
+                  "t": "pkg",
+                  "n": "sqlite",
+                  "children": [
+                    { "t": "class", "n": "models.py：5 张表 ORM", "b": "old", "doc": "db", "kw": ["db.sqlite.models"] },
+                    { "t": "class", "n": "session.py：engine + init_db", "b": "old", "doc": "db", "kw": ["models · session"] },
+                    {
+                      "t": "class",
+                      "n": "repositories/",
+                      "b": "old",
+                      "doc": "db",
+                      "kw": ["db.sqlite.repositories"],
+                      "children": [
+                        { "t": "class", "n": "bills_repo · resources_repo", "b": "old", "doc": "db", "kw": ["runs_repo"] },
+                        { "t": "class", "n": "runs_repo · jobs_repo", "b": "old", "doc": "db", "kw": ["append_events"] }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "t": "pkg",
+                  "n": "milvus",
+                  "children": [
+                    { "t": "class", "n": "client.py：惰性连接", "b": "old", "doc": "db", "kw": ["db.milvus.client"] }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "integrations · 适配",
+              "children": [
+                {
+                  "t": "class",
+                  "n": "aliyun/client.py",
+                  "b": "old",
+                  "doc": "integrations",
+                  "kw": ["integrations.aliyun"],
+                  "children": [
+                    { "t": "method", "n": "query_instance_bill()：BSS 翻页 + 聚合", "b": "old", "doc": "integrations", "kw": ["query_instance_bill"] },
+                    { "t": "method", "n": "list_ecs_instances()：ECS 快照", "b": "old", "doc": "integrations", "kw": ["list_ecs_instances"] }
+                  ]
+                },
+                {
+                  "t": "class",
+                  "n": "llm/client.py",
+                  "b": "old",
+                  "doc": "integrations",
+                  "kw": ["integrations.llm"],
+                  "children": [
+                    { "t": "method", "n": "complete() / embed()：DashScope 兼容", "b": "old", "doc": "integrations", "kw": ["complete · embed"] }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "rag · 知识库",
+              "children": [
+                {
+                  "t": "class",
+                  "n": "pipeline.py",
+                  "b": "old",
+                  "doc": "rag",
+                  "kw": ["rag.pipeline"],
+                  "children": [
+                    { "t": "method", "n": "answer()：检索 → 上下文 → 引用", "b": "old", "doc": "rag", "kw": ["answer()"] }
+                  ]
+                },
+                { "t": "class", "n": "retriever.py / embedder.py", "b": "old", "doc": "rag", "kw": ["检索 → 上下文"] },
+                { "t": "class", "n": "chunker.py / ingest.py", "b": "old", "doc": "rag", "kw": ["finops_knowledge"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "schemas · Pydantic 模型",
+              "children": [
+                { "t": "class", "n": "common / bills / costcenter / analysis…" }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "pkg",
+          "n": "frontend · 看板",
+          "children": [
+            { "t": "class", "n": "src/main.js：hash 路由", "b": "old", "doc": "frontend", "kw": ["main.js"] },
+            { "t": "class", "n": "src/api/client.js：fetch 封装", "b": "old", "doc": "frontend", "kw": ["api/client.js"] },
+            {
+              "t": "pkg",
+              "n": "pages 六页",
+              "children": [
+                { "t": "class", "n": "overview · bills", "b": "old", "doc": "frontend", "kw": ["overview · bills"] },
+                { "t": "class", "n": "costcenters", "b": "old", "doc": "frontend", "kw": ["costcenters"] },
+                { "t": "class", "n": "allocation · knowledge", "b": "old", "doc": "frontend", "kw": ["allocation · knowledge"] },
+                { "t": "class", "n": "analysis：消费 SSE", "b": "old", "doc": "frontend", "kw": ["knowledge · analysis"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "components",
+              "children": [
+                { "t": "class", "n": "chart · kpi · table · markdown", "b": "old", "doc": "frontend", "kw": ["chart · kpi · table"] }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "pkg",
+          "n": "工程支撑",
+          "children": [
+            {
+              "t": "pkg",
+              "n": "deploy",
+              "children": [
+                { "t": "class", "n": "docker-compose.yml", "b": "old", "doc": "ops", "kw": ["docker-compose"] },
+                { "t": "class", "n": "k8s/（清单 + Milvus）", "b": "old", "doc": "ops", "kw": ["compose 18000"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "scripts",
+              "children": [
+                { "t": "class", "n": "sync_bills.py", "b": "old", "doc": "sync-flow", "kw": ["sync_bills"] },
+                { "t": "class", "n": "seed_demo_data.py", "b": "old", "doc": "sync-flow", "kw": ["seed_demo_data"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "tests",
+              "children": [
+                { "t": "class", "n": "unit / integration / e2e", "b": "old", "doc": "ops", "kw": ["pytest"] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "id": "entry",
+      "b": "新增",
+      "t": "入口层 — main.py 与 api/v1，一次请求的门房",
+      "f": "src/finops/main.py · api/v1/*.py · core/security.py · core/errors.py",
+      "body": "<ul><li><b>定位</b>：所有流量从这里进——FastAPI 应用工厂 + 9 个路由模块，统一挂 /api/v1，除 /healthz 外全部要求 X-API-Key。</li><li><b>装配要点</b>：<code>create_app()</code> 中 lifespan 先 <code>init_db()</code> 再 <code>recover_stale_runs()</code>（把上次进程遗留的 running 任务标记失败）；静态前端<code>必须最后挂载</code>，否则 <code>/</code> 会遮蔽 API 路由。</li><li><b>错误协议</b>：<code>AppError(code, message, status)</code> + <code>register_exception_handlers</code> 统一输出 JSON 错误体，前端按 code 分支处理。</li><li><b>关键类</b>：main.py · api/v1/__init__.py · core/security.py · core/errors.py。</li><li><b>改动高频区</b>：新增页面/接口时改 <code>api/v1/__init__.py</code> 的模块清单与对应路由文件；认证逻辑在 <code>require_api_key</code>。</li></ul>"
+    },
+    {
+      "id": "core",
+      "b": "复用",
+      "t": "核心层 — 配置、账期口径与横切工具",
+      "f": "src/finops/core/{config,periods,money,prompts}.py",
+      "body": "<ul><li><b>定位</b>：与业务无关的横切能力，被所有层依赖，自身不依赖任何业务模块。</li><li><b>config.py</b>：pydantic-settings 从 <code>.env</code> 读取全部配置，<code>get_settings()</code> 用 lru_cache 保证单例；<code>sqlite_uri</code> 自动建目录。</li><li><b>periods.py</b>：<code>parse_period()</code> / <code>period_bounds()</code> 统一账期口径（左闭右开），<code>previous_month()</code> 兜底默认月。</li><li><b>money.py</b>：Decimal 量化，金额全程禁用 float。</li><li><b>改动高频区</b>：periods 是账期类 bug 高发区（0.1.2 修过 day 缺省逻辑）；prompts 改 prompt 模板渲染入口 <code>render_prompt(name)</code>。</li></ul>"
+    },
+    {
+      "id": "agent",
+      "b": "调整",
+      "t": "Agent 编排 — plan → act → reflect → final 五件套",
+      "f": "src/finops/agent/{runtime,planner,executor,memory,reporter}.py",
+      "body": "<ul><li><b>runtime</b>：<code>run_analysis()</code> 主循环——规划、执行、复盘补步（最多 2 轮）、组装，逐事件 yield 给 SSE。</li><li><b>planner 双规划</b>：优先 LLM 规划（注入工具清单），任何失败静默回退<code>heuristic_plan</code> 关键词规则；<code>pin_steps</code> 把账期/标签键<code>在代码层固定为用户事实</code>，不让模型编造年份。</li><li><b>executor</b>：校验 input_model → 20s 超时 → 失败重试 1 次 → 结构化 ToolResult（error_code 进事件流）。</li><li><b>memory</b>：<code>RunMemory</code> 预算 8 次调用、按 skill+input 去重、<code>last_ok()</code> 供 reporter 追溯；<b>reporter</b> 只用工具返回值拼 Markdown，保证金额可追溯。</li><li><b>改动高频区</b>：新增意图规则改 <code>heuristic_plan</code>；调整复盘策略改 <code>reflect</code> 与 <code>_findings_from_memory</code>。</li></ul>"
+    },
+    {
+      "id": "services",
+      "b": "调整",
+      "t": "业务服务层 — API 只依赖 services",
+      "f": "src/finops/services/*.py",
+      "body": "<ul><li><b>定位</b>：编排 skills / 仓储 / integrations 的业务语义层；API 路由不直接碰会话与技能。</li><li><b>analysis.py</b>：<code>create_run</code> 建任务后台执行、事件逐条落库、<code>stream_events</code> 0.2s 轮询增量推 SSE（断线可回放）。</li><li><b>costcenter.py</b>：CostCenter → AppCode → 产品 两级聚合（0.1.2 新增，历史账期默认退到最后一天）。</li><li><b>其余</b>：billing（趋势补零）、dashboard（KPI）、allocation（分账落库）、knowledge（Milvus 不可用返回 503）、resources（闲置规则引擎）。</li><li><b>改动高频区</b>：看板指标口径改 billing/dashboard；新聚合视图参考 costcenter 的分组模式。</li></ul>"
+    },
+    {
+      "id": "skills",
+      "b": "调整",
+      "t": "技能层 — 8 个 Skill 统一协议，Agent 的工具箱",
+      "f": "src/finops/skills/{base,registry}.py + 5 个领域包",
+      "body": "<ul><li><b>协议</b>：继承 <code>BaseSkill</code>，声明 name / description / input_model / output_model，实现异步 <code>run()</code>；<code>describe()</code> 自动生成 LLM 工具 Schema。</li><li><b>注册</b>：模块导入即注册到 <code>registry</code>，<code>bootstrap()</code> 幂等导入 5 个领域包；重名注册直接抛错。</li><li><b>8 个技能</b>：query_bill / summarize_cost / allocate_cost / list_resources / idle_detection / detect_anomaly / recommendations / search_best_practice。</li><li><b>新增技能三步</b>：定义 Pydantic 入出参 → 继承 BaseSkill + <code>register()</code> → 加入 bootstrap 导入清单。</li><li><b>坑</b>：recommendations 依赖前置工具真实产出，属执行依赖技能，<code>plan</code> 阶段会被过滤、只能由 reflect 追加。</li></ul>"
+    },
+    {
+      "id": "domain",
+      "b": "复用",
+      "t": "领域层 — 跨层不可变数据契约",
+      "f": "src/finops/domain/{entities,enums}.py",
+      "body": "<ul><li><b>定位</b>：不依赖任何框架的最内层，供 integrations / services / db 共用。</li><li><b>entities</b>：frozen dataclass——<code>BillRecord</code>（日期/产品/实例/金额/标签）、<code>ResourceRecord</code>（资源快照）、<code>AnomalyFinding</code>、<code>RecommendationAction</code>。</li><li><b>enums</b>：<code>RunStatus</code> 等状态机常量，API 与 DB 共用同一枚举。</li><li><b>约束</b>：新字段先改实体再改上下游，避免各层各自拼 dict 漂移。</li></ul>"
+    },
+    {
+      "id": "db",
+      "b": "复用",
+      "t": "存储 — SQLite 主库 + Milvus 向量库",
+      "f": "src/finops/db/{sqlite,milvus}/",
+      "body": "<ul><li><b>SQLite</b>：5 张表——bills / resources / tag_allocations / analysis_runs / sync_jobs；<code>uq_bills_key(bill_date, product_code, instance_id)</code> 是幂等同步的关键。</li><li><b>repositories</b>：按聚合根拆分（bills / resources / runs / jobs），服务层只依赖 repo 不拼 SQL。</li><li><b>Milvus client</b>：<code>惰性导入 + 惰性连接</code>——未部署 Milvus 时应用照常启动，知识库端点降级返回 503；集合不存在时提示 make index。</li><li><b>改动高频区</b>：加表先改 models.py 与 specs/002-data-model.md；查询优化优先加 repo 方法。</li></ul>"
+    },
+    {
+      "id": "integrations",
+      "b": "复用",
+      "t": "外部适配 — 阿里云只读 + DashScope LLM",
+      "f": "src/finops/integrations/{aliyun,llm}/client.py",
+      "body": "<ul><li><b>AliyunBillingClient</b>：<code>query_instance_bill</code> 自动翻页（MaxResults 300），<code>同一 (日期,产品,实例) 多条计费项先聚合再入库</code>，防唯一键覆盖丢金额；<code>list_ecs_instances</code> 拉 ECS 标签快照。</li><li><b>LLMClient</b>：DashScope OpenAI 兼容模式，<code>complete</code>（qwen-plus）+ <code>embed</code>（text-embedding-v3, 1024 维）；<code>configured</code> 属性驱动上层降级。</li><li><b>惰性 import</b>：SDK 未安装 / 未配 Key 时只抛结构化错误，不影响应用启动。</li><li><b>坑</b>：BSS 账单 Tag 字段形如 k1:v1,k2:v2，未开启分账标签时为空 dict。</li></ul>"
+    },
+    {
+      "id": "rag",
+      "b": "复用",
+      "t": "RAG 管线 — 检索 → 上下文 → 带引用回答",
+      "f": "src/finops/rag/*.py + prompts/rag/answer_grounded.md",
+      "body": "<ul><li><b>answer()</b>：retriever 检索 top_k → 组装编号上下文 → 套 answer_grounded 模板 → LLM 生成，附 citations（chunk_id/source/title）。</li><li><b>降级链</b>：无命中 → 固定文案「知识库中未找到相关内容」；LLM 未配置/失败 → 返回检索结果 + 提示，不编造。</li><li><b>索引</b>：ingest → chunker 切片 → embedder 向量化 → Milvus upsert，<code>make index</code> 一键重建。</li><li><b>改动高频区</b>：切片策略在 chunker.py；回答纪律在 prompts/rag/answer_grounded.md。</li></ul>"
+    },
+    {
+      "id": "frontend",
+      "b": "新增",
+      "t": "前端看板 — 原生 JS 单页，免构建",
+      "f": "frontend/index.html · src/{main.js,api,components,pages,styles}",
+      "body": "<ul><li><b>定位</b>：与 API 同源部署（FastAPI StaticFiles），无 Node 运行时依赖，改完刷新即生效。</li><li><b>路由</b>：main.js 基于 hash——#/overview · #/bills · #/cost-centers · #/allocation · #/knowledge · #/analysis。</li><li><b>api/client.js</b>：统一 fetch 封装，自动带 X-API-Key、解析错误码；analysis 页消费 SSE 事件流渲染推理过程。</li><li><b>components</b>：chart（纯 SVG 图表）· kpi · table · markdown（渲染 Agent 结论）。</li><li><b>改动高频区</b>：新页 = pages 下加文件 + main.js 注册路由 + index.html 导航项。</li></ul>"
+    },
+    {
+      "id": "ops",
+      "b": "复用",
+      "t": "环境与启动 — 新人第一件跑通的事",
+      "f": "Makefile · docker-compose.yml · deploy/k8s/ · tests/",
+      "body": "<ul><li><b>本地开发</b>：<code>make install</code> → <code>make seed</code>（演示数据）→ <code>make dev</code>（热重载 :8000）；真实数据用 <code>make sync</code>。</li><li><b>容器栈</b>：<code>make stack</code> 全栈 compose（API + Milvus，:18000）；K8s 清单在 deploy/k8s（NodePort 8012），Kuboard 管理面 :8000。</li><li><b>质量门禁</b>：<code>make lint</code>（ruff）+ <code>make test</code>（pytest 59 用例）；e2e 用 Playwright 验证三端 0 console error。</li><li><b>坑</b>：Windows 控制台跑含 emoji 输出的脚本需 <code>PYTHONUTF8=1</code>；K8s 重启 Pod 后需重建 port-forward。</li></ul>"
+    },
+    {
+      "id": "sync-flow",
+      "b": "复用",
+      "t": "数据链路 — 阿里云 → SQLite → 聚合视图",
+      "f": "scripts/sync_bills.py · scripts/seed_demo_data.py",
+      "body": "<ul><li><b>同步链路</b>：sync_bills 调 AliyunBillingClient 拉实例账单 → BillRecord → bills_repo 按唯一键 upsert（幂等可重跑）。</li><li><b>演示链路</b>：seed_demo_data 直接写 BILL_SERIES（含 cost_center / app_code 标签与百炼产品），供离线演示。</li><li><b>下游消费</b>：services.billing / costcenter / dashboard 全部读 bills 表，不改同步层即可换口径。</li><li><b>坑</b>：同步期间不要手工改 bills 表；资源快照需另跑 ECS 同步。</li></ul>"
+    }
+  ],
+  "tour": [
+    {
+      "tab": "over",
+      "tree": null,
+      "sl": "全景鸟瞰",
+      "title": "第 1 站 · 全景鸟瞰",
+      "text": "这张图讲一个主题：<b>一次分析请求如何穿过整个系统</b>。自左向右看——绿色是入口层（浏览器 → FastAPI → 路由），橙色是 Agent 编排核心（runtime / planner / executor / memory / reporter），灰色是服务、技能与基础设施，蓝色是外部依赖（阿里云 / DashScope / Milvus）。点击任意节点，左树与右卡自动联动。"
+    },
+    {
+      "tab": "over",
+      "tree": "main.py",
+      "sl": "入口装配",
+      "title": "第 2 站 · 入口装配",
+      "text": "一切从 <code>main.py</code> 开始：<code>create_app()</code> 装配 CORS、异常处理器与 9 个路由；lifespan 启动时先 <code>init_db()</code> 再 <code>recover_stale_runs()</code>——把上次进程遗留的 running 任务标记为失败。注意静态前端挂载必须放最后，否则 / 会遮蔽所有 API 路由。"
+    },
+    {
+      "tab": "over",
+      "tree": "api/v1",
+      "sl": "路由认证",
+      "title": "第 3 站 · 路由与认证",
+      "text": "9 个路由模块统一挂在 <code>/api/v1</code> 下，除 /healthz 外全部经过 <code>require_api_key</code> 校验 X-API-Key。业务错误走 <code>AppError(code, message, status)</code> + 统一异常处理器，前端按 error_code 分支——新增接口照抄这套协议即可。"
+    },
+    {
+      "tab": "over",
+      "tree": "services · 业务服务",
+      "sl": "服务编排",
+      "title": "第 4 站 · 服务层编排",
+      "text": "路由不碰数据库与技能，全部下沉到 services。<code>services.analysis</code> 是分析请求的入口：<code>create_run</code> 建任务、后台执行、事件逐条落库，<code>stream_events</code> 以 0.2s 轮询把增量事件推给 SSE——断线后用 GET 回放即可，这是这套架构最实用的设计之一。"
+    },
+    {
+      "tab": "seq",
+      "tree": "runtime.py",
+      "sl": "主循环",
+      "title": "第 5 站 · Agent 主循环",
+      "text": "切到时序图看真实调用顺序：<code>run_analysis</code> 依次走 plan → act（循环执行步骤）→ reflect（最多 2 轮补步）→ final。每个事件都实时 yield 给 SSE，前端能看到完整的推理过程。注意 <code>RunMemory</code> 有 8 次调用预算，超限会标记 exhausted。"
+    },
+    {
+      "tab": "flow",
+      "tree": "planner.py",
+      "sl": "双规划器",
+      "title": "第 6 站 · 规划决策与回退",
+      "text": "这是 flow 页签——planner 的内部决策：配了 DASHSCOPE_API_KEY 就先走 LLM 规划，解析失败/校验不过<code>静默回退</code>启发式规则，离线永远可用。最关键的防线是 <code>pin_steps</code>：账期、标签键、维度白名单全部在代码层固定为用户问题的事实，<code>绝不让模型编造年份</code>。"
+    },
+    {
+      "tab": "seq",
+      "tree": "executor.py",
+      "sl": "执行器",
+      "title": "第 7 站 · 执行器与注册表",
+      "text": "回到时序图：<code>execute(step)</code> 先经 <code>registry.get</code> 找到技能、用 input_model 校验参数，再以 20s 超时 + 1 次重试执行 <code>run(payload)</code>。任何失败都转成结构化 ToolResult（error_code 进事件流），而不是抛异常打断整条链路。"
+    },
+    {
+      "tab": "seq",
+      "tree": "summarize_cost",
+      "sl": "技能执行",
+      "title": "第 8 站 · 技能与数据",
+      "text": "以 <code>summarize_cost</code> 为例：技能从 SQLite 聚合账期账单，返回 Pydantic 输出模型。8 个技能共享同一协议（BaseSkill + registry），新增技能只需三步：定义入出参 → 继承注册 → 加入 bootstrap 导入清单。recommendations 例外——它依赖前置工具产出，只能由 reflect 追加。"
+    },
+    {
+      "tab": "seq",
+      "tree": "reporter.py",
+      "sl": "组装返回",
+      "title": "第 9 站 · 组装与回传",
+      "text": "最后 <code>compose(question, memory)</code> 把工具结果拼成 Markdown 结论——<b>只用真实返回值</b>，金额千分位格式化，附数据依据表、失败工具明细与引用列表。事件流以 delta → final → done 收尾，服务层 <code>finish_run(DONE)</code> 落库。"
+    },
+    {
+      "tab": "over",
+      "tree": null,
+      "sl": "收尾探索",
+      "title": "第 10 站 · 前端、环境与自由探索",
+      "text": "收尾看前端：原生 JS 单页（免构建），main.js 管 hash 路由，api/client.js 统一带 Key，analysis 页消费 SSE 渲染推理过程。跑起来只需 <code>make install → make seed → make dev</code>（:8000）；容器栈 <code>make stack</code>（:18000），K8s 清单在 deploy/。接下来自由探索：点击右侧说明卡查看每个模块的职责与改动高频区，新人建议从「环境与启动」卡开始跑通项目。"
+    }
+  ]
+}

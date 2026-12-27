@@ -1,0 +1,13 @@
+# kubectl apply -k deploy/k8s
+# 先用 11-secret.example.yaml 复制出 11-secret.yaml，或提前命令行创建 Secret。
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: finops
+resources:
+  - 00-namespace.yaml
+  - 10-configmap.yaml
+  - 20-pvc.yaml
+  - 30-deployment.yaml
+  - 40-service.yaml
+# 存在真实 secret 文件时取消下面注释，避免误提交明文：
+#  - 11-secret.yaml
