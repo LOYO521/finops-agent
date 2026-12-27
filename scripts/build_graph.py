@@ -23,7 +23,6 @@ import json
 import os
 import sqlite3
 import subprocess
-import sys
 
 DB = os.environ.get("SQLITE_PATH", "/opt/finops/data/sqlite/finops.db")
 PW = os.environ["NEO4J_PASSWORD"]  # 不写默认值：避免密码进 git（在 .env 里配）
@@ -118,9 +117,11 @@ def main():
             A(f"MATCH (res:Resource {{id:{q(rid)}}}), (bi:BillingItem {{id:{q(rid)}}}) "
               f"MERGE (res)-[:BILLED_AS]->(bi);")
             continue
+        product_code = r["product_code"] or 'unknown'
         A(f"MERGE (bi:BillingItem {{id:{q(rid)}}}) "
-          f"SET bi.product={q(r['product_code'] or 'unknown')};")
-        A(f"MATCH (bi:BillingItem {{id:{q(rid)}}}), (p:Product {{code:{q(r['product_code'] or 'unknown')}}}) "
+          f"SET bi.product={q(product_code)};")
+        A(f"MATCH (bi:BillingItem {{id:{q(rid)}}}), "
+          f"(p:Product {{code:{q(product_code)}}}) "
           f"MERGE (bi)-[:INSTANCE_OF]->(p);")
 
     # Resource 专属的 BillingItem（账单项 id 与资源 id 相同）也要有一条，
@@ -139,7 +140,10 @@ def main():
             continue
         ccid = r["tag_key"] + ":" + tv
         # 一条语句：TagValue -[:ALLOCATED_TO]-> CostCenter
-        A(f"MERGE (cc:CostCenter {{id:{q(ccid)}}}) SET cc.name={q(tv)}, cc.tag_key={q(r['tag_key'])};")
+        A(
+            f"MERGE (cc:CostCenter {{id:{q(ccid)}}}) "
+            f"SET cc.name={q(tv)}, cc.tag_key={q(r['tag_key'])};"
+        )
         A(f"MATCH (tv:TagValue {{key:{q(r['tag_key'])}, value:{q(tv)}}}), "
           f"(cc:CostCenter {{id:{q(ccid)}}}) "
           f"MERGE (tv)-[a:ALLOCATED_TO {{period:{q(r['period'])}}}]->(cc) "
@@ -176,7 +180,7 @@ def main():
     r = subprocess.run(
         ["docker", "exec", "-i", "neo4j", "cypher-shell", "-u", "neo4j", "-p", PW],
         input=cql.encode("utf-8"),
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=300,
+        capture_output=True, timeout=300,
     )
     print("cypher-shell rc=", r.returncode)
     err = r.stderr.decode()[-800:]

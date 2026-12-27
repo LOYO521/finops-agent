@@ -14,6 +14,7 @@ from finops.application.budget_service import BudgetService
 from finops.application.cost_center_tree_service import CostCenterTreeService
 from finops.application.costcenter_service import CostCenterService
 from finops.application.dashboard_service import DashboardService
+from finops.application.graph_service import GraphService
 from finops.application.insight_service import InsightsService
 from finops.application.job_service import JobService
 from finops.application.knowledge_service import KnowledgeService
@@ -31,6 +32,7 @@ from finops.infrastructure.config.yaml_optimization_rules import (
 )
 from finops.infrastructure.config.yaml_tag_policy import YamlTagPolicyProvider
 from finops.infrastructure.gateway.aliyun.client import AliyunCloudClient
+from finops.infrastructure.gateway.graph.neo4j_gateway import Neo4jGraphGateway
 from finops.infrastructure.gateway.rag.knowledge_gateway import RagKnowledgeGateway
 from finops.infrastructure.notify import build_notifier
 from finops.infrastructure.persistence.sqlite.billing_repository import SqliteBillingRepository
@@ -66,6 +68,7 @@ __all__ = [
     "cost_center_service",
     "cost_center_tree_service",
     "dashboard_service",
+    "graph_service",
     "insights_service",
     "job_service",
     "knowledge_service",
@@ -195,3 +198,7 @@ def knowledge_service() -> KnowledgeService:
 
 def insights_service() -> InsightsService:
     return InsightsService(RagKnowledgeGateway(), SqliteRunRepository())
+
+
+def graph_service() -> GraphService:
+    return GraphService(Neo4jGraphGateway())

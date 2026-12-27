@@ -18,7 +18,7 @@
 | RAG | 多格式知识（Markdown/TXT/PDF/Word）切片 → Embedding（百炼 text-embedding-v3，缺 Key 用确定性 Hash）→ Milvus COSINE 检索（向量 + BM25 + RRF 混合检索）；可选接入 SAG2（`@zleap-ai/sag`，BM25 + JEV 多跳）作为第三路或独立引擎；网页上传增量入库，命中带引用出处链接 |
 | 结构化存储 | SQLite（SQLAlchemy 2.x，WAL + busy_timeout） |
 | 向量存储 | Milvus standalone（compose 实测 v2.6.9；pymilvus <3.1）；可视化：Milvus WebUI 只读面板 + Attu v3.0.0 中文管理台 |
-| 前端 | 零构建：HTML + CSS + 原生 ES Modules + 手写 SVG 图表（见 [ADR 0001](docs/adr/0001-zero-build-frontend.md)） |
+| 前端 | 零构建：HTML + CSS + 原生 ES Modules + 手写 SVG 图表（见 [ADR 0005](docs/adr/0005-zero-build-frontend.md)） |
 | 部署 | Docker（非 root 单镜像）/ docker compose / Kubernetes（kustomize + Milvus standalone，生产可换 Helm）/ ECS 公网 Nginx + HTTPS |
 
 ## 工程分层（DDD 六边形）
@@ -176,7 +176,7 @@ tests/       unit / integration / e2e
 - 部署细则：[`docs/deploy/docker.md`](docs/deploy/docker.md)、[`docs/deploy/kubernetes.md`](docs/deploy/kubernetes.md)、[`docs/deploy/ecs.md`](docs/deploy/ecs.md)
 - Skills 规范与 9 份文档：[`docs/skills/`](docs/skills/README.md)
 - 验收记录（含未验证项）：[`docs/acceptance.md`](docs/acceptance.md)
-- 关键决策：[ADR 0001 零构建前端](docs/adr/0001-zero-build-frontend.md)、[ADR 0002 LLM 事实钉死](docs/adr/0002-llm-fact-pinning.md)
+- 关键决策：[ADR 0005 零构建前端](docs/adr/0005-zero-build-frontend.md)、[ADR 0006 LLM 事实钉死](docs/adr/0006-llm-fact-pinning.md)、[ADR 清单](docs/adr/README.md)
 
 ## SDD 工作流
 

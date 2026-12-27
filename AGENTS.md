@@ -4,7 +4,7 @@
 
 - **项目定位**：阿里云 FinOps 智能成本分析系统 —— 账单查询、云资源盘点、标签分账、成本异常诊断、RAG 最佳实践检索、Agent 编排分析与可视化看板。
 - **三条原则**：**只读**（默认不改云上资源，仅显式 `apply_cloud` 才写云）、**可追溯**（报告中的每个金额都来自一次真实 Skill 调用，`evidence` 可回放）、**可降级**（无 LLM Key 走启发式规划；Milvus 不可用时如实披露，不编造引用）。
-- **本机约定**：中文交流；直接改源码部署验证，不反复追问细节；**绝不输出 `.env` 中 KEY/SECRET 明文**；本目录**不是 git 仓库**（无 `.git`），不要依赖 git 命令做回滚/提交。
+- **本机约定**：中文交流；直接改源码部署验证，不反复追问细节；**绝不输出 `.env` 中 KEY/SECRET 明文**；本目录是 git 仓库，`main` 分支跟踪 `origin`（https://github.com/LOYO521/finops-agent），提交前确认不包含 `.env` / 数据库文件。
 
 ---
 
@@ -22,7 +22,7 @@
 | 结构化存储 | SQLite（SQLAlchemy 2.x，WAL + `busy_timeout=5000` + `foreign_keys=ON`） |
 | 向量存储 | Milvus standalone v2.6.9；**`pymilvus>=2.4,<3.1`**（3.1 起移除 ORM API，升级前需先迁移 `MilvusClient`） |
 | 阿里云 SDK | `alibabacloud-bssopenapi20171214`（账单）、`alibabacloud-ecs20140526`（资源/标签）、`alibabacloud-tea-openapi` |
-| 前端 | **零构建**：`frontend/index.html` + 原生 ES Modules + CSS + 手写 SVG 图表（ADR 0001） |
+| 前端 | **零构建**：`frontend/index.html` + 原生 ES Modules + CSS + 手写 SVG 图表（ADR 0005） |
 | 部署 | Dockerfile（非 root uid 10001，python:3.12-slim + uv）/ docker compose / K8s kustomize |
 | 质量门禁 | pytest（asyncio_mode=auto，cov）、ruff（line-length 100）、mypy（strict_optional） |
 
@@ -110,7 +110,7 @@ g:\finops-agent\
 - 错误码：`UNAUTHORIZED`(401)、`VALIDATION_ERROR` / `INVALID_WINDOW` / `INVALID_TAG_VALUE` / `INVALID_RANGE` / `INVALID_ORDER` / `CLOUD_TAG_UNSUPPORTED`(422)、`NOT_FOUND`(404)、`BILL_NOT_SYNCED`(409，账单未同步，helper `application/common.py:not_synced_409`)、`MILVUS_UNAVAILABLE`(503)、`CLOUD_TAG_FAILED` / `RESOURCE_SYNC_FAILED`(502)、`INTERNAL_ERROR`(500)；校验失败由 `RequestValidationError` 处理器统一转 422 `VALIDATION_ERROR`。
 - 错误文案保持中文、对外兼容，修改错误码前先查 `docs/architecture/overview.md` §11 与验收测试。
 
-### 3.3 Agent 行为约束（ADR 0002：LLM 事实钉死）
+### 3.3 Agent 行为约束（ADR 0006：LLM 事实钉死）
 
 - 编排由 AgentScope 2.x 驱动：`agentscope.agent.Agent` ReAct 循环 + `Toolkit/FunctionTool`（9 个只读 Skill）+ `FinOpsMiddleware` + `AgentState`；无 Key 时以 `PolicyChatModel(ChatModelBase)` 确定性策略驱动同一条链路。
 - LLM **只做规划，不产出数据**：账期、时间窗口、标签键、异常维度由 `planner.pin_steps()` 用代码钉死。
@@ -241,7 +241,7 @@ Makefile 目标（Git Bash/Linux 下可用）：`make install / dev / test / lin
 - 需求与契约：`specs/000-overview.md` ~ `specs/008-acceptance.md`（SDD：先改规范再改代码）
 - 架构全景：`docs/architecture/overview.md`（分层、数据模型、Agent、前端、错误码、部署）
 - 产品说明：`docs/product.md`
-- 关键决策：`docs/adr/0001-zero-build-frontend.md`（零构建前端）、`docs/adr/0002-llm-fact-pinning.md`（LLM 事实钉死）
+- 关键决策：`docs/adr/README.md`（0001 DDD 六边形、0002 金额可追溯、0003 图谱白名单与降级、0004 三路 RRF、0005 零构建前端、0006 LLM 事实钉死）
 - 部署：`docs/deploy/README.md`、`docker.md`、`kubernetes.md`、`ecs.md`、`deploy/k8s/README.md`、`deploy/ecs/nginx/*.conf`
 - Skills：`docs/skills/README.md` + 9 份文档；模板 `_template.md`
 - 验收记录：`docs/acceptance.md`（含真实同步数据与未验证项边界）

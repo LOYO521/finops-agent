@@ -10,10 +10,15 @@ build/
 .pytest_cache/
 htmlcov/
 .coverage
+.coverage.*
 
-# --- 环境与密钥 ---
+# --- 环境与密钥（绝对不能提交） ---
 .env
-.env.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
 
 # --- 数据产物（目录保留，内容不入库） ---
 data/sqlite/*.db
@@ -22,8 +27,20 @@ data/sqlite/*.db-wal
 data/exports/*
 data/milvus/
 data/logs/
+data/neo4j/
 !data/sqlite/.gitkeep
 !data/exports/.gitkeep
+
+# --- 本地备份与临时文件 ---
+*.bak
+*.bak_*
+*.bak[0-9]*
+*.orig
+*.log
+*.pid
+*.swp
+*~
+/tmp/
 
 # --- 前端 ---
 frontend/node_modules/
@@ -35,3 +52,7 @@ Thumbs.db
 .idea/
 .vscode/
 .qoder/
+
+# --- 本机临时目录 ---
+.zh-tmp/
+.ui-check/

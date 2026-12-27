@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import math
+import os
 import re
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
@@ -21,6 +22,7 @@ from finops.core.config import Settings, get_settings
 from finops.db.milvus import client as milvus_client
 from finops.rag import loader, sag2
 from finops.rag.embedder import get_embedder
+from finops.rag.graph_retriever import GraphRetriever
 from finops.rag.sag2 import Sag2Unavailable
 
 logger = logging.getLogger(__name__)
@@ -182,6 +184,7 @@ def rrf_fuse(
     *,
     k: int = RRF_K,
     sag2_hits: Sequence[Mapping[str, Any]] = (),
+    graph_hits: Sequence[Mapping[str, Any]] = (),
 ) -> list[dict[str, Any]]:
     """Reciprocal Rank Fusion：按各路名次累加 1/(k+rank)，向量分数保留为 score。"""
     fused_scores: dict[str, float] = defaultdict(float)
@@ -189,6 +192,7 @@ def rrf_fuse(
     vector_ranks: dict[str, int] = {}
     bm25_ranks: dict[str, int] = {}
     sag2_ranks: dict[str, int] = {}
+    graph_ranks: dict[str, int] = {}
 
     def key_for(hit: Mapping[str, Any]) -> str:
         normalized = _normalize_hit(hit)
@@ -250,6 +254,31 @@ def rrf_fuse(
             best[key] = normalized
         fused_scores[key] += 1.0 / (k + rank)
 
+    for rank, hit in enumerate(graph_hits, start=1):
+        key = key_for(hit)
+        graph_ranks[key] = rank
+        normalized = _normalize_hit(hit)
+        graph_score = float(hit.get("score") or normalized["score"] or 1.0 / rank)
+        if key in best:
+            existing = best[key]
+            existing["graph"] = True
+            existing["graph_score"] = graph_score
+            for field in ("doc_id", "doc_title", "source", "url", "category", "product", "phase"):
+                if not existing.get(field) and normalized.get(field):
+                    existing[field] = normalized[field]
+            if not existing.get("title") and normalized.get("title"):
+                existing["title"] = normalized["title"]
+        else:
+            normalized["vector_score"] = 0.0
+            normalized["score"] = 0.0
+            normalized["bm25_score"] = 0.0
+            normalized["sag2_score"] = 0.0
+            normalized["rrf_score"] = 0.0
+            normalized["graph"] = True
+            normalized["graph_score"] = graph_score
+            best[key] = normalized
+        fused_scores[key] += 1.0 / (k + rank)
+
     ordered_keys = sorted(
         best,
         key=lambda key: (
@@ -257,6 +286,7 @@ def rrf_fuse(
             vector_ranks.get(key, 10**9),
             bm25_ranks.get(key, 10**9),
             sag2_ranks.get(key, 10**9),
+            graph_ranks.get(key, 10**9),
             key,
         ),
     )
@@ -577,6 +607,16 @@ async def _run(
         vector_hits = milvus_client.search_chunks(vector, top_k=RECALL_TOP_K)
         corpus = milvus_client.query_chunks()
     bm25_hits = bm25_search(query, corpus, top_k=RECALL_TOP_K)
+    # 图谱路（Neo4j 已配置时启用；实体识别失败或图谱不可用自动降级为空）
+    graph_enabled = bool(os.environ.get("NEO4J_URI", "").strip())
+    graph_degraded = False
+    graph_hits: list[dict[str, Any]] = []
+    if graph_enabled:
+        try:
+            graph_hits = await GraphRetriever().search(query, top_k=RECALL_TOP_K)
+        except Exception as exc:  # noqa: BLE001 - 图谱路失败不能拖垮检索主链路
+            graph_degraded = True
+            logger.warning("图谱路检索不可用，降级为向量+BM25: %s", exc)
     sag2_hits: list[dict[str, Any]] = []
     if engine == RAG_ENGINE_HYBRID:
         try:
@@ -595,7 +635,9 @@ async def _run(
         except Sag2Unavailable as exc:
             sag2_meta["error"] = str(exc)
             logger.warning("SAG2 第三路检索不可用，降级为向量+BM25: %s", exc)
-    fused = rrf_fuse(vector_hits, bm25_hits, k=RRF_K, sag2_hits=sag2_hits)
+    fused = rrf_fuse(
+        vector_hits, bm25_hits, k=RRF_K, sag2_hits=sag2_hits, graph_hits=graph_hits
+    )
     selected, dropped, raw_selected = _select_hits(fused, top_k)
 
     info = embedding_info()
@@ -608,6 +650,9 @@ async def _run(
     else:
         method = "hybrid_bm25_vector"
         rule = f"BM25 与向量各取 Top{RECALL_TOP_K}，RRF(k={RRF_K}) 融合后截取 Top-{top_k}"
+    if graph_hits:
+        method = f"{method}+graph"
+        rule = f"{rule}，图谱路命中并入 RRF 融合"
     result = {
         "query": query,
         "top_k": top_k,
@@ -617,6 +662,15 @@ async def _run(
         "degraded": bool(info["degraded"]),
         "hint": coverage_hint(fused[:top_k], engine=engine),
         "sag2": sag2_meta if engine == RAG_ENGINE_HYBRID else None,
+        "graph": {
+            "enabled": graph_enabled,
+            "degraded": graph_degraded,
+            "total": len(graph_hits),
+            "hits": [
+                {**_hit_view(hit, rank), "graph": True}
+                for rank, hit in enumerate(graph_hits, start=1)
+            ],
+        },
         "recall": {
             "method": method,
             "index": "HNSW",
@@ -629,6 +683,7 @@ async def _run(
             "vector_total": len(vector_hits),
             "bm25_total": len(bm25_hits),
             "sag2_total": len(sag2_hits),
+            "graph_total": len(graph_hits),
             "hits": [_hit_view(hit, rank) for rank, hit in enumerate(fused, start=1)],
         },
         "rerank": {

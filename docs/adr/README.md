@@ -10,6 +10,7 @@
 | [0003](0003-graph-whitelist-and-degrade.md) | 图谱查询走白名单模板 + 失败自动降级 | 已采纳 |
 | [0004](0004-three-way-rrf.md) | 三路召回 + RRF 融合（向量 / BM25 / 图谱） | 已采纳 |
 | [0005](0005-zero-build-frontend.md) | 前端零构建（原生 ES Modules + 手写 SVG） | 已采纳 |
+| [0006](0006-llm-fact-pinning.md) | LLM 只做规划与措辞，事实参数由代码钉死 | 已采纳 |
 
 ## 什么时候该写一条 ADR
 
