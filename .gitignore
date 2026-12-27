@@ -1,56 +1,37 @@
-# ── 凭证与密钥（绝对不能提交）─────────────────────────
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.p12
-
-# ── 运行时数据（体积大、含业务数据，不入库）─────────────
-data/
-# 只保留知识库文档的「源」——如需公开可再手工放开（必须先放行目录，再放行文件）
-!data/
-data/*
-!data/knowledge/
-# 前端静态数据（标签支持度表等）：属于源码资源，必须入库
-!frontend/src/data/
-
-# ── 本地备份（我们改代码时留的 *.bak_xxx）───────────────
-*.bak
-*.bak_*
-*.bak[0-9]*
-*.orig
-
-# ── Python ──────────────────────────────────────────
+# --- Python ---
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
-venv/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.coverage
-htmlcov/
-.coverage.*
-
-# ── 日志与临时文件 ────────────────────────────────────
-logs/
-*.log
-*.pid
-/tmp/
-
-# ── 编辑器 / 系统 ─────────────────────────────────────
-.idea/
-.vscode/
-.DS_Store
-*.swp
-*~
-
-# ── 构建产物 ──────────────────────────────────────────
 dist/
 build/
-node_modules/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
 
-# ── 保留：uv.lock 要提交（锁定依赖版本）──────────────
-# uv.lock  ← 不要忽略
+# --- 环境与密钥 ---
+.env
+.env.local
+
+# --- 数据产物（目录保留，内容不入库） ---
+data/sqlite/*.db
+data/sqlite/*.db-shm
+data/sqlite/*.db-wal
+data/exports/*
+data/milvus/
+data/logs/
+!data/sqlite/.gitkeep
+!data/exports/.gitkeep
+
+# --- 前端 ---
+frontend/node_modules/
+frontend/dist/
+
+# --- 系统/编辑器 ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.qoder/

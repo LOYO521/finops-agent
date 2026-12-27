@@ -22,7 +22,6 @@ dependencies = [
     "pymupdf>=1.24,<2",
     "python-docx>=1.2.0",
     "beautifulsoup4>=4.15.0",
-    "neo4j>=5.14",
 ]
 
 [project.optional-dependencies]
@@ -43,7 +42,7 @@ packages = ["src/finops"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["."]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 addopts = "-q --cov=finops --cov-report=term-missing"

@@ -8,12 +8,16 @@ from __future__ import annotations
 
 import logging
 import re
+import threading
+import time
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from finops.core.config import get_settings
+from finops.domain.billing.charge_types import normalize_charge_type
 from finops.domain.billing.model import BillRecord
 from finops.domain.resource.model import ResourceRecord
 from finops.domain.shared.period import Period
@@ -23,6 +27,45 @@ logger = logging.getLogger(__name__)
 
 class AliyunClientError(RuntimeError):
     """阿里云上游调用失败。"""
+
+
+# 写云接口（TagResources / UntagResources）限流与重试参数
+_TAG_WRITE_MIN_INTERVAL_SECONDS = 0.2  # QPS ≤ 5
+_TAG_WRITE_MAX_ATTEMPTS = 3
+_TAG_WRITE_BACKOFF_BASE_SECONDS = 0.2
+
+_tag_write_lock = threading.Lock()
+_last_tag_write_at = 0.0
+
+
+def _throttle_tag_write() -> None:
+    """写云打标限流：全局限流器保证相邻调用间隔 ≥ 0.2s（QPS ≤ 5）。"""
+    global _last_tag_write_at
+    with _tag_write_lock:
+        now = time.monotonic()
+        wait = _TAG_WRITE_MIN_INTERVAL_SECONDS - (now - _last_tag_write_at)
+        if wait > 0:
+            time.sleep(wait)
+            now = time.monotonic()
+        _last_tag_write_at = now
+
+
+def _call_with_retry(action: Callable[[], Any], label: str, *, throttle: bool = False) -> Any:
+    """指数退避重试：最多 3 次尝试，退避间隔 0.2s × 2^(attempt-1)，最终抛 AliyunClientError。"""
+    last_exc: Exception | None = None
+    for attempt in range(1, _TAG_WRITE_MAX_ATTEMPTS + 1):
+        if throttle:
+            _throttle_tag_write()
+        try:
+            return action()
+        except Exception as exc:  # SDK 异常类型随版本变化，统一兜底
+            last_exc = exc
+            if attempt >= _TAG_WRITE_MAX_ATTEMPTS:
+                break
+            delay = _TAG_WRITE_BACKOFF_BASE_SECONDS * (2 ** (attempt - 1))
+            logger.warning("%s 第 %d 次尝试失败，%.1fs 后重试: %s", label, attempt, delay, exc)
+            time.sleep(delay)
+    raise AliyunClientError(f"{label} 失败: {last_exc}") from last_exc
 
 
 def _to_decimal(value: Any) -> Decimal:
@@ -120,6 +163,7 @@ class AliyunCloudClient:
         tags_by_key: dict[tuple[date, str, str | None], dict[str, str]] = {}
         currency_by_key: dict[tuple[date, str, str | None], str] = {}
         names_by_key: dict[tuple[date, str, str | None], str] = {}
+        charge_by_key: dict[tuple[date, str, str | None], str] = {}
         next_token: str | None = None
         while True:
             request = bss_models.DescribeInstanceBillRequest(
@@ -145,6 +189,15 @@ class AliyunCloudClient:
                 )
                 tags_by_key.setdefault(key, {}).update(_parse_tags(getattr(item, "tag", None)))
                 currency_by_key.setdefault(key, getattr(item, "currency", None) or "CNY")
+                raw_charge = getattr(item, "instance_charge_type", None) or getattr(
+                    item, "charge_type", None
+                )
+                normalized_charge = normalize_charge_type(raw_charge)
+                existing_charge = charge_by_key.get(key)
+                if existing_charge is None or (
+                    existing_charge == "postpaid" and normalized_charge != "postpaid"
+                ):
+                    charge_by_key[key] = normalized_charge
                 product_name = str(getattr(item, "product_name", None) or "").strip()
                 if product_name:
                     names_by_key.setdefault(key, product_name)
@@ -159,6 +212,7 @@ class AliyunCloudClient:
                 instance_id=instance_id,
                 cost=cost,
                 currency=currency_by_key[(bill_date, product_code, instance_id)],
+                charge_type=charge_by_key.get((bill_date, product_code, instance_id), "postpaid"),
                 tags=tags_by_key[(bill_date, product_code, instance_id)],
             )
             for (bill_date, product_code, instance_id), cost in totals.items()
@@ -255,6 +309,10 @@ class AliyunCloudClient:
                         created_at=_parse_creation_time(
                             getattr(instance, "creation_time", None)
                         ),
+                        account_id=self.settings.alibaba_cloud_account_id or None,
+                        resource_group_id=(
+                            getattr(instance, "resource_group_id", None) or None
+                        ),
                     )
                 )
             if len(items) < 100:
@@ -303,10 +361,7 @@ class AliyunCloudClient:
                 for key, value in tags.items()
             ],
         )
-        try:
-            client.tag_resources(request)
-        except Exception as exc:
-            raise AliyunClientError(f"TagResources 失败: {exc}") from exc
+        _call_with_retry(lambda: client.tag_resources(request), "TagResources", throttle=True)
 
     def untag_resources(
         self,
@@ -327,7 +382,6 @@ class AliyunCloudClient:
             resource_id=list(resource_ids),
             tag_key=list(tag_keys),
         )
-        try:
-            client.untag_resources(request)
-        except Exception as exc:
-            raise AliyunClientError(f"UntagResources 失败: {exc}") from exc
+        _call_with_retry(
+            lambda: client.untag_resources(request), "UntagResources", throttle=True
+        )

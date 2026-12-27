@@ -7,10 +7,14 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from io import BytesIO
 from pathlib import Path
+from typing import Any
 
 SUPPORTED_EXTENSIONS = (".md", ".markdown", ".txt", ".pdf", ".docx")
 
@@ -19,6 +23,28 @@ _HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
 _FILENAME_INVALID_RE = re.compile(r"[^\w.\-\u4e00-\u9fff]+", re.UNICODE)
 _MULTI_BLANK_RE = re.compile(r"\n{3,}")
 _HEADING_STYLE_RE = re.compile(r"^(?:heading|标题)\s*(\d+)$")
+_TAG_SPLIT_RE = re.compile(r"[,，\s]+")
+
+_PRODUCT_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("rds", ("rds", "数据库", "mysql", "postgresql", "redis", "mongodb")),
+    ("oss", ("oss", "对象存储", "存储容量", "存储")),
+    ("slb", ("slb", "负载均衡", "alb", "nlb")),
+    ("eip", ("eip", "弹性公网", "公网ip", "带宽")),
+    ("ecs", ("ecs", "云服务器", "降配", "规格", "抢占式", "预留实例", "节省计划")),
+    ("billing", ("账单", "计费", "billing", "费用", "成本", "预算", "成本异常", "cost")),
+    ("finops", ("finops", "分账", "标签", "成本中心", "成本分摊", "治理", "成本优化")),
+)
+_PHASE_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    (
+        "optimize",
+        ("优化", "降本", "降配", "节省", "闲置", "释放", "预留", "节省计划", "抢占", "折扣"),
+    ),
+    (
+        "operate",
+        ("运维", "监控", "治理", "告警", "审计", "分账", "标签", "预算", "成本中心", "分摊"),
+    ),
+    ("inform", ("什么是", "介绍", "概述", "计费", "账单", "概念", "入门", "基础", "说明")),
+)
 
 
 class DocumentParseError(ValueError):
@@ -27,11 +53,12 @@ class DocumentParseError(ValueError):
 
 @dataclass(frozen=True)
 class ParsedDocument:
-    """解析结果：正文（Markdown）+ 展示标题 + 可选来源 URL。"""
+    """解析结果：正文（Markdown）+ 展示标题 + 可选来源 URL + front matter。"""
 
     text: str
     title: str
     url: str = ""
+    front_matter: dict[str, str] = field(default_factory=dict)
 
 
 def _normalize_newlines(text: str) -> str:
@@ -54,22 +81,70 @@ def _read_text_file(path: Path) -> str:
     raise DocumentParseError(f"无法识别文件编码: {path.name}")
 
 
+def _clean_scalar(value: str) -> str:
+    cleaned = value.strip()
+    if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in {'"', "'"}:
+        return cleaned[1:-1]
+    return cleaned
+
+
 def _split_front_matter(text: str) -> tuple[dict[str, str], str]:
-    """解析文件头部的 `---` 元数据块，返回 (meta, 正文)。"""
+    """解析文件头部的 `---` 元数据块，支持 tags 行内数组与多行列表。"""
     match = _FRONT_MATTER_RE.match(text)
     if not match:
         return {}, text
     meta: dict[str, str] = {}
+    list_key: str | None = None
     for line in match.group(1).splitlines():
         stripped = line.strip()
-        if not stripped or stripped.startswith("#") or ":" not in stripped:
+        if not stripped or stripped.startswith("#"):
+            continue
+        if list_key and stripped.startswith("-"):
+            item = _clean_scalar(stripped[1:].strip())
+            if item:
+                existing = meta.get(list_key, "")
+                meta[list_key] = f"{existing},{item}" if existing else item
+            continue
+        list_key = None
+        if ":" not in stripped:
             continue
         key, value = stripped.split(":", 1)
-        cleaned = value.strip()
-        if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in {'"', "'"}:
-            cleaned = cleaned[1:-1]
-        meta[key.strip().lower()] = cleaned
+        cleaned_key = key.strip().lower()
+        cleaned = _clean_scalar(value)
+        meta[cleaned_key] = cleaned
+        if cleaned_key == "tags" and not cleaned:
+            list_key = cleaned_key
     return meta, text[match.end() :]
+
+
+def parse_tags(value: Any) -> tuple[str, ...]:
+    """把 tags 值（字符串/列表）解析为去重元组。"""
+    if value is None:
+        return ()
+    if isinstance(value, (list, tuple, set)):
+        raw_items = [str(item) for item in value]
+    else:
+        text = str(value).strip()
+        if text.startswith("[") and text.endswith("]"):
+            text = text[1:-1]
+        raw_items = _TAG_SPLIT_RE.split(text)
+    result: list[str] = []
+    seen: set[str] = set()
+    for item in raw_items:
+        cleaned = _clean_scalar(item.strip().strip(","))
+        if not cleaned:
+            continue
+        lowered = cleaned.lower()
+        if lowered in seen:
+            continue
+        seen.add(lowered)
+        result.append(cleaned)
+    return tuple(result)
+
+
+def doc_id_for(source: str) -> str:
+    """根据相对知识目录的 source 计算稳定文档 ID。"""
+    return hashlib.sha1(source.encode("utf-8")).hexdigest()[:16]
 
 
 def _first_heading(text: str) -> str:
@@ -90,7 +165,7 @@ def _parse_markdown_text(path: Path, *, plain_text: bool = False) -> ParsedDocum
     url = meta.get("url", "")
     if not plain_text and not _first_heading(body):
         body = f"# {title}\n\n{body}"
-    return ParsedDocument(text=body, title=title, url=url)
+    return ParsedDocument(text=body, title=title, url=url, front_matter=meta)
 
 
 def _parse_pdf(path: Path) -> ParsedDocument:
@@ -236,6 +311,118 @@ def document_meta(path: Path) -> tuple[str, str]:
         except (OSError, DocumentParseError):
             return path.stem, ""
     return path.stem, ""
+
+
+def _kind_for_path(path: Path) -> str:
+    suffix = path.suffix.lower().lstrip(".")
+    return "md" if suffix in {"md", "markdown"} else suffix
+
+
+def _infer_keyword(text: str, table: tuple[tuple[str, tuple[str, ...]], ...], default: str) -> str:
+    lowered = text.lower()
+    for value, keywords in table:
+        if any(keyword in lowered for keyword in keywords):
+            return value
+    return default
+
+
+def _infer_category(source: str, meta: Mapping[str, str]) -> str:
+    explicit = str(meta.get("category") or "").strip()
+    if explicit:
+        return explicit
+    normalized = source.replace("\\", "/").lstrip("/")
+    first = normalized.split("/", 1)[0].lower() if "/" in normalized else ""
+    if first == "aliyun":
+        return "aliyun"
+    if first == "uploads":
+        return "upload"
+    return "general"
+
+
+def _file_updated_at(path: Path, meta: Mapping[str, str]) -> str:
+    explicit = (
+        meta.get("updated_at")
+        or meta.get("updated")
+        or meta.get("last_modified")
+        or ""
+    ).strip()
+    if explicit:
+        return explicit
+    try:
+        timestamp = path.stat().st_mtime
+    except OSError:
+        timestamp = datetime.now(UTC).timestamp()
+    return datetime.fromtimestamp(timestamp, tz=UTC).isoformat()
+
+
+def document_metadata(
+    path: Path,
+    source: str | None = None,
+    parsed: ParsedDocument | None = None,
+    overrides: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    """汇总文档完整元数据（front matter / 推断 / 上传覆盖 / 文件信息）。
+
+    供入库切片写入 Milvus 标量字段、文档目录落库与列表展示复用。
+    """
+    rel_source = (source or path.name).replace("\\", "/")
+    meta: dict[str, str] = {}
+    title = ""
+    url = ""
+    sample_text = ""
+    if parsed is not None:
+        meta = dict(parsed.front_matter)
+        title = parsed.title
+        url = parsed.url
+        sample_text = parsed.text
+    elif path.suffix.lower() in {".md", ".markdown", ".txt"}:
+        try:
+            text = _clean_text(_read_text_file(path))
+            front, body = _split_front_matter(text)
+            meta = front
+            title = meta.get("title") or _first_heading(body) or path.stem
+            url = meta.get("url", "")
+            sample_text = body
+        except (OSError, DocumentParseError):
+            title = path.stem
+    title = title or path.stem
+    overrides = overrides or {}
+    hint_text = f"{path.name} {title} {sample_text[:2000]}"
+
+    category = str(overrides.get("category") or meta.get("category") or "").strip()
+    if not category:
+        category = _infer_category(rel_source, meta)
+    product = str(overrides.get("product") or meta.get("product") or "").strip()
+    if not product:
+        product = _infer_keyword(hint_text, _PRODUCT_KEYWORDS, "general")
+    phase = str(overrides.get("phase") or meta.get("phase") or "").strip()
+    if not phase:
+        phase = _infer_keyword(hint_text, _PHASE_KEYWORDS, "general")
+    override_tags = overrides.get("tags")
+    if override_tags:
+        tags = parse_tags(override_tags)
+    else:
+        tags = parse_tags(meta.get("tags", ""))
+    try:
+        size_bytes = path.stat().st_size
+    except OSError:
+        size_bytes = 0
+
+    return {
+        "doc_id": doc_id_for(rel_source),
+        "source": rel_source,
+        "name": path.name,
+        "title": title,
+        "doc_title": title,
+        "url": url,
+        "kind": _kind_for_path(path),
+        "size_bytes": size_bytes,
+        "category": category,
+        "product": product,
+        "phase": phase,
+        "tags": list(tags),
+        "updated_at": _file_updated_at(path, meta),
+    }
 
 
 def safe_upload_name(filename: str) -> str:

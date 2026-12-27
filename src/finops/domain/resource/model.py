@@ -20,6 +20,8 @@ class ResourceRecord:
     snapshot_at: datetime | None = None
     created_at: datetime | None = None
     first_seen_at: datetime | None = None
+    account_id: str | None = None
+    resource_group_id: str | None = None
 
 
 @dataclass(frozen=True)

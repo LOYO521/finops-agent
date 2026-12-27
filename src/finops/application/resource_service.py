@@ -7,7 +7,7 @@
 from __future__ import annotations
 
 from finops.domain.resource.idle import IdleRuleEvaluator
-from finops.domain.resource.model import IdleReport
+from finops.domain.resource.model import IdleReport, ResourceRecord
 from finops.domain.resource.ports import IdleRulesProviderPort, ResourceRepositoryPort
 from finops.schemas.resources import IdleItemOut, IdleListOut, ResourceOut, ResourcePageOut
 
@@ -46,6 +46,8 @@ class ResourceService:
                     region_id=row.region_id,
                     status=row.status,
                     tags=dict(row.tags or {}),
+                    account_id=row.account_id,
+                    resource_group_id=row.resource_group_id,
                 )
                 for row in rows
             ],
@@ -81,6 +83,10 @@ class ResourceService:
     def tag_map(self) -> dict[str, dict[str, str]]:
         """全量资源快照的标签映射（resource_id → tags），用于账单标签兜底。"""
         return {row.resource_id: dict(row.tags or {}) for row in self._repository.iter_all()}
+
+    def all_resources(self) -> dict[str, ResourceRecord]:
+        """全量资源快照（resource_id → 记录），供地域/利用率与优化扫描使用。"""
+        return {row.resource_id: row for row in self._repository.iter_all()}
 
     def _idle_report(
         self,

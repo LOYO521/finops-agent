@@ -30,6 +30,20 @@ class TagAuditItem(BaseModel):
     missing: list[str]
     invalid: dict[str, str]
     compliant: bool
+    source: str = "tag"
+
+
+class TagAuditCoverageItem(BaseModel):
+    key: str
+    tagged: int
+    valid: int
+    invalid: int
+    missing: int
+    total: int
+    coverage: str
+    threshold: int
+    below_threshold: bool
+    status: str
 
 
 class TagAuditOutput(BaseModel):
@@ -41,6 +55,11 @@ class TagAuditOutput(BaseModel):
     missing_count: int
     invalid_count: int
     required_keys: list[str]
+    coverage: list[TagAuditCoverageItem]
+    coverage_threshold: int
+    below_threshold_keys: list[str]
+    alert: bool
+    untagged_ids: list[str]
     items: list[TagAuditItem]
 
 
@@ -63,6 +82,13 @@ class TagAuditSkill(BaseSkill):
             missing_count=result.missing,
             invalid_count=result.invalid,
             required_keys=[rule.key for rule in result.policy],
+            coverage=[
+                TagAuditCoverageItem(**row.model_dump()) for row in result.coverage
+            ],
+            coverage_threshold=result.coverage_threshold,
+            below_threshold_keys=list(result.below_threshold_keys),
+            alert=result.alert,
+            untagged_ids=list(result.untagged_ids),
             items=[
                 TagAuditItem(
                     resource_id=item.resource_id,
@@ -74,6 +100,7 @@ class TagAuditSkill(BaseSkill):
                     missing=item.tag_health.missing,
                     invalid=item.tag_health.invalid,
                     compliant=item.tag_health.status == "ok",
+                    source=item.source,
                 )
                 for item in result.items
             ],

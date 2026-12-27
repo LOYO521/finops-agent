@@ -19,6 +19,9 @@ class FindingInput(BaseModel):
     summary: str = Field(min_length=1)
     evidence_ref: str = Field(min_length=1, description="对应工具调用或知识切片 ID")
     impact_hint: str | None = None
+    impact_amount: str | None = None
+    risk_level: str | None = None
+    doc_id: str | None = None
 
 
 class RecommendationsInput(BaseModel):
@@ -31,6 +34,9 @@ class RecommendationItem(BaseModel):
     impact: str
     effort: str
     evidence_ref: str
+    risk_level: str | None = None
+    doc_id: str | None = None
+    impact_amount: str | None = None
 
 
 class RecommendationsOutput(BaseModel):
@@ -56,6 +62,9 @@ class RecommendationsSkill(BaseSkill):
                         summary=finding.summary,
                         evidence_ref=finding.evidence_ref,
                         impact_hint=finding.impact_hint,
+                        impact_amount=finding.impact_amount,
+                        risk_level=finding.risk_level,
+                        doc_id=finding.doc_id,
                     )
                     for finding in payload.findings
                 ],
@@ -70,6 +79,9 @@ class RecommendationsSkill(BaseSkill):
                     impact=action.impact,
                     effort=action.effort,
                     evidence_ref=action.evidence_ref,
+                    risk_level=action.risk_level,
+                    doc_id=action.doc_id,
+                    impact_amount=action.impact_amount,
                 )
                 for action in plan.actions
             ],

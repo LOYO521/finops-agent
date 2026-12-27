@@ -217,38 +217,11 @@ function traceView(data, ragMeta) {
       `返回 ${recall.total} 条 → 保留 ${rerank.selected.length} 条 → 丢弃 ${rerank.dropped.length} 条`,
       "ok",
     ),
-    data.graph && data.graph.enabled
-      ? tag(
-          `图谱路 ${data.graph.degraded ? "降级" : "正常"} · 命中 ${(data.graph.hits || []).length} 条`,
-          data.graph.degraded ? "warn" : "ok",
-        )
-      : tag("图谱路 未启用", "muted-tag"),
   );
 
   const embeddingNotice = emb.degraded
     ? notice(
         "Embedding 当前降级为 HashEmbedder（未配置 DASHSCOPE_API_KEY）：向量无真实语义，仅用于验证链路。",
-      )
-    : null;
-
-  const graphView = data.graph && (data.graph.hits || []).length
-    ? el(
-        "div",
-        {},
-        el("div", { className: "subsection-title", text: "①-A 图谱路：实体识别 → Neo4j 白名单模板" }),
-        el("p", {
-          className: "muted small",
-          text: "与向量路并行召回，用 RRF（k=60，按名次融合）与向量结果合并；图谱不可用时静默降级。",
-        }),
-        rawTable(
-          ["名次", "来源", "事实", "chunk"],
-          data.graph.hits.map((hit, i) => [
-            el("span", { className: "rank-badge", text: `#${i + 1}` }),
-            tag(hit.source || "graph", "tech"),
-            el("div", { className: "excerpt", text: hit.excerpt || "" }),
-            el("span", { className: "mono muted small", text: hit.chunk_id || "-" }),
-          ]),
-        ),
       )
     : null;
 
@@ -262,11 +235,10 @@ function traceView(data, ragMeta) {
     }),
     recall.hits.length
       ? rawTable(
-          ["召回名次", "分数", "召回路", "来源 / 标题", "摘录", "切片"],
+          ["召回名次", "分数", "来源 / 标题", "摘录", "切片"],
           recall.hits.map((hit) => [
             el("span", { className: "rank-badge", text: `#${hit.recall_rank}` }),
             el("span", { className: "mono", text: Number(hit.score || 0).toFixed(4) }),
-            hit.graph ? tag("图谱", "tech") : tag("向量", ""),
             el("div", { className: "excerpt", text: hitSource(hit) }),
             el("div", { className: "excerpt", text: hit.excerpt || "" }),
             el("span", {
@@ -375,7 +347,6 @@ function traceView(data, ragMeta) {
     { className: "stack-gap" },
     head,
     embeddingNotice,
-    graphView,
     recallView,
     rerankView,
     promptView,

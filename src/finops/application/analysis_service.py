@@ -4,9 +4,16 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from datetime import timedelta
+from decimal import Decimal
 
 from finops.core.errors import AppError
-from finops.domain.analysis.model import AnomalyReport, RecommendationFinding, RecommendationPlan
+from finops.domain.analysis.daily_anomaly import DAILY_BASELINE_DAYS, DailyAnomalyDetector
+from finops.domain.analysis.model import (
+    AnomalyReport,
+    DailyAnomalyReport,
+    RecommendationFinding,
+    RecommendationPlan,
+)
 from finops.domain.analysis.services import BASELINE_DAYS, AnomalyDetector, RecommendationPlanner
 from finops.domain.billing.ports import BillingRepositoryPort
 from finops.domain.shared.errors import DomainError
@@ -44,6 +51,29 @@ class AnalysisService:
         self, period_text: str, findings: Sequence[RecommendationFinding]
     ) -> RecommendationPlan:
         return RecommendationPlanner.plan(period_text, findings)
+
+    def detect_daily_anomalies(
+        self,
+        period_text: str,
+        dimension: str = "product",
+        mom_threshold_pct: Decimal | float | int | str = 30,
+        sigma_threshold: Decimal | float | int | str = 3,
+    ) -> DailyAnomalyReport:
+        """日粒度异常：日环比 > 阈值或相对 30 天滚动基线偏离 > sigma。"""
+        try:
+            month = Period.parse(period_text)
+        except ValueError as exc:
+            raise AppError("INVALID_PERIOD", str(exc), 422) from exc
+        window = month.bounds()
+        records = self._billing.fetch_range(
+            DateRange(window.start - timedelta(days=DAILY_BASELINE_DAYS), window.end)
+        )
+        try:
+            return DailyAnomalyDetector.detect(
+                month, records, dimension, mom_threshold_pct, sigma_threshold
+            )
+        except DomainError as exc:
+            raise AppError(exc.code, exc.message, _HTTP_BY_CODE.get(exc.code, 400)) from exc
 
 
 __all__ = ["AnalysisService"]

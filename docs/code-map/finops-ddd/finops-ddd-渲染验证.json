@@ -1,0 +1,67 @@
+{
+  "success": true,
+  "input": "g:\\finops-agent\\docs\\code-map\\finops-ddd\\finops-ddd.html",
+  "tabs": [
+    "over",
+    "seq",
+    "flow"
+  ],
+  "viewport": {
+    "width": 1920,
+    "height": 1200
+  },
+  "checks": [
+    "mermaid-real-render",
+    "welcome-dismissed",
+    "panels-populated",
+    "tab-switching",
+    "three-panel-linkage",
+    "scroll-follow-redraw",
+    "doc-filter",
+    "tree-search",
+    "tour-walk",
+    "offline-and-no-errors",
+    "svg-export"
+  ],
+  "files": [
+    "finops-ddd-联动预览.png",
+    "finops-ddd-over.svg",
+    "finops-ddd-seq.svg",
+    "finops-ddd-flow.svg",
+    "finops-ddd-全景.png"
+  ],
+  "svgSizes": [
+    {
+      "tab": "over",
+      "w": 1062,
+      "h": 498
+    },
+    {
+      "tab": "seq",
+      "w": 0,
+      "h": 0
+    },
+    {
+      "tab": "flow",
+      "w": 0,
+      "h": 0
+    }
+  ],
+  "counts": {
+    "tree": 64,
+    "docs": 11,
+    "rail": 10
+  },
+  "linkage": {
+    "node": true,
+    "wires": 2,
+    "doc": true
+  },
+  "scrollFollow": {
+    "docs": true,
+    "tree": true
+  },
+  "tourStops": 10,
+  "externalRequests": [],
+  "runtimeErrors": []
+}

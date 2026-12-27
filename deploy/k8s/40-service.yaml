@@ -1,0 +1,19 @@
+# 访问方式二选一：
+#   ClusterIP + kubectl port-forward（默认，kind/minikube 最省事）
+#   NodePort（kind 需在 cluster 配置中映射 30080 -> 宿主机）
+apiVersion: v1
+kind: Service
+metadata:
+  name: finops-api
+  namespace: finops
+  labels:
+    app: finops-api
+    app.kubernetes.io/part-of: finops-agent
+spec:
+  type: ClusterIP
+  selector:
+    app: finops-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

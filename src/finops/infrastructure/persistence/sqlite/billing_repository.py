@@ -27,6 +27,7 @@ def _to_record(row: Bill) -> BillRecord:
         cost=as_decimal(row.cost),
         currency=row.currency,
         tags=dict(row.tags or {}),
+        charge_type=getattr(row, "charge_type", None) or "postpaid",
     )
 
 

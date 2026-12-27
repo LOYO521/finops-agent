@@ -47,14 +47,43 @@ class UnallocatedCostOut(BaseModel):
     in_snapshot: bool = False
 
 
+class CostCenterNodeOut(BaseModel):
+    """五级下钻树节点：成本中心 → 项目 → 应用 → 环境 → 实例。"""
+
+    level: str
+    key: str
+    name: str
+    instance_id: str | None = None
+    product_code: str | None = None
+    product_name: str | None = None
+    charge_type: str | None = None
+    month_cost: str
+    day_cost: str
+    prev_month_cost: str
+    last_year_cost: str
+    mom_pct: str | None = None
+    yoy_pct: str | None = None
+    budget_amount: str | None = None
+    budget_usage_pct: str | None = None
+    resource_count: int = 0
+    utilization_pct: str | None = None
+    children: list[CostCenterNodeOut] = Field(default_factory=list)
+
+
+CostCenterNodeOut.model_rebuild()
+
+
 class CostCenterOverviewOut(BaseModel):
     period: str
     date: date
     cost_center_key: str
+    project_key: str = "project"
     app_code_key: str
+    env_key: str = "env"
     total_day: str
     total_month: str
     unallocated_day: str
     unallocated_month: str
     unallocated_items: list[UnallocatedCostOut] = Field(default_factory=list)
     cost_centers: list[CostCenterCostOut]
+    tree: list[CostCenterNodeOut] = Field(default_factory=list)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date
+from decimal import Decimal
 
 from finops.domain.shared.money import Money, Share
 from finops.domain.shared.period import Period
@@ -69,3 +70,27 @@ class CostCenterOverview:
     unallocated_month: Money
     cost_centers: tuple[CostCenterCost, ...]
     unallocated_items: tuple[UnallocatedCost, ...] = ()
+
+
+@dataclass(frozen=True)
+class CostCenterNode:
+    """五级下钻树节点：成本中心 → 项目 → 应用 → 环境 → 实例。"""
+
+    level: str
+    key: str
+    name: str
+    month_cost: Money
+    day_cost: Money
+    prev_month_cost: Money
+    last_year_cost: Money
+    mom_pct: Decimal | None = None
+    yoy_pct: Decimal | None = None
+    budget_amount: Money | None = None
+    budget_usage_pct: Decimal | None = None
+    resource_count: int = 0
+    utilization_pct: Decimal | None = None
+    instance_id: str | None = None
+    product_code: str | None = None
+    product_name: str | None = None
+    charge_type: str | None = None
+    children: tuple[CostCenterNode, ...] = ()

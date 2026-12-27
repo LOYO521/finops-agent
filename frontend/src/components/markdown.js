@@ -13,6 +13,10 @@ function inline(text) {
     /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
     '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>',
   );
+  out = out.replace(
+    /\[引用:([A-Za-z0-9_.:-]+)\]/g,
+    '<button type="button" class="cite-inline" data-doc-id="$1" title="查看引用原文">[引用:$1]</button>',
+  );
   return out;
 }
 

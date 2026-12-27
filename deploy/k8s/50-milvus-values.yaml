@@ -1,0 +1,33 @@
+# Milvus standalone Helm values（集群内最小可用配置）
+# 安装：
+#   helm repo add milvus https://zilliztech.github.io/milvus-helm/
+#   helm repo update
+#   helm -n finops upgrade --install milvus milvus/milvus -f deploy/k8s/50-milvus-values.yaml
+# 服务名为 milvus，端口 19530，与 ConfigMap 中 MILVUS_HOST/MILVUS_PORT 对应。
+cluster:
+  enabled: false
+
+standalone:
+  replicas: 1
+  persistence:
+    enabled: true
+    size: 5Gi
+  resources:
+    requests:
+      cpu: 200m
+      memory: 512Mi
+    limits:
+      cpu: "2"
+      memory: 2Gi
+
+etcd:
+  replicaCount: 1
+  persistence:
+    enabled: true
+    size: 1Gi
+
+minio:
+  mode: standalone
+  persistence:
+    enabled: true
+    size: 2Gi

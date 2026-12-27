@@ -23,6 +23,8 @@ def _to_record(row: Resource) -> ResourceRecord:
         snapshot_at=row.snapshot_at,
         created_at=row.created_at,
         first_seen_at=row.first_seen_at,
+        account_id=row.account_id,
+        resource_group_id=row.resource_group_id,
     )
 
 

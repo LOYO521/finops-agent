@@ -117,7 +117,7 @@ class PolicyChatModel(ChatModelBase):
         if not steps:
             return self._final_response()
 
-        blocks = [
+        blocks: list[Any] = [
             ToolCallBlock(
                 id=self._next_call_id(),
                 name=step.skill,
@@ -305,7 +305,7 @@ def _make_function_tool(skill: BaseSkill, session: AnalysisSession) -> FunctionT
 
 def build_toolkit(session: AnalysisSession) -> Toolkit:
     """把 9 个只读 Skill 包装为 AgentScope FunctionTool 并注册进 Toolkit。"""
-    tools = [_make_function_tool(skill, session) for skill in registry.all_skills()]
+    tools: list[Any] = [_make_function_tool(skill, session) for skill in registry.all_skills()]
     return Toolkit(tools=tools)
 
 
@@ -317,24 +317,24 @@ def build_chat_model(session: AnalysisSession) -> tuple[ChatModelBase, bool]:
         return PolicyChatModel(session), False
     try:
         if settings.llm_provider == "deepseek":
-            credential = DeepSeekCredential(
+            deepseek_credential = DeepSeekCredential(
                 api_key=SecretStr(api_key),
                 base_url=settings.chat_base_url,
             )
             model: ChatModelBase = DeepSeekChatModel(
-                credential=credential,
+                credential=deepseek_credential,
                 model=settings.chat_model,
                 parameters=DeepSeekChatModel.Parameters(temperature=0.2),
                 stream=False,
                 max_retries=1,
             )
         else:
-            credential = DashScopeCredential(
+            dashscope_credential = DashScopeCredential(
                 api_key=SecretStr(api_key),
                 base_url=settings.chat_base_url,
             )
             model = DashScopeChatModel(
-                credential=credential,
+                credential=dashscope_credential,
                 model=settings.chat_model,
                 parameters=DashScopeChatModel.Parameters(temperature=0.2),
                 stream=False,

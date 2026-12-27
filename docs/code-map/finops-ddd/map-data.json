@@ -1,0 +1,439 @@
+{
+  "meta": {
+    "title": "FinOps Agent DDD 架构全景图 · 架构 Onboarding",
+    "h1": "FinOps Agent DDD 架构全景图",
+    "subtitle": "项目 <b>finops-agent v0.1.2</b> · 阿里云 FinOps 智能成本分析系统 · 基线 <b>2026-12-13 工作区</b>（services 分层 → DDD 六边形四步迁移完成）· Trigger → 组合根 → Application → Domain ← Infrastructure",
+    "stats": [
+      { "num": "130", "lbl": "Python 源码文件" },
+      { "num": "11", "lbl": "应用服务" },
+      { "num": "6", "lbl": "领域上下文" },
+      { "num": "156", "lbl": "测试用例 · 88% 覆盖" }
+    ],
+    "project": "finops-agent",
+    "docCap": "模块说明 · DDD 迁移后 Onboarding",
+    "slug": "finops-ddd",
+    "welcomeSub": "FinOps Agent v0.1.2 · DDD 六边形分层全景 · 一次分析请求的完整生命周期",
+    "welcomeItems": [
+      { "icon": "🧭", "html": "点上方<b>「跟着流程走」</b>导航条，10 站走完一次分析请求：入口 → 组合根 → 应用服务 → 领域纯函数 → 适配器落库" },
+      { "icon": "🔍", "html": "左侧工程树按 <b>src/finops 六层 → frontend → 工程支撑</b> 组织；绿色=入口层、橙色=编排层、灰色=领域与适配层、蓝色=外部依赖" },
+      { "icon": "🔗", "html": "自由探索：树 / 图 / 右侧说明卡<b>三方点击联动</b>；本次迁移要点见「错误翻译链」「组合根」两张卡" }
+    ]
+  },
+  "tabs": ["over", "seq", "flow"],
+  "over": "flowchart LR\n    classDef newc fill:#e6f6ec,stroke:#17a45f,stroke-width:2px,color:#0b5c3a\n    classDef oldc fill:#f1f3f6,stroke:#9aa3af,stroke-width:1.2px,stroke-dasharray:5 3,color:#5a6068\n    classDef warnc fill:#fff4e0,stroke:#e6a23c,stroke-width:1.6px,color:#7a4101\n    classDef extc fill:#eaf1fe,stroke:#3574f0,stroke-width:1.6px,color:#1c3257\n    classDef errc fill:#fdecec,stroke:#e5484d,stroke-width:1.8px,color:#b3232a\n\n    subgraph TRG[\"🖥️ Trigger 入口层\"]\n        direction TB\n        FE[\"浏览器看板 frontend/<br/>6 页面 · 免构建\"]\n        APP[\"main.py · create_app<br/>lifespan · CORS · 静态挂载最后\"]\n        ROUTER[\"api/v1 · 9 个路由模块<br/>统一 /api/v1 · X-API-Key\"]\n        SKREG[\"skills · registry + base<br/>8 个只读技能 · 薄适配器\"]\n        SCRIPTS[\"scripts/<br/>seed · sync · build_index\"]\n    end\n\n    subgraph COMP[\"🔧 组合根\"]\n        direction TB\n        CONT[\"composition/container.py<br/>11 个无状态工厂<br/>每次调用新建，测试可换库\"]\n    end\n\n    subgraph APPS[\"⚙️ Application 层 · 用例编排\"]\n        direction TB\n        ABILL[\"billing_service · sync_service<br/>账期汇总 · 趋势补零 · 同步\"]\n        ACC[\"costcenter_service · dashboard_service<br/>resource_service<br/>两级下钻 · KPI · 闲置清单\"]\n        ATAG[\"tag_allocation_service<br/>tag_recompute_service\"]\n        ARUN[\"analysis_run_service<br/>create_run · stream_events\"]\n        AANA[\"analysis_service<br/>detect_anomalies · recommend\"]\n        AJOB[\"job_service · knowledge_service<br/>作业台账 · 检索问答 · 索引重建\"]\n    end\n\n    subgraph AGT[\"🧠 Agent 编排（analysis_run 驱动）\"]\n        direction TB\n        RUNTIME[\"agent.runtime · run_analysis<br/>plan → act → reflect → final\"]\n        PLANNER[\"planner · executor<br/>LLM 优先回退启发式 · pin_steps\"]\n        MEMREP[\"memory · reporter<br/>预算去重 · 金额可追溯\"]\n    end\n\n    subgraph DOM[\"🏛️ Domain 层 · 纯函数无框架\"]\n        direction TB\n        DBSC[\"domain.billing<br/>BillRecord · 账单上下文\"]\n        DRSC[\"domain.resource · tagging · costcenter<br/>IdleRuleEvaluator · CostAllocator\"]\n        DASC[\"domain.analysis<br/>AnomalyDetector · RecommendationPlanner\"]\n        DSH[\"domain.shared<br/>Money · Period · DomainError\"]\n        DPORT[\"端口 Protocol ×6<br/>BillingRepositoryPort 等\"]\n    end\n\n    subgraph INF[\"🔌 Infrastructure 适配器\"]\n        direction TB\n        IREPO[\"persistence.sqlite<br/>billing/resource/tag/run/job 仓储\"]\n        IYAML[\"config/yaml_idle_rules<br/>YAML 规则提供者\"]\n        IGWR[\"gateway/aliyun · gateway/rag<br/>云网关 · 知识库网关\"]\n    end\n\n    subgraph RAGPKG[\"📚 RAG 管道\"]\n        direction TB\n        RAGP[\"rag 管道<br/>chunk · embed · retrieve · pipeline\"]\n    end\n\n    subgraph EXT[\"☁️ 外部依赖\"]\n        direction TB\n        BSS[\"阿里云 BSS/ECS API\"]\n        DS[\"DashScope<br/>LLM + Embedding\"]\n        MVS[\"Milvus 向量库\"]\n        DBF[(\"SQLite 文件\")]\n    end\n\n    subgraph OPS[\"🧪 工程支撑\"]\n        direction TB\n        TESTS[\"tests · 156 用例<br/>ruff 全绿 · 覆盖率 88%\"]\n        DEPLOY[\"deploy · docker-compose · k8s\"]\n    end\n\n    FE --> ROUTER\n    APP --> ROUTER\n    ROUTER --> CONT\n    SKREG --> CONT\n    SCRIPTS --> CONT\n    CONT --> ABILL\n    CONT --> ACC\n    CONT --> ATAG\n    CONT --> ARUN\n    CONT --> AANA\n    CONT --> AJOB\n    ARUN --> RUNTIME\n    RUNTIME --> PLANNER\n    RUNTIME --> MEMREP\n    ABILL --> DBSC\n    ACC --> DBSC\n    ATAG --> DRSC\n    AANA --> DASC\n    DBSC --> DSH\n    DASC --> DSH\n    AANA --> DPORT\n    ABILL --> DPORT\n    ATAG --> DPORT\n    ARUN --> DPORT\n    DPORT -.适配器实现.-> IREPO\n    DPORT -.适配器实现.-> IGWR\n    DPORT -.适配器实现.-> IYAML\n    AJOB --> IGWR\n    IREPO --> DBF\n    IGWR --> RAGP\n    IGWR --> BSS\n    RAGP --> MVS\n    RAGP --> DS\n\n    class FE,APP,ROUTER,SKREG,SCRIPTS newc\n    class CONT,ABILL,ACC,ATAG,ARUN,AANA,AJOB warnc\n    class RUNTIME,PLANNER,MEMREP warnc\n    class DBSC,DRSC,DASC,DSH,DPORT newc\n    class IREPO,IYAML,IGWR,RAGP oldc\n    class BSS,DS,MVS,DBF extc\n    class TESTS,DEPLOY oldc",
+  "seq": "sequenceDiagram\n    autonumber\n    participant FE as 浏览器看板\n    participant API as analysis 路由<br/>POST /analysis/runs\n    participant RUN as analysis_run_service<br/>应用服务\n    participant RT as agent.runtime<br/>run_analysis\n    participant PL as planner / executor\n    participant REG as skills.registry → Skill<br/>薄适配器\n    participant ANS as analysis_service<br/>应用服务\n    participant DOM as AnomalyDetector<br/>领域纯函数\n    participant REPO as SqliteBillingRepository<br/>适配器\n    participant DB as SQLite\n\n    FE->>API: POST /analysis/runs 提交问题\n    API->>RUN: container.analysis_run_service()\n    RUN->>DB: runs 表落库 status=running\n    RUN-->>FE: 立即返回 run_id\n    FE->>API: GET /analysis/runs/id/stream\n    API->>RUN: stream_events(run_id)\n    RUN->>RT: run_analysis(question)\n    RT->>PL: plan(question) · LLM 或启发式\n    PL-->>RT: PlanStep 列表（pin_steps 固定口径）\n    loop 每个 PlanStep（预算 8 次）\n        RT->>PL: execute(step) · registry.get(step.skill)\n        PL->>REG: 转发 Skill 调用\n        REG->>ANS: detect_anomalies(period, dimension)\n        ANS->>REPO: fetch_range(基线窗口 30 天)\n        REPO-->>ANS: BillRecord 序列\n        ANS->>DOM: detect(period, records)\n        DOM-->>ANS: AnomalyReport（按 sigma 降序）\n        ANS-->>REG: 输出模型 · 错误翻译 AppError\n        REG-->>RT: ToolResult（ok 或 error_code）\n        RUN->>DB: append_events(tool)\n    end\n    RT->>PL: reflect 补步（最多 2 轮）\n    RT->>RT: reporter.compose（金额只取工具结果）\n    RT-->>RUN: 事件 plan / tool / delta / final\n    RUN->>DB: finish(DONE) 落库结果\n    RUN-->>FE: SSE 逐帧推送 · 断线可回放\n    Note over FE,DB: GET /analysis/runs/id 可全量回放事件",
+  "flow": "flowchart TB\n    classDef newc fill:#e6f6ec,stroke:#17a45f,stroke-width:2px,color:#0b5c3a\n    classDef oldc fill:#f1f3f6,stroke:#9aa3af,stroke-width:1.2px,stroke-dasharray:5 3,color:#5a6068\n    classDef warnc fill:#fff4e0,stroke:#e6a23c,stroke-width:1.6px,color:#7a4101\n    classDef errc fill:#fdecec,stroke:#e5484d,stroke-width:1.8px,color:#b3232a\n    classDef extc fill:#eaf1fe,stroke:#3574f0,stroke-width:1.6px,color:#1c3257\n\n    START[\"POST /skills/detect_anomaly<br/>Skill 薄适配器 · input_model 校验\"]\n    SVC[\"analysis_service().detect_anomalies<br/>Period.parse 解析账期\"]\n    V1{\"账期合法?\"}\n    E1[\"AppError INVALID_PERIOD 422<br/>文案：应为 YYYY-MM\"]\n    FETCH[\"billing_repository.fetch_range<br/>账期起点前推 30 天基线窗口\"]\n    DET[\"AnomalyDetector.detect(period, records)<br/>领域纯函数 · sigma 基线检测\"]\n    V2{\"records 为空?\"}\n    E2[\"DomainError BILL_NOT_SYNCED\"]\n    V3{\"维度白名单?\"}\n    E3[\"DomainError INVALID_DIMENSION\"]\n    MAP[\"应用层 _HTTP_BY_CODE 翻译<br/>BILL_NOT_SYNCED → 409<br/>INVALID_DIMENSION → 422\"]\n    OK[\"AnomalyReport<br/>999σ 零方差兜底 · 按 |sigma| 降序\"]\n    FMT[\"Skill 输出格式化<br/>expected/actual render 两位小数<br/>percent 一位小数 · sigma 两位小数\"]\n    SKERR[\"AppError → SkillError(code,message)<br/>Agent 记为 error 事件\"]\n\n    START --> SVC\n    SVC --> V1\n    V1 -- 否 --> E1 --> SKERR\n    V1 -- 是 --> FETCH --> DET\n    DET --> V2\n    V2 -- 是 --> E2 --> MAP\n    V2 -- 否 --> V3\n    V3 -- 否 --> E3 --> MAP\n    V3 -- 是 --> OK --> FMT\n    MAP --> SKERR\n\n    class START,SVC,FETCH,DET,OK,FMT newc\n    class MAP warnc\n    class E1,E2,E3,SKERR errc\n    class V1,V2,V3 extc",
+  "tree": [
+    {
+      "t": "module",
+      "n": "finops-agent",
+      "children": [
+        {
+          "t": "pkg",
+          "n": "src/finops",
+          "children": [
+            {
+              "t": "class",
+              "n": "main.py：FastAPI 入口",
+              "b": "new",
+              "doc": "entry",
+              "kw": ["main.py"],
+              "children": [
+                { "t": "method", "n": "create_app()：装配 + 静态挂载最后", "b": "new", "doc": "entry", "kw": ["create_app"] },
+                { "t": "method", "n": "lifespan：init_db + 恢复中断任务", "b": "new", "doc": "entry", "kw": ["lifespan"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "api/v1 · 9 路由",
+              "children": [
+                { "t": "class", "n": "analysis.py：直连应用服务", "b": "mod", "doc": "entry", "kw": ["analysis 路由"] },
+                { "t": "class", "n": "tags / jobs / knowledge：直连 container", "b": "mod", "doc": "entry", "kw": ["X-API-Key"] },
+                { "t": "class", "n": "bills / dashboard / resources / health / skills", "b": "old", "doc": "entry", "kw": ["9 个路由模块"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "composition · 组合根",
+              "children": [
+                {
+                  "t": "class",
+                  "n": "container.py",
+                  "b": "new",
+                  "doc": "composition",
+                  "kw": ["container.py"],
+                  "children": [
+                    { "t": "method", "n": "11 个工厂：每次调用新建实例", "b": "new", "doc": "composition", "kw": ["11 个无状态工厂"] }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "application · 用例编排",
+              "children": [
+                {
+                  "t": "class",
+                  "n": "analysis_run_service.py",
+                  "b": "new",
+                  "doc": "application",
+                  "kw": ["analysis_run_service"],
+                  "children": [
+                    { "t": "method", "n": "create_run()：后台任务 + 落库", "b": "new", "doc": "application", "kw": ["create_run"] },
+                    { "t": "method", "n": "stream_events()：SSE 增量 + 回放", "b": "new", "doc": "application", "kw": ["stream_events"] }
+                  ]
+                },
+                {
+                  "t": "class",
+                  "n": "analysis_service.py",
+                  "b": "new",
+                  "doc": "application",
+                  "kw": ["analysis_service"],
+                  "children": [
+                    { "t": "method", "n": "detect_anomalies()：基线窗口 + 错误翻译", "b": "new", "doc": "application", "kw": ["detect_anomalies"] },
+                    { "t": "method", "n": "recommend()：建议生成透传", "b": "new", "doc": "application", "kw": ["recommend"] }
+                  ]
+                },
+                {
+                  "t": "class",
+                  "n": "job_service.py：作业台账 + 404",
+                  "b": "new",
+                  "doc": "application",
+                  "kw": ["job_service"]
+                },
+                {
+                  "t": "class",
+                  "n": "knowledge_service.py：检索问答 + 索引重建",
+                  "b": "new",
+                  "doc": "application",
+                  "kw": ["knowledge_service"]
+                },
+                {
+                  "t": "class",
+                  "n": "tag_allocation / tag_recompute",
+                  "b": "new",
+                  "doc": "application",
+                  "kw": ["tag_recompute_service"]
+                },
+                {
+                  "t": "class",
+                  "n": "billing / sync / costcenter / dashboard / resource",
+                  "b": "new",
+                  "doc": "application",
+                  "kw": ["billing_service"]
+                }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "domain · 纯领域",
+              "children": [
+                {
+                  "t": "class",
+                  "n": "analysis/",
+                  "b": "new",
+                  "doc": "domain",
+                  "kw": ["domain.analysis"],
+                  "children": [
+                    { "t": "class", "n": "AnomalyDetector", "b": "new", "doc": "domain", "kw": ["AnomalyDetector"] },
+                    { "t": "method", "n": "detect()：sigma 基线检测纯函数", "b": "new", "doc": "domain", "kw": ["detect(period, records)"] },
+                    { "t": "class", "n": "RecommendationPlanner：kind 映射 + 去重", "b": "new", "doc": "domain", "kw": ["RecommendationPlanner"] }
+                  ]
+                },
+                {
+                  "t": "class",
+                  "n": "tagging/ · resource/ · costcenter/",
+                  "b": "new",
+                  "doc": "domain",
+                  "kw": ["domain.resource"],
+                  "children": [
+                    { "t": "class", "n": "CostAllocator：分账计算", "b": "new", "doc": "domain", "kw": ["CostAllocator"] },
+                    { "t": "class", "n": "IdleRuleEvaluator：闲置规则", "b": "new", "doc": "domain", "kw": ["IdleRuleEvaluator"] }
+                  ]
+                },
+                {
+                  "t": "class",
+                  "n": "billing/：BillRecord 实体",
+                  "b": "new",
+                  "doc": "domain",
+                  "kw": ["BillRecord"]
+                },
+                {
+                  "t": "class",
+                  "n": "shared/：Money · Period · DomainError",
+                  "b": "new",
+                  "doc": "domain",
+                  "kw": ["DomainError"]
+                },
+                {
+                  "t": "iface",
+                  "n": "ports：6 个 Protocol 端口",
+                  "b": "new",
+                  "doc": "domain",
+                  "kw": ["BillingRepositoryPort"]
+                }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "infrastructure · 适配器",
+              "children": [
+                {
+                  "t": "class",
+                  "n": "persistence/sqlite/ · 5 个仓储",
+                  "b": "new",
+                  "doc": "infra",
+                  "kw": ["persistence.sqlite"],
+                  "children": [
+                    { "t": "class", "n": "billing_repository", "b": "new", "doc": "infra", "kw": ["SqliteBillingRepository"] },
+                    { "t": "class", "n": "run / job / resource / tag 仓储", "b": "new", "doc": "infra", "kw": ["run/job 仓储"] }
+                  ]
+                },
+                {
+                  "t": "class",
+                  "n": "config/yaml_idle_rules.py",
+                  "b": "new",
+                  "doc": "infra",
+                  "kw": ["yaml_idle_rules"]
+                },
+                {
+                  "t": "class",
+                  "n": "gateway/aliyun · gateway/rag",
+                  "b": "new",
+                  "doc": "infra",
+                  "kw": ["gateway/rag"]
+                }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "skills · 技能",
+              "children": [
+                { "t": "class", "n": "base.py · registry.py：注册协议", "b": "mod", "doc": "skills", "kw": ["skills · registry"] },
+                { "t": "class", "n": "8 技能 · 5 领域包（薄适配器）", "b": "mod", "doc": "skills", "kw": ["8 个只读技能"] },
+                { "t": "class", "n": "detect_anomaly：直连 analysis_service", "b": "new", "doc": "skills", "kw": ["detect_anomaly"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "agent · 编排引擎",
+              "children": [
+                {
+                  "t": "class",
+                  "n": "runtime.py",
+                  "b": "old",
+                  "doc": "agent",
+                  "kw": ["agent.runtime"],
+                  "children": [
+                    { "t": "method", "n": "run_analysis()：主循环 + 事件流", "b": "old", "doc": "agent", "kw": ["run_analysis"] }
+                  ]
+                },
+                {
+                  "t": "class",
+                  "n": "planner.py",
+                  "b": "old",
+                  "doc": "agent",
+                  "kw": ["planner"],
+                  "children": [
+                    { "t": "method", "n": "pin_steps()：口径代码层固定", "b": "old", "doc": "agent", "kw": ["pin_steps"] }
+                  ]
+                },
+                { "t": "class", "n": "executor.py · memory.py · reporter.py", "b": "old", "doc": "agent", "kw": ["executor"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "rag · 知识管道",
+              "children": [
+                { "t": "class", "n": "retriever · pipeline · ingest", "b": "old", "doc": "rag-db", "kw": ["rag 管道"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "db · 存储",
+              "children": [
+                { "t": "class", "n": "sqlite/：5 张表 + 会话", "b": "old", "doc": "rag-db", "kw": ["SQLite 文件"] },
+                { "t": "class", "n": "milvus/client.py：惰性连接", "b": "old", "doc": "rag-db", "kw": ["Milvus"] }
+              ]
+            },
+            {
+              "t": "pkg",
+              "n": "core · schemas",
+              "children": [
+                { "t": "class", "n": "core：config · errors · security · prompts", "b": "old", "doc": "errors", "kw": ["CORS"] },
+                { "t": "class", "n": "schemas：Pydantic 契约", "b": "old", "doc": "errors", "kw": ["AnomalyReport"] }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "pkg",
+          "n": "frontend · 看板",
+          "children": [
+            { "t": "class", "n": "6 页面 · components · SVG 图表", "b": "old", "doc": "frontend", "kw": ["浏览器看板"] }
+          ]
+        },
+        {
+          "t": "pkg",
+          "n": "工程支撑",
+          "children": [
+            { "t": "class", "n": "tests：156 用例 · unit/integration/e2e", "b": "old", "doc": "ops", "kw": ["156"] },
+            { "t": "class", "n": "scripts：seed / sync / build_index", "b": "old", "doc": "ops", "kw": ["scripts/"] },
+            { "t": "class", "n": "deploy：compose + k8s", "b": "old", "doc": "ops", "kw": ["deploy"] }
+          ]
+        }
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "id": "entry",
+      "b": "调整",
+      "t": "Trigger 入口层 — main.py 与 api/v1，一次请求的门房",
+      "f": "src/finops/main.py · api/v1/*.py · core/security.py · core/errors.py",
+      "body": "<ul><li><b>定位</b>：所有流量从这里进——应用工厂 + 9 个路由模块，统一挂 /api/v1，除 /healthz 外全部要求 X-API-Key。</li><li><b>装配要点</b>：<code>create_app()</code> 中 lifespan 先 <code>init_db()</code> 再 <code>analysis_run_service().recover_stale_runs()</code>（把上次进程遗留的 running 任务标记失败）；静态前端<code>必须最后挂载</code>，否则 / 会遮蔽 API 路由。</li><li><b>迁移后变化</b>：路由不再 import services——<code>tags/jobs/knowledge/analysis</code> 全部经 <code>composition.container</code> 取应用服务，Trigger 层不再触达 ORM。</li><li><b>错误协议</b>：<code>AppError(code, message, status)</code> + 统一异常处理器输出 JSON 错误体，前端按 code 分支。</li><li><b>改动高频区</b>：新增接口改 <code>api/v1/__init__.py</code> 模块清单 + 对应路由文件。</li></ul>"
+    },
+    {
+      "id": "composition",
+      "b": "新增",
+      "t": "组合根 container — 11 个无状态工厂，依赖注入的唯一落点",
+      "f": "src/finops/composition/container.py · 69 行",
+      "body": "<ul><li><b>定位</b>：唯一知道\"具体适配器 → 应用服务\"装配关系的地方；Trigger 层只调工厂，不 new 任何仓储或网关。</li><li><b>无状态工厂</b>：不缓存实例——SQLite 会话按调用创建，测试 <code>reset_state()</code> 换库后新工厂立即读新库；这也是先返回 detached 快照（RunRecord/JobRecord）的原因。</li><li><b>11 个工厂</b>：billing / sync / resource / tag_allocation / tag_recompute / cost_center / dashboard / analysis / analysis_run / job / knowledge。</li><li><b>坑</b>：组合式服务注意嵌套工厂（tag_recompute 复用 tag_allocation + job_service；dashboard 复用 resource_service），不要绕开 container 手动拼装。</li></ul>"
+    },
+    {
+      "id": "application",
+      "b": "新增",
+      "t": "Application 层 — 11 个应用服务，用例编排与错误翻译",
+      "f": "src/finops/application/*.py",
+      "body": "<ul><li><b>定位</b>：一个服务对应一组用例；依赖端口（Protocol）而非具体实现，跨边界把 <code>DomainError</code> 翻译为 <code>AppError</code>。</li><li><b>后台任务</b>：只有两处用 asyncio 后台执行——<code>analysis_run_service</code>（Agent 任务 + SSE 回放）与 <code>tag_recompute / knowledge_service</code>（作业台账收尾），都遵循\"落库 → 后台跑 → finish\"模式。</li><li><b>典型</b>：<code>analysis_service.detect_anomalies</code> 解析账期（422 INVALID_PERIOD）→ 前推 30 天基线 → 调领域纯函数 → 按 <code>_HTTP_BY_CODE</code> 映射 409/422；<code>job_service.describe</code> 404 文案与旧实现逐字一致。</li><li><b>兼容铁律</b>：迁移仅换分层，错误码与文案保持逐字兼容（如\"该账期尚未同步账单，请先执行 make sync\"）。</li><li><b>改动高频区</b>：新用例放这里而不是路由；错误翻译口径改动会破坏前端契约，改前先查 specs/003。</li></ul>"
+    },
+    {
+      "id": "agent",
+      "b": "复用",
+      "t": "Agent 编排 — plan → act → reflect → final 五件套",
+      "f": "src/finops/agent/{runtime,planner,executor,memory,reporter}.py",
+      "body": "<ul><li><b>runtime</b>：<code>run_analysis()</code> 主循环——规划、执行、复盘补步（最多 2 轮）、组装，逐事件 yield 给 SSE。</li><li><b>planner 双规划</b>：优先 LLM 规划（注入工具清单），任何失败静默回退 <code>heuristic_plan</code> 关键词规则；<code>pin_steps</code> 把账期/标签键/维度白名单在代码层固定为用户事实，不让模型编造年份。</li><li><b>executor</b>：校验 input_model → 20s 超时 → 失败重试 1 次 → 结构化 ToolResult（error_code 进事件流）。</li><li><b>memory / reporter</b>：预算 8 次调用、按 skill+input 去重；报告金额只取工具返回值，保证可追溯。</li><li><b>与 DDD 的关系</b>：agent 包是被 <code>analysis_run_service</code> 驱动的编排组件；技能调用经 registry → 薄适配器 → 应用服务，不直接碰 ORM。</li></ul>"
+    },
+    {
+      "id": "domain",
+      "b": "新增",
+      "t": "Domain 层 — 5 个上下文 + shared 值对象，纯函数无框架",
+      "f": "src/finops/domain/{billing,resource,tagging,costcenter,analysis,shared}/",
+      "body": "<ul><li><b>定位</b>：最内层，不 import 任何框架/IO；领域服务是纯函数（如 <code>AnomalyDetector.detect</code>、<code>CostAllocator.allocate</code>），入参是实体序列、出参是不可变报告。</li><li><b>上下文</b>：billing（BillRecord/账期聚合）、resource（IdleRuleEvaluator 闲置规则）、tagging（CostAllocator 分账）、costcenter（两级下钻）、analysis（AnomalyDetector 999σ 兜底 + RecommendationPlanner 映射）。</li><li><b>shared</b>：<code>Money</code>（Decimal + render 两位小数）、<code>Period/DateRange</code>（左闭右开）、<code>DomainError(code,message)</code>。</li><li><b>端口</b>：6 个 Protocol（Billing/Resource/TagAllocation/Run/Job/Knowledge 端口），实现全部在 infrastructure。</li><li><b>坑</b>：<code>money(Money)</code> 会静默返回 0——取金额永远用 <code>.render()</code>；<code>Share.of(1,1)</code> 传 int 会 float×Decimal 报 TypeError，必须传 Decimal。</li></ul>"
+    },
+    {
+      "id": "infra",
+      "b": "新增",
+      "t": "Infrastructure 适配器 — 短会话仓储 + 网关，只做 IO",
+      "f": "src/finops/infrastructure/{persistence,config,gateway}/",
+      "body": "<ul><li><b>定位</b>：实现 domain/application 定义的端口；只负责读写与外部调用，不做业务判断。</li><li><b>SQLite 仓储</b>：<code>session_scope()</code> 短事务边界，commit 后返回 detached 快照（RunRecord/JobRecord），调用方拿不到 ORM 会话状态。</li><li><b>网关</b>：<code>gateway/aliyun</code>（BSS 翻页 + 同键聚合防丢金额）、<code>gateway/rag</code>（retriever/pipeline/ingest 包装，MilvusUnavailable → KnowledgeUnavailable）。</li><li><b>规则</b>：<code>config/yaml_idle_rules</code> 从 config/idle_rules.yaml 读阈值，资源上下文零硬编码。</li><li><b>坑</b>：适配器内部用模块属性调用（<code>retriever.search</code>）而非 from-import 绑定，集成测试才能 monkeypatch <code>finops.rag.*</code> 路径。</li></ul>"
+    },
+    {
+      "id": "errors",
+      "b": "新增",
+      "t": "错误翻译链 — DomainError → AppError → SkillError/HTTP，文案逐字兼容",
+      "f": "domain/shared/errors.py · core/errors.py · application/common.py",
+      "body": "<ul><li><b>三层翻译</b>：领域抛 <code>DomainError(code,message)</code>（无 HTTP 概念）→ 应用层按码映射 <code>AppError(code,message,status)</code>（如 BILL_NOT_SYNCED 409、INVALID_DIMENSION 422）→ API 统一输出 <code>{code,message,request_id}</code>；Skill 边界再翻译为 <code>SkillError</code> 供 Agent 记录 error 事件。</li><li><b>公共辅助</b>：<code>parse_period_or_422</code>（\"账期格式应为 YYYY-MM，收到 'X'\"）、<code>not_synced_409</code>（\"账期 X 尚未同步账单，请先执行 make sync 或 make seed\"）。</li><li><b>迁移纪律</b>：四步迁移全部保持错误码/文案逐字不变——这是测试不改断言、前端零改动的根基。</li><li><b>坑</b>：409 有两种文案（分析域短文案\"请先执行 make sync\" vs 分账域长文案），按所在边界选用，不要顺手统一。</li></ul>"
+    },
+    {
+      "id": "skills",
+      "b": "调整",
+      "t": "技能层 — 8 个薄适配器，输入输出即对外 JSON 契约",
+      "f": "src/finops/skills/{base,registry}.py + 5 个领域包",
+      "body": "<ul><li><b>协议</b>：继承 <code>BaseSkill</code>，声明 name / description / input_model / output_model，实现异步 <code>run()</code>；<code>describe()</code> 自动生成 LLM 工具 Schema。</li><li><b>薄适配器化（本次迁移）</b>：detect_anomaly / recommendations / search_best_practice 改为直连 container 应用服务；保留 Pydantic 入出参不变，<code>AppError → SkillError</code> 转换。</li><li><b>输出格式化</b>：金额 <code>.render()</code> 两位小数、delta 用 <code>percent</code>（一位小数）、sigma <code>f\"{x:.2f}\"</code>——与旧实现逐字一致。</li><li><b>坑</b>：recommendations 依赖前置工具真实产出，属执行依赖技能，plan 阶段会被过滤、只能由 reflect 追加。</li></ul>"
+    },
+    {
+      "id": "rag-db",
+      "b": "复用",
+      "t": "RAG 与存储 — 向量检索管道 + SQLite 主库",
+      "f": "src/finops/rag/*.py · db/{sqlite,milvus}/",
+      "body": "<ul><li><b>RAG 管道</b>：chunker（800/100，sha1 幂等）→ embedder（DashScope，缺 Key 用确定性 Hash）→ Milvus COSINE；pipeline.answer 组装编号上下文套 answer_grounded 模板，附 citations。</li><li><b>降级链</b>：无命中 → 固定文案；LLM 未配置/失败 → 返回检索结果不编造；Milvus 不可用 → 503 MILVUS_UNAVAILABLE（经 knowledge_service 翻译）。</li><li><b>SQLite</b>：5 张表——bills / resources / tag_allocations / analysis_runs / sync_jobs；<code>uq_bills_key(日期,产品,实例)</code> 是幂等同步关键；WAL + busy_timeout。</li><li><b>坑</b>：Milvus client 惰性导入+连接，未部署时应用照常启动；集合不存在时提示 <code>make index</code>。</li></ul>"
+    },
+    {
+      "id": "frontend",
+      "b": "复用",
+      "t": "前端看板 — 原生 JS 单页，免构建",
+      "f": "frontend/index.html · src/{main.js,api,components,pages,styles}",
+      "body": "<ul><li><b>定位</b>：与 API 同源部署（FastAPI StaticFiles），无 Node 运行时依赖，改完刷新即生效。</li><li><b>路由</b>：main.js 基于 hash——#/ · #/bills · #/cost-centers · #/allocation · #/knowledge · #/analysis。</li><li><b>api/client.js</b>：统一 fetch 封装，自动带 X-API-Key、解析错误码；analysis 页消费 SSE 渲染推理过程。</li><li><b>迁移影响</b>：DDD 重构对前端<b>零影响</b>——所有接口路径、响应结构与错误码保持不变。</li></ul>"
+    },
+    {
+      "id": "ops",
+      "b": "复用",
+      "t": "环境与启动 — 新人第一件跑通的事",
+      "f": "Makefile · docker-compose.yml · deploy/k8s/ · tests/",
+      "body": "<ul><li><b>本地开发</b>：<code>make install</code> → <code>make seed</code>（演示数据）→ <code>make dev</code>（热重载 :8000）；真实数据用 <code>make sync</code>；知识库 <code>make index</code>（需 Milvus）。</li><li><b>容器栈</b>：<code>make stack</code> 全栈 compose（API + Milvus，:18000）；K8s 清单在 deploy/k8s（NodePort 8012）。</li><li><b>质量门禁</b>：<code>make lint</code>（ruff 全绿；mypy 仍有第三方 SDK 缺 stubs 等历史告警）+ <code>make test</code>（156 用例全绿，覆盖率约 88%）。</li><li><b>坑</b>：Windows 控制台跑含 emoji 输出的脚本需 <code>PYTHONUTF8=1</code>；K8s 重启 Pod 后需重建 port-forward。</li></ul>"
+    }
+  ],
+  "tour": [
+    {
+      "tab": "over",
+      "tree": null,
+      "sl": "全景鸟瞰",
+      "title": "第 1 站 · 全景鸟瞰",
+      "text": "这张图讲一个主题：<b>DDD 六边形重构后的系统如何组织</b>。从左到右：<b>绿色</b>是 Trigger 入口层与 Domain 纯领域，<b>橙色</b>是组合根 + Application + Agent 编排，<b>灰色虚线</b>是 Infrastructure 适配器，<b>蓝色</b>是外部依赖。注意依赖方向——Domain 在最中间，谁都不依赖；适配器反向实现端口。"
+    },
+    {
+      "tab": "over",
+      "tree": "main.py",
+      "sl": "入口装配",
+      "title": "第 2 站 · 入口装配",
+      "text": "一切从 <code>main.py</code> 开始：<code>create_app()</code> 装配 CORS、异常处理器与 9 个路由；lifespan 启动时先 <code>init_db()</code> 再 <code>recover_stale_runs()</code>，把上次进程遗留的 running 分析任务标记失败。静态前端挂载必须放最后，否则 / 会遮蔽所有 API 路由。"
+    },
+    {
+      "tab": "over",
+      "tree": "container.py",
+      "sl": "组合根",
+      "title": "第 3 站 · 组合根：依赖注入唯一落点",
+      "text": "路由与技能都不 import 具体实现，只调 <code>container</code> 的 11 个工厂。工厂<b>不缓存实例</b>——SQLite 会话按调用创建，测试换库后立即生效。这是四步迁移的核心机关：装配关系只在这里出现一次，换存储/换网关只改这一处。"
+    },
+    {
+      "tab": "over",
+      "tree": "analysis_run_service",
+      "sl": "应用编排",
+      "title": "第 4 站 · 应用服务编排",
+      "text": "<code>analysis_run_service</code> 是分析请求的用例入口：<code>create_run</code> 落库并启动后台任务，<code>stream_events</code> 以 0.2s 轮询把增量事件推给 SSE——断线后用 GET 全量回放。它依赖 <code>RunRepositoryPort</code> 而非 SQLAlchemy，仓储实现细节被完全隔离。"
+    },
+    {
+      "tab": "seq",
+      "tree": "runtime.py",
+      "sl": "Agent 主循环",
+      "title": "第 5 站 · Agent 主循环",
+      "text": "切到时序图看真实调用顺序：<code>run_analysis</code> 依次走 plan → act（循环执行步骤，预算 8 次）→ reflect（最多 2 轮补步）→ final。每个事件实时 yield 给 SSE。<code>pin_steps</code> 把账期与维度在代码层固定，绝不让 LLM 编造年份。"
+    },
+    {
+      "tab": "seq",
+      "tree": "detect_anomaly",
+      "sl": "技能链路",
+      "title": "第 6 站 · 技能薄适配器",
+      "text": "第 8 步消息展示了技能调用链：<code>registry.get</code> 找到技能后，薄适配器把调用转给 <code>analysis_service</code>——技能层不再含业务逻辑，只做 Pydantic 校验、错误翻译（<code>AppError → SkillError</code>）和输出格式化。"
+    },
+    {
+      "tab": "seq",
+      "tree": "AnomalyDetector",
+      "sl": "领域纯函数",
+      "title": "第 7 站 · 领域纯函数与适配器",
+      "text": "看时序图后半段：应用服务先经 <code>SqliteBillingRepository</code> 取 30 天基线账单（BillRecord 序列），再把数据交给 <code>AnomalyDetector.detect(period, records)</code>——纯函数、无 IO、可单测。999σ 零方差兜底、按 |sigma| 降序都在领域层完成。"
+    },
+    {
+      "tab": "flow",
+      "tree": "analysis_service.py",
+      "sl": "错误守卫",
+      "title": "第 8 站 · 错误翻译守卫链",
+      "text": "这是 flow 页签——一次 detect_anomaly 请求的异常路径：非法账期 → <code>AppError INVALID_PERIOD 422</code>；空账单 → <code>DomainError BILL_NOT_SYNCED</code> 经 <code>_HTTP_BY_CODE</code> 映射 409；非法维度 → 422。三层翻译的每一环文案都与迁移前逐字一致，前端与测试零改动。"
+    },
+    {
+      "tab": "over",
+      "tree": "Domain",
+      "sl": "领域与适配",
+      "title": "第 9 站 · Domain 与 Infrastructure 的边界",
+      "text": "回全景图看最中间：<b>Domain</b> 只有实体、值对象（Money/Period）与纯函数，不 import 任何框架；6 个 Protocol 端口是向外伸出的插座。<b>Infrastructure</b> 五个 SQLite 仓储、YAML 规则与两个网关全部反向实现端口——换 PostgreSQL 只需新增适配器 + 改容器工厂。"
+    },
+    {
+      "tab": "over",
+      "tree": null,
+      "sl": "收尾探索",
+      "title": "第 10 站 · 运行起来与自由探索",
+      "text": "跑起来：<code>make install → make seed → make dev</code>（:8000），知识库需 <code>make up + make index</code>。质量门禁：<code>make test</code> 156 用例全绿、覆盖率约 88%。接下来自由探索：点击右侧说明卡看每个模块的职责与坑，新人建议从「环境与启动」卡开始，再看「错误翻译链」理解本次 DDD 迁移的兼容策略。"
+    }
+  ]
+}

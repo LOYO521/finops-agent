@@ -3,6 +3,7 @@
  * 不依赖 ECharts 或构建工具，viewBox 自适应容器宽度。
  */
 
+import { fmtMoney } from "../api/client.js";
 import { el, svgEl } from "./dom.js";
 
 const WIDTH = 760;
@@ -15,17 +16,24 @@ function compactMoney(value) {
   return number.toFixed(0);
 }
 
-export function lineChart(points, { height = 240, label = "成本趋势" } = {}) {
+export function lineChart(points, { height = 240, label = "成本趋势", budgetLine = null } = {}) {
   const series = (points || []).map((point) => ({
     date: point.date,
+    label: point.label || String(point.date ?? "").slice(5),
     value: Number(point.cost) || 0,
   }));
   if (!series.length) {
     return el("div", { className: "state", text: "暂无趋势数据" });
   }
 
+  const rawBudget =
+    budgetLine === null || budgetLine === undefined || budgetLine === ""
+      ? NaN
+      : Number(budgetLine);
+  const budget = Number.isFinite(rawBudget) && rawBudget > 0 ? rawBudget : null;
+
   const pad = { top: 14, right: 30, bottom: 26, left: 52 };
-  const maxValue = Math.max(...series.map((point) => point.value), 1) * 1.08;
+  const maxValue = Math.max(...series.map((point) => point.value), budget ?? 0, 1) * 1.08;
   const innerWidth = WIDTH - pad.left - pad.right;
   const innerHeight = height - pad.top - pad.bottom;
   const lastIndex = Math.max(series.length - 1, 1);
@@ -65,7 +73,7 @@ export function lineChart(points, { height = 240, label = "成本趋势" } = {})
           y: height - 8,
           "text-anchor": "middle",
         },
-        String(point.date).slice(5),
+        point.label,
       ),
     );
   });
@@ -86,12 +94,51 @@ export function lineChart(points, { height = 240, label = "成本趋势" } = {})
       svgEl(
         "circle",
         { cx: xAt(index), cy: yAt(point.value), r: 2.5, fill: "#2563eb" },
-        svgEl("title", {}, `${point.date}：¥${point.value.toFixed(2)}`),
+        svgEl("title", {}, `${point.label}：¥${point.value.toFixed(2)}`),
       ),
     );
   });
 
-  return root;
+  if (budget === null) return root;
+
+  const budgetY = yAt(budget);
+  root.append(
+    svgEl("line", {
+      className: "budget-line",
+      x1: pad.left,
+      y1: budgetY,
+      x2: WIDTH - pad.right,
+      y2: budgetY,
+    }),
+    svgEl(
+      "text",
+      {
+        className: "budget-label",
+        x: WIDTH - pad.right,
+        y: budgetY - 4,
+        "text-anchor": "end",
+      },
+      `预算线 ¥${fmtMoney(budget)}`,
+    ),
+  );
+
+  const legend = el(
+    "div",
+    { className: "chart-legend" },
+    el(
+      "span",
+      { className: "legend-item" },
+      el("span", { className: "legend-line actual" }),
+      el("span", { className: "muted small", text: "实际成本" }),
+    ),
+    el(
+      "span",
+      { className: "legend-item" },
+      el("span", { className: "legend-line dashed" }),
+      el("span", { className: "muted small", text: `预算线 ¥${fmtMoney(budget)}` }),
+    ),
+  );
+  return el("div", { className: "chart-wrap" }, root, legend);
 }
 
 export function barList(items, { formatter = (value) => String(value), empty = "暂无数据" } = {}) {

@@ -44,6 +44,7 @@ class RunMemory:
                 self.citations.append(
                     {
                         "chunk_id": chunk_id,
+                        "doc_id": hit.get("doc_id") or "",
                         "source": hit.get("source"),
                         "title": hit.get("title"),
                         "url": hit.get("url") or None,

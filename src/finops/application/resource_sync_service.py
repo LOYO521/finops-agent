@@ -98,7 +98,11 @@ class ResourceSyncService:
             missing=missing,
             invalid=invalid,
             policy=[
-                TagPolicyRuleOut(key=rule.key, allowed_values=list(rule.allowed_values))
+                TagPolicyRuleOut(
+                    key=rule.key,
+                    allowed_values=list(rule.allowed_values),
+                    description=rule.description,
+                )
                 for rule in policy.rules
             ],
             items=items,

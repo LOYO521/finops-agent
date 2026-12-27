@@ -34,11 +34,41 @@ _TAG_HINTS = {
     "成本中心": "cost_center",
 }
 _SUGGESTION_WORDS = ("建议", "优化", "降本", "怎么省", "节省", "最佳实践", "如何降低", "改进")
-_ANOMALY_WORDS = ("异常", "突增", "暴涨", "骤增", "波动", "超支")
+_ANOMALY_WORDS = (
+    "异常",
+    "突增",
+    "暴涨",
+    "骤增",
+    "波动",
+    "超支",
+    "日成本",
+    "每日成本",
+    "单日",
+    "逐日",
+    "日环比",
+    "日异常",
+    "按日",
+    "每天成本",
+)
+_DAILY_ANOMALY_WORDS = (
+    "日成本",
+    "每日成本",
+    "单日",
+    "逐日",
+    "日环比",
+    "日异常",
+    "按日",
+    "每天成本",
+)
 # 新增资源标签巡检意图（与分账意图区分：问“新增资源”时不再叠加 allocate_cost）
 _NEW_RESOURCE_WORDS = ("新增资源", "新资源", "新购", "新增了哪些", "新增的")
 # 仅允许 Skill 输入模型接受的维度，避免 LLM 输出非法枚举
 _ALLOWED_DIMENSIONS = {"product", "instance", "tag"}
+_DAILY_ANOMALY_DIMENSIONS = {"product", "instance"}
+# 日异常阈值由代码钉死，LLM 不得改写
+_DAILY_MOM_THRESHOLD_PCT = 30
+_DAILY_SIGMA_THRESHOLD = 3
+_BASELINE_THRESHOLD_SIGMA = 2.0
 # recommendations 依赖前置工具的真实产出，只能由 reflect 基于 memory 追加
 _EXECUTION_DEPENDENT_SKILLS = {"recommendations"}
 _BILL_DETAIL_WORDS = ("明细", "每一笔", "实例费用", "实例成本", "账单行")
@@ -122,13 +152,19 @@ def _dedup(steps: list[PlanStep]) -> list[PlanStep]:
     return ordered[:MAX_PLAN_STEPS]
 
 
-def pin_steps(steps: list[PlanStep], period: str, question: str) -> list[PlanStep]:
-    """把计划中的账期/区间/标签键固定为问题解析结果。
+def extract_anomaly_mode(question: str) -> str:
+    """从问题中解析异常检测模式：命中日粒度词走 daily，否则 baseline。"""
+    return "daily" if _has(question, *_DAILY_ANOMALY_WORDS) else "baseline"
 
-    LLM 规划可能编造年份或维度（例如把 2026-11 写成 2024-11），导致工具查错账期。
+
+def pin_steps(steps: list[PlanStep], period: str, question: str) -> list[PlanStep]:
+    """把计划中的账期/区间/标签键/异常模式与阈值固定为问题解析结果。
+
+    LLM 规划可能编造年份、维度或阈值（例如把 2026-11 写成 2024-11），导致工具查错账期。
     账期口径属于用户问题事实，必须在代码层覆盖，不能交给模型自由生成。
     """
     start, end = parse_period(period)
+    anomaly_mode = extract_anomaly_mode(question)
     pinned: list[PlanStep] = []
     for step in steps:
         payload = dict(step.input)
@@ -139,8 +175,27 @@ def pin_steps(steps: list[PlanStep], period: str, question: str) -> list[PlanSte
             payload["end"] = end.isoformat()
         if step.skill == "allocate_cost":
             payload["tag_key"] = extract_tag_key(question)
-        if step.skill == "detect_anomaly" and payload.get("dimension") not in _ALLOWED_DIMENSIONS:
-            payload["dimension"] = "product"
+        if step.skill == "detect_anomaly":
+            dimension = payload.get("dimension")
+            if anomaly_mode == "daily":
+                if dimension not in _DAILY_ANOMALY_DIMENSIONS:
+                    dimension = "product"
+                payload = {
+                    "period": period,
+                    "mode": "daily",
+                    "dimension": dimension,
+                    "mom_threshold_pct": _DAILY_MOM_THRESHOLD_PCT,
+                    "sigma_threshold": _DAILY_SIGMA_THRESHOLD,
+                }
+            else:
+                if dimension not in _ALLOWED_DIMENSIONS:
+                    dimension = "product"
+                payload = {
+                    "period": period,
+                    "mode": "baseline",
+                    "dimension": dimension,
+                    "threshold_sigma": _BASELINE_THRESHOLD_SIGMA,
+                }
         if step.skill == "tag_audit":
             payload["window"] = extract_window(question)
         pinned.append(step.model_copy(update={"input": payload}))
@@ -473,12 +528,24 @@ def trigger_catalog() -> list[dict[str, Any]]:
             "kind": "keyword",
             "kind_label": "关键词触发（也可由 reflect 补充）",
             "keywords": list(_ANOMALY_WORDS),
-            "when": "问题命中异常/突增/超支等词；reflect 发现未执行时也会补充",
+            "when": (
+                "问题命中异常/突增/超支或日成本/单日等日粒度词；"
+                "reflect 发现未执行时也会补充"
+            ),
             "input_defaults": {
                 "period": "问题账期",
-                "dimension": "product（pin_steps 限定 product/instance/tag）",
+                "mode": "命中日粒度词为 daily，否则 baseline（pin_steps 钉死）",
+                "dimension": (
+                    "product（baseline 限定 product/instance/tag，"
+                    "daily 限定 product/instance）"
+                ),
+                "mom_threshold_pct": "daily 固定 30（pin_steps 钉死）",
+                "sigma_threshold": "daily 固定 3（pin_steps 钉死）",
             },
-            "notes": "以近 30 天为基线按 sigma 偏离检测",
+            "notes": (
+                "baseline 以近 30 天为基线按 sigma 偏离检测；"
+                "daily 逐日检测日环比 >30% 或滚动基线 3σ 上穿"
+            ),
         },
         {
             "name": "search_best_practice",

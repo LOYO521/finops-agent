@@ -55,7 +55,6 @@ services:
       - "9091:9091"
 
   api:
-    container_name: finops-api
     build:
       context: .
       dockerfile: Dockerfile
@@ -83,41 +82,14 @@ services:
       # 知识文档（含网页上传）落在持久化卷 /data/knowledge；本地目录可直接挂载该目录
       KNOWLEDGE_DIR: /data/knowledge
       KNOWLEDGE_UPLOAD_MAX_MB: ${KNOWLEDGE_UPLOAD_MAX_MB:-20}
-      NEO4J_URI: ${NEO4J_URI:-}
-      NEO4J_USER: ${NEO4J_USER:-neo4j}
-      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-}
     volumes:
       - finops_data:/data
-      # 前端静态资源直挂宿主机目录：改 frontend/ 无需重建镜像、重启容器即生效
-      - ./frontend:/app/frontend:ro
     ports:
       # 宿主机端口可用 API_HOST_PORT 覆盖（默认 8000；Windows 下 8000 被系统占用时改 18000）
-      - "${API_HOST_PORT:-127.0.0.1:8010}:8000"
+      - "${API_HOST_PORT:-8000}:8000"
     depends_on:
       - milvus
     restart: unless-stopped
 
-  neo4j:
-    image: neo4j:5.26-community
-    container_name: neo4j
-    environment:
-      NEO4J_AUTH: ${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:?NEO4J_PASSWORD 必须在 .env 里设置}
-      NEO4J_server_memory_heap_max__size: 256m
-      NEO4J_server_memory_pagecache_size: 256m
-    ports:
-      - "127.0.0.1:7474:7474"
-      - "127.0.0.1:7687:7687"
-    volumes:
-      - ./data/neo4j:/data
-    restart: unless-stopped
-
-
 volumes:
   finops_data:
-
-# 所有服务显式挂同一个自定义网络 finops-net（与 etcd/minio/milvus 原来起的网络同名）。
-# 不显式声明时 compose 会建 finops_default，导致 api 找不到 milvus（MILVUS_UNAVAILABLE）。
-networks:
-  default:
-    name: finops-net
-    external: true

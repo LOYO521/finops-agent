@@ -135,17 +135,30 @@ def _action_lines(memory: RunMemory) -> list[str]:
     if not recommendations:
         return []
     actions = recommendations.get("actions") or []
-    return [
-        f"{index}. **{action.get('title')}**（影响：{action.get('impact')}；"
-        f"投入：{action.get('effort')}；依据：`{action.get('evidence_ref')}`）"
-        for index, action in enumerate(actions, start=1)
-    ]
+    lines: list[str] = []
+    for index, action in enumerate(actions, start=1):
+        detail = [
+            f"影响：{action.get('impact')}",
+            f"投入：{action.get('effort')}",
+        ]
+        if action.get("impact_amount"):
+            detail.append(f"影响金额：{fmt_amount(action.get('impact_amount'))} 元")
+        if action.get("risk_level"):
+            detail.append(f"风险：{action.get('risk_level')}")
+        detail.append(f"依据：`{action.get('evidence_ref')}`")
+        line = f"{index}. **{action.get('title')}**（{'；'.join(detail)}）"
+        if action.get("doc_id"):
+            line = f"{line} [引用:{action.get('doc_id')}]"
+        lines.append(line)
+    return lines
 
 
 def _citation_lines(memory: RunMemory) -> list[str]:
     lines: list[str] = []
     for index, item in enumerate(memory.citations, start=1):
         line = f"[{index}] {item.get('title') or '未命名章节'}（{item.get('source')}）"
+        if item.get("doc_id"):
+            line = f"{line} [引用:{item.get('doc_id')}]"
         url = item.get("url")
         if url:
             line = f"{line} [查看出处]({url})"

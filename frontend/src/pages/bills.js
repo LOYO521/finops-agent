@@ -255,9 +255,9 @@ export async function render(view) {
       el(
         "div",
         { className: "toolbar", style: { marginBottom: "14px" } },
-        el("label", {}, "账期", periodInput),
-        el("label", {}, "实例数量", topSelect),
-        el("label", {}, "排序", orderSelect),
+        el("div", { className: "field" }, el("span", { text: "账期" }), periodInput),
+        el("div", { className: "field" }, el("span", { text: "实例数量" }), topSelect),
+        el("div", { className: "field" }, el("span", { text: "排序" }), orderSelect),
         applyButton,
       ),
       summarySlot,
@@ -299,8 +299,8 @@ export async function render(view) {
       el(
         "div",
         { className: "toolbar", style: { marginBottom: "14px" } },
-        el("label", {}, "开始", startInput),
-        el("label", {}, "结束", endInput),
+        el("div", { className: "field" }, el("span", { text: "开始" }), startInput),
+        el("div", { className: "field" }, el("span", { text: "结束" }), endInput),
         el("button", { className: "btn", type: "button", onClick: loadTrend }, "查询趋势"),
         rangeStatus,
       ),

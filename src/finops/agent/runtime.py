@@ -131,19 +131,19 @@ async def run_analysis(
     for result in session.drain_results():
         yield _tool_event(result)
 
-    result = compose(question, memory)
-    for chunk in _chunks(result.answer_markdown):
+    final = compose(question, memory)
+    for chunk in _chunks(final.answer_markdown):
         yield AgentEvent(event="delta", data={"text": chunk})
-    if result.citations:
-        yield AgentEvent(event="citations", data={"items": result.citations})
-    yield AgentEvent(event="final", data=result.model_dump(mode="json"))
+    if final.citations:
+        yield AgentEvent(event="citations", data={"items": final.citations})
+    yield AgentEvent(event="final", data=final.model_dump(mode="json"))
     yield AgentEvent(
         event="done",
         data={
             "run_id": run_id,
-            "status": result.status,
-            "tool_calls": result.tool_calls,
-            "warnings": result.warnings,
+            "status": final.status,
+            "tool_calls": final.tool_calls,
+            "warnings": final.warnings,
         },
     )
 

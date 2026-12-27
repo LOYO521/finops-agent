@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Any
 
 from finops.core.prompts import render_prompt
@@ -17,6 +18,7 @@ def _citations(hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [
         {
             "chunk_id": hit.get("chunk_id"),
+            "doc_id": hit.get("doc_id") or None,
             "source": hit.get("source"),
             "title": hit.get("title"),
             "url": hit.get("url") or None,
@@ -69,7 +71,19 @@ async def generate(question: str, hits: list[dict[str, Any]]) -> dict[str, Any]:
     return {"answer": text.strip(), "citations": _citations(hits), "mode": "grounded"}
 
 
-async def answer(question: str, top_k: int = 5) -> dict[str, Any]:
-    hits = await retriever.search(question, top_k=top_k)
+async def answer(
+    question: str,
+    top_k: int = 5,
+    filters: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    if filters:
+        hits = await retriever.search(question, top_k=top_k, filters=filters)
+    else:
+        hits = await retriever.search(question, top_k=top_k)
     result = await generate(question, hits)
-    return {"answer": result["answer"], "citations": result["citations"]}
+    return {
+        "answer": result["answer"],
+        "citations": result["citations"],
+        "degraded": retriever.search_degraded(),
+        "hint": retriever.coverage_hint(hits),
+    }

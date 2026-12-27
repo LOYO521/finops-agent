@@ -27,6 +27,8 @@ class BillRecord:
     tags: dict[str, str] = field(default_factory=dict)
     # 云上 ProductName（中文名）；历史数据可能为空，展示时按 code 映射兜底
     product_name: str | None = None
+    # 计费方式：postpaid / prepaid / spot（见 domain/billing/charge_types.py）
+    charge_type: str = "postpaid"
 
 
 @dataclass(frozen=True)

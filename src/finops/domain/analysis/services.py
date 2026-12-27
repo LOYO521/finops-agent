@@ -36,8 +36,23 @@ _KIND_RULES: dict[str, tuple[str, str, str]] = {
     "anomaly": ("复核异常成本来源并止损", "中", "阻断异常支出的持续发生"),
     "tag_coverage": ("补齐缺失标签并重算分账", "中", "提升分账覆盖率，减少未分配成本"),
     "knowledge": ("参考最佳实践调整计费方式", "中", "按知识库建议优化选型与计费"),
+    "IDLE_INSTANCE": ("停机、降配或释放闲置实例", "低", "节省该资源持续产生的费用"),
+    "RIGHTSIZING": ("降低一档实例规格", "中", "预计节省 40% 资源成本"),
+    "UNMOUNTED_DISK": ("快照后释放未挂载云盘", "低", "回收未挂载云盘存储费用"),
+    "IDLE_EIP": ("释放闲置弹性 IP", "低", "回收闲置公网 IP 费用"),
+    "PRICING_CONVERT": ("转为包年包月或节省计划", "中", "预计节省 20–40% 成本"),
+    "SPOT_REPLACE": ("替换为抢占式实例", "高", "预计节省 70–80% 成本"),
+    "SNAPSHOT_REDUNDANT": ("调整自动快照保留策略", "低", "降低快照存储冗余成本"),
+    "TEMP_EXPIRED": ("通知 owner 清理到期临时资源", "低", "回收到期临时资源成本"),
 }
 _FALLBACK = ("复核该项并制定整改计划", "中", "降低潜在浪费")
+
+
+def _resolve_kind(kind: str) -> tuple[str, str, str]:
+    for candidate in (kind, kind.strip().upper(), kind.strip().lower()):
+        if candidate in _KIND_RULES:
+            return _KIND_RULES[candidate]
+    return _FALLBACK
 
 
 def _key_for(
@@ -118,7 +133,7 @@ class RecommendationPlanner:
         actions: list[RecommendationAction] = []
         seen: set[str] = set()
         for finding in findings:
-            title, effort, default_impact = _KIND_RULES.get(finding.kind, _FALLBACK)
+            title, effort, default_impact = _resolve_kind(finding.kind)
             if title in seen:
                 continue
             seen.add(title)
@@ -128,6 +143,9 @@ class RecommendationPlanner:
                     impact=finding.impact_hint or default_impact,
                     effort=effort,
                     evidence_ref=finding.evidence_ref,
+                    risk_level=finding.risk_level,
+                    doc_id=finding.doc_id,
+                    impact_amount=finding.impact_amount,
                 )
             )
         return RecommendationPlan(period=period, actions=tuple(actions))

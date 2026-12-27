@@ -14,6 +14,9 @@ class ResourceOut(BaseModel):
     region_id: str
     status: str
     tags: dict[str, str]
+    account_id: str | None = None
+    resource_group_id: str | None = None
+
 
 
 class ResourcePageOut(BaseModel):
@@ -46,10 +49,26 @@ class TagHealthOut(BaseModel):
 class TagPolicyRuleOut(BaseModel):
     key: str
     allowed_values: list[str]
+    description: str = ""
+
+
+class TagCoverageKeyOut(BaseModel):
+    """单个必打标签键覆盖率（已打标资源数 / 总资源数，<阈值标红）。"""
+
+    key: str
+    tagged: int
+    valid: int
+    invalid: int
+    missing: int
+    total: int
+    coverage: str
+    threshold: int
+    below_threshold: bool
+    status: str
 
 
 class NewResourceItemOut(BaseModel):
-    """新增资源条目：快照 + 创建/首见时间 + 标签健康。"""
+    """新增资源条目：快照 + 创建/首见时间 + 标签健康 + 兜底来源。"""
 
     resource_id: str
     resource_type: str
@@ -59,10 +78,12 @@ class NewResourceItemOut(BaseModel):
     created_at: datetime | None
     first_seen_at: datetime | None
     tag_health: TagHealthOut
+    source: str = "tag"
+    fallback_value: str | None = None
 
 
 class NewResourcesOut(BaseModel):
-    """命名窗口内的新增资源与标签合规汇总。"""
+    """命名窗口内的新增资源与标签合规/覆盖率汇总。"""
 
     window: str
     start: date
@@ -72,6 +93,11 @@ class NewResourcesOut(BaseModel):
     missing: int
     invalid: int
     policy: list[TagPolicyRuleOut]
+    coverage: list[TagCoverageKeyOut] = Field(default_factory=list)
+    coverage_threshold: int = 90
+    below_threshold_keys: list[str] = Field(default_factory=list)
+    alert: bool = False
+    untagged_ids: list[str] = Field(default_factory=list)
     items: list[NewResourceItemOut]
 
 

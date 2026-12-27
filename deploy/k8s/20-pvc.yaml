@@ -1,0 +1,16 @@
+# SQLite 数据卷：账单、资源、分析运行记录（events 回放）都落在这里。
+# 本地 kind/minikube 默认使用 hostPath 类 StorageClass；若集群无默认 SC，
+# 可改用 emptyDir（数据随 Pod 丢失）或在 nodes 上预留目录。
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: finops-data
+  namespace: finops
+  labels:
+    app.kubernetes.io/part-of: finops-agent
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi

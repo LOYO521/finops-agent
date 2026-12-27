@@ -68,7 +68,7 @@ def top_instances(
         .limit(limit)
     )
     return [
-        (row[0], row[1], row[2] or "", Decimal(str(row[3] or 0)))
+        (row[0] or "", row[1], row[2] or "", Decimal(str(row[3] or 0)))
         for row in session.execute(stmt).all()
     ]
 
@@ -99,6 +99,7 @@ def upsert_bill(session: Session, record: BillRecord) -> None:
                 instance_id=record.instance_id,
                 cost=record.cost,
                 currency=record.currency,
+                charge_type=record.charge_type,
                 tags=record.tags,
             )
         )
@@ -106,5 +107,7 @@ def upsert_bill(session: Session, record: BillRecord) -> None:
     existing.cost = record.cost
     existing.currency = record.currency
     existing.tags = record.tags
+    if record.charge_type:
+        existing.charge_type = record.charge_type
     if record.product_name:
         existing.product_name = record.product_name

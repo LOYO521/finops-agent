@@ -10,6 +10,9 @@ class ResourceType(StrEnum):
     RDS = "rds"
     OSS = "oss"
     EIP = "eip"
+    SLB = "slb"
+    DISK = "disk"
+    SNAPSHOT = "snapshot"
 
 
 class AnomalyDimension(StrEnum):

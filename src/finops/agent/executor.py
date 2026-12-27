@@ -48,14 +48,20 @@ async def execute(step: PlanStep) -> ToolResult:
     try:
         payload = skill.input_model.model_validate(step.input)
     except ValidationError as exc:
-        first = exc.errors()[0] if exc.errors() else {}
-        location = ".".join(str(part) for part in first.get("loc", ()))
+        errors = exc.errors()
+        if errors:
+            first = errors[0]
+            location = ".".join(str(part) for part in first["loc"])
+            message = first["msg"]
+        else:
+            location = ""
+            message = "参数校验失败"
         return ToolResult(
             skill=step.skill,
             ok=False,
             input=step.input,
             error_code="INVALID_INPUT",
-            error=f"{location}: {first.get('msg', '参数校验失败')}".lstrip(": "),
+            error=f"{location}: {message}".lstrip(": "),
             elapsed_ms=_elapsed_ms(start),
         )
 

@@ -13,6 +13,11 @@ from finops.domain.shared.errors import DomainError
 from finops.domain.shared.money import ZERO, Money, Share, quantize_cent
 from finops.domain.shared.period import Period
 from finops.domain.shared.tags import is_system_tag_key, lookup_tag, normalize_tag_key
+from finops.domain.tagging.governance import (
+    AllocationContext,
+    AllocationRule,
+    AllocationRuleEvaluator,
+)
 from finops.domain.tagging.model import Allocation, TagBucket, TagKeyStat, UnallocatedItem
 
 UNALLOCATED_LABEL = "未分配"
@@ -27,15 +32,38 @@ class CostAllocator:
         tag_key: str,
         records: Sequence[BillRecord],
         mapping: Mapping[str, str] | None = None,
+        *,
+        rules: Sequence[AllocationRule] = (),
+        contexts: Mapping[str, AllocationContext] | None = None,
+        labels: Mapping[str, str] | None = None,
     ) -> Allocation:
         if not records:
             raise DomainError("BILL_NOT_SYNCED", "该账期尚未同步账单，请先执行 make sync")
+        sorted_rules = AllocationRuleEvaluator.sort_rules(rules) if rules else ()
         buckets: dict[str, Decimal] = {}
         unallocated_totals: dict[tuple[str, str], Decimal] = {}
         instance_by_key: dict[tuple[str, str], str | None] = {}
         names: dict[str, str] = {}
         for record in records:
-            tag_value = lookup_tag(record.tags, tag_key) or UNALLOCATED
+            tag_value: str | None = None
+            if sorted_rules:
+                snapshot = (
+                    contexts.get(record.instance_id)
+                    if (contexts and record.instance_id)
+                    else None
+                )
+                context = AllocationContext(
+                    resource_id=record.instance_id,
+                    account_id=snapshot.account_id if snapshot else None,
+                    resource_group_id=snapshot.resource_group_id if snapshot else None,
+                    region_id=snapshot.region_id if snapshot else None,
+                    tags=dict(record.tags or {}),
+                )
+                matched = AllocationRuleEvaluator.select(sorted_rules, context)
+                if matched is not None:
+                    tag_value = matched.cost_center_id
+            if tag_value is None:
+                tag_value = lookup_tag(record.tags, tag_key) or UNALLOCATED
             buckets[tag_value] = buckets.get(tag_value, ZERO) + record.cost
             if record.product_name and record.product_code not in names:
                 names[record.product_code] = record.product_name
@@ -45,13 +73,14 @@ class CostAllocator:
                 instance_by_key.setdefault(key, record.instance_id)
         total_amount = sum(buckets.values(), ZERO)
         business_units = mapping or {}
+        label_map = labels or {}
         items = tuple(
             TagBucket(
                 tag_value=tag_value,
                 business_unit=(
                     UNALLOCATED_LABEL
                     if tag_value == UNALLOCATED
-                    else business_units.get(tag_value, tag_value)
+                    else business_units.get(tag_value, label_map.get(tag_value, tag_value))
                 ),
                 cost=Money.of(cost),
                 share=Share.of(cost, total_amount),

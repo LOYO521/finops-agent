@@ -30,11 +30,11 @@ from finops.schemas.insights import (
     PlanStepOut,
     RagEmbeddingOut,
     RagGenerationOut,
-    RagGraphOut,
     RagHitOut,
     RagPromptOut,
     RagRecallOut,
     RagRerankOut,
+    RagSag2Out,
     RagTraceIn,
     RagTraceOut,
     ReflectCandidateOut,
@@ -57,6 +57,12 @@ class RunHistoryPort(Protocol):
 
 
 def _unavailable(exc: Exception) -> AppError:
+    if get_settings().rag_engine == "sag2":
+        return AppError(
+            "MILVUS_UNAVAILABLE",
+            f"知识库暂不可用（{exc}），请确认 SAG2 CLI 已安装并完成索引（sag add）",
+            503,
+        )
     return AppError(
         "MILVUS_UNAVAILABLE",
         f"知识库暂不可用（{exc}），请先启动 Milvus 并执行 make index",
@@ -77,17 +83,25 @@ def _hit_out(item: Mapping[str, Any]) -> RagHitOut:
         recall_rank=int(item.get("recall_rank") or 0),
         rerank_rank=item.get("rerank_rank"),
         chunk_id=item.get("chunk_id"),
+        doc_id=str(item.get("doc_id") or ""),
+        doc_title=str(item.get("doc_title") or ""),
         score=float(item.get("score") or 0.0),
+        vector_score=float(item.get("vector_score") or 0.0),
+        bm25_score=float(item.get("bm25_score") or 0.0),
+        sag2_score=float(item.get("sag2_score") or 0.0),
+        rrf_score=float(item.get("rrf_score") or 0.0),
         source=str(item.get("source") or ""),
         title=str(item.get("title") or ""),
         url=str(item.get("url") or ""),
         chunk_index=item.get("chunk_index"),
+        category=str(item.get("category") or ""),
+        product=str(item.get("product") or ""),
+        phase=str(item.get("phase") or ""),
+        tags=[str(tag) for tag in (item.get("tags") or [])],
+        updated_at=str(item.get("updated_at") or ""),
         text_length=int(item.get("text_length") or len(raw_text)),
         excerpt=str(item.get("excerpt") or _excerpt(raw_text)),
         drop_reason=item.get("drop_reason"),
-        graph=bool(item.get("graph")),
-        rrf_score=item.get("rrf_score"),
-        rrf_rank=item.get("rrf_rank"),
     )
 
 
@@ -170,17 +184,23 @@ def _stages() -> list[dict[str, Any]]:
         {
             "order": 5,
             "key": "rag_recall",
-            "title": "RAG 召回（Embedding + 向量检索）",
-            "tech": ["Embedding", "Milvus", "IVF_FLAT / COSINE"],
-            "module": "rag/embedder.py → db/milvus/client.py → rag/retriever.py",
+            "title": "RAG 召回（混合检索：BM25 + 向量，可选 SAG2 第三路）",
+            "tech": ["Embedding", "Milvus", "HNSW / COSINE", "BM25", "SAG2（可选）", "RRF"],
+            "module": (
+                "rag/embedder.py → db/milvus/client.py → rag/retriever.py + rag/sag2.py"
+            ),
             "trigger": (
                 "仅当计划/反思执行 search_best_practice（问题含建议/优化/降本/最佳实践等词）或"
                 "调用 POST /knowledge/search|ask 时"
             ),
             "detail": (
                 "query 经 Embedding（百炼 text-embedding-v3，1024 维，批量上限 10；缺 "
-                "DASHSCOPE_API_KEY 降级 HashEmbedder）→ Milvus search_chunks 取 top_k×2 条候选"
-                "（COSINE，nprobe=16）。"
+                "DASHSCOPE_API_KEY 降级 HashEmbedder）→ 向量检索（HNSW，M=16/efConstruction=200，"
+                "COSINE，取 Top20，支持 category/product/phase 标量过滤）与全量切片 BM25 各取 "
+                "Top20，随后按 RRF(k=60) 融合；RAG_ENGINE=hybrid 时额外调用 SAG2 CLI（BM25 + "
+                "JEV 多跳，fast 为本地 FTS5）作为第三路参与 RRF，不可用时自动降级为双路；"
+                "RAG_ENGINE=sag2 时仅走 SAG2（不依赖 Milvus/Embedding）；Milvus 不可用返回 "
+                "503 MILVUS_UNAVAILABLE 不编造引用。"
             ),
             "rag_used": True,
             "rerank_used": False,
@@ -190,13 +210,17 @@ def _stages() -> list[dict[str, Any]]:
         {
             "order": 6,
             "key": "rag_rerank",
-            "title": "重排（规则多样性重排）",
-            "tech": ["规则重排（非交叉编码器）", "来源多样性"],
-            "module": "rag/retriever.py（MAX_PER_SOURCE=2）",
+            "title": "融合排序（RRF + 来源多样性）",
+            "tech": ["RRF（倒数排名融合）", "来源多样性"],
+            "module": "rag/retriever.py（rrf_fuse / MAX_PER_SOURCE=2）",
             "trigger": "每次召回后立即执行",
             "detail": (
-                f"按召回分数降序过滤：同一 source 最多保留 {retriever.MAX_PER_SOURCE} 条，按顺序"
-                "截取 top_k；不是 cross-encoder / Rerank 模型，无需额外模型调用。被丢弃的候选与"
+                f"BM25 与向量两路 Top20（hybrid 模式再加 SAG2 第三路）按 1/({retriever.RRF_K}"
+                "+rank) 融合并排序，再按来源多样性"
+                f"（同一 source 最多保留 {retriever.MAX_PER_SOURCE} 条）截取 top_k；不是 "
+                "cross-encoder / Rerank 模型，无需额外模型调用。Top1 score < "
+                f"{retriever.COVERAGE_LOW_THRESHOLD} 时返回 hint=coverage_low（SAG2 命中的 Top1 "
+                "不判低覆盖）。被丢弃的候选与"
                 "原因可在下方「RAG 召回 → 重排 → 生成」实验台查看。"
             ),
             "rag_used": True,
@@ -360,15 +384,18 @@ def _tech_stack(
             "key": "rag_retrieval",
             "name": "RAG 召回与重排",
             "status": "used",
-            "status_label": "已使用",
+            "status_label": "已使用（混合检索）",
             "module": "rag/retriever.py → db/milvus/client.py",
             "summary": (
-                "所有检索统一走：Embedding → Milvus top_k×2 召回（IVF_FLAT/COSINE/nprobe=16）→ "
-                "规则多样性重排（同来源最多 2 条，截取 top_k）。"
+                "所有检索统一走：Embedding → 向量（HNSW/COSINE Top20）与 BM25（Top20）双路召回 → "
+                "RRF(k=60) 融合 → 来源多样性（同来源最多 2 条，截取 top_k）；支持 category/"
+                "product/phase 标量过滤，Top1 score < 0.55 返回 coverage_low 提示。"
+                "可选接入 SAG2（BM25 + JEV 多跳）作为第三路或独立引擎，不影响默认 Milvus 混合检索。"
             ),
             "points": [
-                "重排是规则过滤，不是 cross-encoder / Rerank 模型",
+                "融合是 RRF 倒数排名融合 + 来源多样性过滤，不是 cross-encoder / Rerank 模型",
                 "调用方：/knowledge/search、/knowledge/ask、Skill search_best_practice",
+                "RAG_ENGINE=milvus（默认）/ hybrid / sag2；hybrid 下 SAG2 不可用自动降级双路",
                 "检索细节可用下方实验台实时观察",
             ],
         },
@@ -444,12 +471,14 @@ def _tech_stack(
             "status_label": "已使用（可降级报错）",
             "module": "db/milvus/client.py",
             "summary": (
-                "集合 finops_knowledge（可配置），索引 IVF_FLAT / COSINE / nlist=1024，"
-                "检索参数 nprobe=16；不可用时接口返回 503 MILVUS_UNAVAILABLE。"
+                "集合 finops_knowledge（可配置），索引 HNSW / COSINE（M=16, efConstruction=200，"
+                "检索 ef=64），标量字段 doc_id/category/product/phase/tags(ARRAY)/updated_at 建 "
+                "INVERTED 标量索引；不可用时接口返回 503 MILVUS_UNAVAILABLE。"
             ),
             "points": [
-                "schema：id/vector/text/source/title/chunk_index/url",
-                "切片：Markdown 按标题分段，800 字窗口、100 字重叠",
+                "schema：id/vector/text/source/doc_id/doc_title/title/chunk_index/url/"
+                "category/product/phase/tags/updated_at",
+                "切片：Markdown 按二级标题分段，300-600 字窗口、50 字重叠，表格整表不切",
                 "检索调用记录计入 /monitoring/overview",
             ],
         },
@@ -603,11 +632,25 @@ def _rag_meta() -> dict[str, Any]:
     settings = get_settings()
     return {
         "collection": settings.milvus_collection,
-        "index": "IVF_FLAT",
+        "engine": settings.rag_engine,
+        "sag2": {
+            "enabled": settings.rag_engine in {"hybrid", "sag2"},
+            "mode": settings.sag2_mode,
+            "command": settings.sag2_command,
+            "timeout": settings.sag2_timeout,
+        },
+        "index": "HNSW",
         "metric": "COSINE",
         "nprobe": 16,
+        "ef": 64,
+        "hnsw_m": 16,
+        "hnsw_ef_construction": 200,
+        "recall_method": "hybrid_bm25_vector",
+        "recall_top_k": retriever.RECALL_TOP_K,
+        "rrf_k": retriever.RRF_K,
         "recall_multiplier": retriever.RECALL_MULTIPLIER,
         "max_per_source": retriever.MAX_PER_SOURCE,
+        "coverage_low_threshold": retriever.COVERAGE_LOW_THRESHOLD,
         "chunk_max_chars": chunker.MAX_CHARS,
         "chunk_overlap": chunker.OVERLAP,
         "embed_batch_size": BATCH_SIZE,
@@ -617,15 +660,15 @@ def _rag_meta() -> dict[str, Any]:
         "used_by": [
             {
                 "route": "POST /api/v1/knowledge/search",
-                "description": "仅检索：召回 + 重排（不生成）",
+                "description": "仅检索：混合召回（BM25 + 向量）+ RRF 融合（不生成）",
             },
             {
                 "route": "POST /api/v1/knowledge/ask",
-                "description": "检索增强生成：召回 + 重排 + LLM 生成 + citations",
+                "description": "检索增强生成：混合召回 + RRF 融合 + LLM 生成 + citations",
             },
             {
                 "route": "Agent Skill search_best_practice",
-                "description": "命中建议词时触发：召回 + 重排 → hits 进入引用（不生成）",
+                "description": "命中建议词时触发：混合召回 + RRF 融合 → hits 进入引用（不生成）",
             },
         ],
     }
@@ -847,6 +890,9 @@ class InsightsService:
                         "query_bill.start/end",
                         "allocate_cost.tag_key",
                         "detect_anomaly.dimension",
+                        "detect_anomaly.mode",
+                        "detect_anomaly.mom_threshold_pct",
+                        "detect_anomaly.sigma_threshold",
                         "tag_audit.window",
                     ],
                 },
@@ -885,22 +931,31 @@ class InsightsService:
                 degraded=bool(embedding.get("degraded", False)),
             ),
             recall=RagRecallOut(
-                method=str(recall.get("method") or "vector_search"),
-                index=str(recall.get("index") or "IVF_FLAT"),
+                method=str(recall.get("method") or "hybrid_bm25_vector"),
+                index=str(recall.get("index") or "HNSW"),
                 metric=str(recall.get("metric") or "COSINE"),
                 nprobe=int(recall.get("nprobe") or 16),
+                ef=(
+                    int(recall["ef"])
+                    if recall.get("ef") is not None
+                    else None
+                ),
+                rrf_k=(
+                    int(recall["rrf_k"])
+                    if recall.get("rrf_k") is not None
+                    else None
+                ),
                 limit=int(recall.get("limit") or payload.top_k * retriever.RECALL_MULTIPLIER),
                 total=int(recall.get("total") or 0),
+                vector_total=int(recall.get("vector_total") or 0),
+                bm25_total=int(recall.get("bm25_total") or 0),
+                sag2_total=int(recall.get("sag2_total") or 0),
                 hits=[_hit_out(item) for item in recall.get("hits") or []],
             ),
-            graph=RagGraphOut(
-                enabled=bool((raw.get("graph") or {}).get("enabled")),
-                degraded=bool((raw.get("graph") or {}).get("degraded")),
-                hits=[_hit_out(item) for item in (raw.get("graph") or {}).get("hits") or []],
-            ),
             rerank=RagRerankOut(
-                method=str(rerank.get("method") or "rule_diversity"),
+                method=str(rerank.get("method") or "rrf"),
                 rule=str(rerank.get("rule") or ""),
+                k=int(rerank["k"]) if rerank.get("k") is not None else None,
                 max_per_source=int(rerank.get("max_per_source") or retriever.MAX_PER_SOURCE),
                 top_k=int(rerank.get("top_k") or payload.top_k),
                 selected=[_hit_out(item) for item in rerank.get("selected") or []],
@@ -925,6 +980,14 @@ class InsightsService:
                 llm_configured=bool(generation.get("llm_configured", False)),
                 provider=str(generation.get("provider") or ""),
                 model=str(generation.get("model") or ""),
+            ),
+            hint=raw.get("hint"),
+            degraded=bool(raw.get("degraded", embedding.get("degraded", False))),
+            engine=str(raw.get("engine") or "milvus"),
+            sag2=(
+                RagSag2Out.model_validate(dict(raw["sag2"]))
+                if isinstance(raw.get("sag2"), Mapping)
+                else None
             ),
         )
 

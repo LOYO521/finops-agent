@@ -121,6 +121,50 @@ export async function apiForm(path, formData, { method = "POST", query, signal }
   return response.json();
 }
 
+/** 触发浏览器下载异步生成的文件（带 X-API-Key 请求头）。 */
+function triggerBlobDownload(blob, filename) {
+  const objectUrl = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = objectUrl;
+  anchor.download = filename;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+}
+
+/** 下载后端返回的文本/CSV 文件（自动附带 X-API-Key）。 */
+export async function downloadFile(path, { query, filename = "export.csv" } = {}) {
+  const { base, key } = getConfig();
+  const url = buildUrl(base, path, query);
+  const headers = {};
+  if (key) headers["X-API-Key"] = key;
+  let response;
+  try {
+    response = await fetch(url, { headers, cache: "no-store" });
+  } catch {
+    throw new ApiError("无法连接后端，请确认服务已启动且 API Base 正确", {
+      code: "NETWORK_ERROR",
+    });
+  }
+  await ensureOk(response);
+  triggerBlobDownload(await response.blob(), filename);
+}
+
+function csvCell(value) {
+  const text = value === null || value === undefined ? "" : String(value);
+  return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+}
+
+/** 在前端生成并下载 CSV（UTF-8 BOM，Excel 可直接打开）。 */
+export function downloadCsv(filename, headers, rows) {
+  const lines = [headers, ...rows].map((row) => row.map(csvCell).join(","));
+  const blob = new Blob([`\ufeff${lines.join("\r\n")}`], {
+    type: "text/csv;charset=utf-8",
+  });
+  triggerBlobDownload(blob, filename);
+}
+
 /** 服务健康：sqlite / milvus / llm。 */
 export function fetchHealth() {
   return api("/health/deps");

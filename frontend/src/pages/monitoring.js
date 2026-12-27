@@ -388,7 +388,7 @@ export async function render(view) {
     el(
       "div",
       { className: "toolbar" },
-      el("label", {}, "自动刷新（5 秒）", autoToggle),
+      el("div", { className: "check-field" }, autoToggle, el("span", { text: "自动刷新（5 秒）" })),
       status,
       el("span", {
         className: "muted small",

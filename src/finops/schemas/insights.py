@@ -31,33 +31,47 @@ class RagHitOut(BaseModel):
     recall_rank: int
     rerank_rank: int | None = None
     chunk_id: str | None = None
+    doc_id: str = ""
+    doc_title: str = ""
     score: float = 0.0
+    vector_score: float = 0.0
+    bm25_score: float = 0.0
+    sag2_score: float = 0.0
+    rrf_score: float = 0.0
     source: str = ""
     title: str = ""
     url: str = ""
     chunk_index: int | None = None
+    category: str = ""
+    product: str = ""
+    phase: str = ""
+    tags: list[str] = Field(default_factory=list)
+    updated_at: str = ""
     text_length: int = 0
     excerpt: str = ""
     drop_reason: str | None = None
-    graph: bool = False
-    rrf_score: float | None = None
-    rrf_rank: int | None = None
 
 
 class RagRecallOut(BaseModel):
     method: str
     index: str
     metric: str
-    nprobe: int
+    nprobe: int = 16
+    ef: int | None = None
+    rrf_k: int | None = None
     limit: int
     total: int
+    vector_total: int = 0
+    bm25_total: int = 0
+    sag2_total: int = 0
     hits: list[RagHitOut] = Field(default_factory=list)
 
 
 class RagRerankOut(BaseModel):
     method: str
     rule: str
-    max_per_source: int
+    k: int | None = None
+    max_per_source: int = 0
     top_k: int
     selected: list[RagHitOut] = Field(default_factory=list)
     dropped: list[RagHitOut] = Field(default_factory=list)
@@ -78,10 +92,12 @@ class RagGenerationOut(BaseModel):
     model: str = ""
 
 
-class RagGraphOut(BaseModel):
+class RagSag2Out(BaseModel):
     enabled: bool = False
-    degraded: bool = False
-    hits: list[RagHitOut] = Field(default_factory=list)
+    mode: str = "fast"
+    ok: bool = False
+    total: int = 0
+    error: str | None = None
 
 
 class RagTraceOut(BaseModel):
@@ -89,10 +105,13 @@ class RagTraceOut(BaseModel):
     top_k: int
     embedding: RagEmbeddingOut
     recall: RagRecallOut
-    graph: RagGraphOut | None = None
     rerank: RagRerankOut
     prompt: RagPromptOut | None = None
     generation: RagGenerationOut
+    hint: str | None = None
+    degraded: bool = False
+    engine: str = "milvus"
+    sag2: RagSag2Out | None = None
 
 
 class PlanStepOut(BaseModel):

@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     alibaba_cloud_access_key_id: str = ""
     alibaba_cloud_access_key_secret: str = ""
     alibaba_cloud_region_id: str = "cn-hangzhou"
+    # 所属阿里云账号 ID（可选：规则条件账号匹配与资源清单账号标识）
+    alibaba_cloud_account_id: str = ""
     # 可选：限定 ECS 资源同步扫描的地域（逗号分隔，如 cn-hangzhou,cn-chengdu）；留空自动发现全部地域
     alibaba_cloud_regions: str = ""
 
@@ -47,6 +49,18 @@ class Settings(BaseSettings):
     embedding_model: str = "text-embedding-v3"
     embedding_dim: int = 1024
 
+    # 预算告警通知（钉钉/Webhook/邮件；留空则不发送，告警结果如实标记 skipped）
+    notify_dingtalk_webhook: str = ""
+    notify_webhook_url: str = ""
+    notify_webhook_token: str = ""
+    notify_smtp_host: str = ""
+    notify_smtp_port: int = 465
+    notify_smtp_user: str = ""
+    notify_smtp_password: str = ""
+    notify_smtp_use_tls: bool = True
+    notify_email_from: str = ""
+    notify_email_to: str = ""
+
     # 存储
     sqlite_path: str = "data/sqlite/finops.db"
     milvus_host: str = "127.0.0.1"
@@ -59,6 +73,18 @@ class Settings(BaseSettings):
     )
     # 网页上传单个文档大小上限（MB）
     knowledge_upload_max_mb: int = 20
+
+    # RAG 检索引擎：milvus（默认，向量+BM25+RRF）
+    # hybrid（在双路基础上加入 SAG2 第三路融合）| sag2（仅 SAG2 CLI，不依赖 Milvus）
+    rag_engine: str = "milvus"
+    # SAG2 CLI（@zleap-ai/sag）：fast 为本地 FTS5 检索（无需 Jev）；deep 需先配置 JEV 决策模型
+    sag2_mode: str = "fast"
+    # SAG2 CLI 可执行文件名或绝对路径（需先安装 npm install -g @zleap-ai/sag）
+    sag2_command: str = "sag"
+    # SAG2 单次调用超时（秒），同时透传为 CLI --timeout
+    sag2_timeout: float = 30.0
+    # SAG2 本地数据目录（对应 SAG_DATA_DIR；留空使用 CLI 默认目录）
+    sag2_data_dir: str = ""
 
     @field_validator("cors_origins", mode="before")
     @classmethod
@@ -76,6 +102,26 @@ class Settings(BaseSettings):
                 raise ValueError(
                     "LLM_PROVIDER 仅支持 dashscope（百炼）或 deepseek（DeepSeek 国内版）"
                 )
+            return normalized
+        return value
+
+    @field_validator("rag_engine", mode="before")
+    @classmethod
+    def _normalize_rag_engine(cls, value: object) -> object:
+        if isinstance(value, str):
+            normalized = value.strip().lower()
+            if normalized not in {"milvus", "hybrid", "sag2"}:
+                raise ValueError("RAG_ENGINE 仅支持 milvus / hybrid / sag2")
+            return normalized
+        return value
+
+    @field_validator("sag2_mode", mode="before")
+    @classmethod
+    def _normalize_sag2_mode(cls, value: object) -> object:
+        if isinstance(value, str):
+            normalized = value.strip().lower()
+            if normalized not in {"fast", "deep"}:
+                raise ValueError("SAG2_MODE 仅支持 fast（本地 FTS5）或 deep（JEV 多跳）")
             return normalized
         return value
 

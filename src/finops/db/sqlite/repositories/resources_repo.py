@@ -91,6 +91,8 @@ def upsert_resource(session: Session, record: ResourceRecord) -> None:
                 status=record.status,
                 tags=record.tags,
                 metrics=record.metrics,
+                account_id=record.account_id,
+                resource_group_id=record.resource_group_id,
                 **({"snapshot_at": record.snapshot_at} if record.snapshot_at else {}),
                 **({"created_at": record.created_at} if record.created_at else {}),
             )
@@ -106,3 +108,8 @@ def upsert_resource(session: Session, record: ResourceRecord) -> None:
     # 云端创建时间只补不丢：本次拉取缺失时保留既有值
     if record.created_at:
         existing.created_at = record.created_at
+    # 账号 / 资源组只补不丢
+    if record.account_id:
+        existing.account_id = record.account_id
+    if record.resource_group_id:
+        existing.resource_group_id = record.resource_group_id

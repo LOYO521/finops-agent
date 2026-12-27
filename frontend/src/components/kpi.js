@@ -5,9 +5,12 @@ import { el } from "./dom.js";
 
 export function kpiCard(item) {
   const delta = Number(item.delta_pct);
-  const rawValue = String(item.value ?? "-");
+  const hasValue = item.value !== null && item.value !== undefined && item.value !== "";
+  const rawValue = hasValue ? String(item.value) : "-";
+  const isMoneyUnit = item.unit === "元" || item.unit === "CNY";
   const displayValue =
-    item.unit === "元" && Number.isFinite(Number(rawValue)) ? fmtMoney(rawValue) : rawValue;
+    isMoneyUnit && hasValue && Number.isFinite(Number(rawValue)) ? fmtMoney(rawValue) : rawValue;
+  const unitText = !hasValue ? "" : item.unit === "CNY" ? "元" : item.unit || "";
   let deltaNode = null;
   if (item.delta_pct !== null && item.delta_pct !== undefined && Number.isFinite(delta)) {
     const direction = delta > 0 ? "up" : delta < 0 ? "down" : "";
@@ -26,9 +29,10 @@ export function kpiCard(item) {
       "div",
       { className: "kpi-value" },
       displayValue,
-      item.unit ? el("small", { text: item.unit }) : null,
+      unitText ? el("small", { text: unitText }) : null,
     ),
     deltaNode,
+    item.hint ? el("div", { className: "kpi-hint", text: item.hint }) : null,
   );
 }
 

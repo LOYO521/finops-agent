@@ -1,0 +1,9 @@
+# career-ops Web UI + Qwen CLI 运行时镜像
+# 基于 Dockerfile.web 构建的 career-ops-web:latest，仅追加 AI CLI（Qwen CLI），
+# 不重跑 Next.js 构建层，避免在 2C/1.7G ECS 上再次触发内存峰值。
+# 构建：docker build -f Dockerfile.cli -t career-ops-web:cli-qwen .
+# 运行：见 docs/deploy/ecs.md §2.1（需挂载 -v /opt/career-ops-qwen:/root/.qwen）
+FROM career-ops-web:latest
+
+RUN npm install -g @qwen-code/qwen-code@0.28.4 --no-audit --no-fund \
+    && qwen --version
