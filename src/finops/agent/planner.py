@@ -71,7 +71,7 @@ _DAILY_SIGMA_THRESHOLD = 3
 _BASELINE_THRESHOLD_SIGMA = 2.0
 # recommendations 依赖前置工具的真实产出，只能由 reflect 基于 memory 追加
 _EXECUTION_DEPENDENT_SKILLS = {"recommendations"}
-_BILL_DETAIL_WORDS = ("明细", "每一笔", "实例费用", "实例成本", "账单行")
+_BILL_DETAIL_WORDS = ("明细", "每一笔", "实例费用", "实例成本", "账单行", "账单", "清单")
 _SUMMARY_WORDS = (
     "总成本",
     "花了多少",

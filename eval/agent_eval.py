@@ -251,11 +251,15 @@ def summarize(rows: list[dict]) -> dict:
             if not v:
                 fail_reasons[k] = fail_reasons.get(k, 0) + 1
     tc = [r["tool_calls"] or 0 for r in rows]
+    known_failed = [r for r in rows if not r["passed"] and r.get("expect_fail")]
     return {
         "total": total,
         "passed": passed,
         "failed": total - passed,
         "success_rate": round(passed / total, 4) if total else 0.0,
+        # 已登记 expect_fail 的失败单列，避免它们掩盖新回归
+        "known_fail": len(known_failed),
+        "new_fail": total - passed - len(known_failed),
         "avg_tool_calls": round(sum(tc) / total, 2) if total else 0,
         "fail_by_check": fail_reasons,
     }
@@ -335,9 +339,15 @@ def main() -> int:
     if summary["fail_by_check"]:
         print("失败维度:", json.dumps(summary["fail_by_check"], ensure_ascii=False))
     fails = [r for r in rows if not r["passed"]]
-    if fails:
-        print("失败用例:")
-        for r in fails:
+    known = [r for r in fails if r.get("expect_fail")]
+    new = [r for r in fails if not r.get("expect_fail")]
+    if known:
+        print(f"已知缺陷失败 {len(known)} 条（已登记 expect_fail，不计入新回归信号）:")
+        for r in known:
+            print(f"  {r['id']} [{r['category']}] {r['question'][:30]} → {r['fail_reason']}")
+    if new:
+        print("新失败:")
+        for r in new:
             print(f"  {r['id']} [{r['category']}] {r['question'][:30]} → {r['fail_reason']}")
     print(f"结果已落盘: {out_path}")
 

@@ -43,6 +43,26 @@ def _summary_lines(memory: RunMemory) -> list[str]:
             line += f"，其中 {top.get('product_code')} 占比 {top.get('share')}%"
         lines.append(line + "。")
 
+    bill = memory.last_ok("query_bill")
+    if bill:
+        items = bill.get("items") or []
+        lines.append(
+            f"账单明细共 {len(items)} 行，合计 **{fmt_amount(bill.get('total_cost'))} 元**。"
+        )
+
+    audit = memory.last_ok("tag_audit")
+    if audit:
+        window = audit.get("window") or "近期"
+        total = audit.get("total") or 0
+        if not total:
+            lines.append(f"{window} 未发现新增资源，无标签待检查项。")
+        else:
+            lines.append(
+                f"{window} 新增资源 {total} 个，标签合规 {audit.get('compliant') or 0} 个"
+                f"（缺失 {audit.get('missing_count') or 0}，非法 {audit.get('invalid_count') or 0}）"
+                + ("，**存在不合规项**。" if audit.get("alert") else "。")
+            )
+
     allocation = memory.last_ok("allocate_cost")
     if allocation:
         unallocated = _decimal(allocation.get("unallocated_cost")) or Decimal("0")
@@ -65,7 +85,15 @@ def _summary_lines(memory: RunMemory) -> list[str]:
         lines.append(f"检测到成本异常 {len(anomaly.get('anomalies') or [])} 项。")
 
     if not lines:
-        lines.append("本次分析未取得可用数据，请先同步账单与资源（`make sync`）。")
+        if not memory.results:
+            lines.append(
+                "这个问题不在 FinOps 成本分析范围内，我可以回答账单成本、标签合规、"
+                "闲置资源、成本异常与分账归集等问题。"
+            )
+        else:
+            lines.append(
+                "已调用的工具未返回可用数据，请确认账期是否已同步账单与资源（`make sync`）。"
+            )
     return lines
 
 

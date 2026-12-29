@@ -86,22 +86,45 @@ python3 eval/agent_eval.py --compare eval/results/agent_eval_<旧>.json
 ```
 > 对比输出：成功率变化、新失败、已修复。CI 里 `--fail-under 0.8` 低于阈值退非 0。
 
-## 基线（2026-12-29 首跑）
+## 基线（2026-12-30 三轮连跑）
 
-**成功率 77.8%（14/18 通过），平均工具调用 ~2.0。**
+**中位数 94.4%（17/18），区间 94.4%–100%，平均工具调用 ~2.0。**
 
-失败 4 条 = 3 类根因（都在 `reporter.py::_summary_lines`）：
-| 用例 | 失败点 | 根因 |
+| 轮次 | 通过 | 成功率 | 平均工具调用 | 失败 |
+|---|---|---|---|---|
+| run1 | 18/18 | 100.0% | 2.17 | — |
+| run2 | 17/18 | 94.4% | 1.94 | A04 |
+| run3 | 17/18 | 94.4% | 2.00 | A03 |
+
+> 结果文件：`eval/results/agent_eval_stab_run{1,2,3}.json`
+> **基线用中位数 94.4%，不要用 100%**——那是运气好的一轮。CI 阈值建议 `--fail-under 0.90`。
+
+### 第一轮（2026-12-29）→ 修复后：77.8% → 94.4%
+
+首跑 77.8%（14/18），4 条失败 = 4 类根因，已全部修好：
+
+| 用例 | 失败点 | 根因 | 修法 |
+|---|---|---|---|
+| A08 新增资源标签 | `report_ok` | `_summary_lines` 没 `tag_audit` 分支 | 补摘要行（新增数/合规数/缺失/非法） |
+| A04 账单明细 | `report_ok` | `_summary_lines` 没 `query_bill` 分支 | 补摘要行（行数 + 合计金额） |
+| A17/A18 非 FinOps 输入 | `report_ok` | planner 0 步 → 误导性提示「请先同步账单」 | 兜底分流：无 results → 说「不在 FinOps 范围」 |
+| A04 规划选错 skill | `plan_ok` | `_BILL_DETAIL_WORDS` 没有「账单」二字 | 关键词补 `账单`/`清单` |
+
+## 已知缺陷（`expect_fail`，3 条）
+
+这些失败是**已登记的已知缺陷**，`summarize()` 会把它们单列成 `known_fail`，
+不污染 `new_fail` 的新回归信号：
+
+| 用例 | 症状 | 根因 |
 |---|---|---|
-| A04 帮我看看账单明细 | `report_ok` | `_summary_lines` 没处理 `query_bill` → 有数据也输出「未取得可用数据」 |
-| A08 最近新增的资源标签都打好了吗 | `report_ok` | `_summary_lines` 没处理 `tag_audit` → 同上 |
-| A17 你好 / A18 今天天气怎么样 | `report_ok` | 非 FinOps 问题 planner 0 步 → 误导性提示「请先同步账单」 |
+| A03 上个月成本是多少 | `tool_calls=0`（plan 有步骤但一个工具没调） | AgentScope 的 LLM 对话层跳过 tool-calling，直接出结论 |
+| A04 帮我看看账单明细 | planner 选 `summarize_cost` 而非 `query_bill` | LLM planner 选 skill 有概率偏差（连跑 2 对 1 错） |
+| A10 看看有没有浪费的资源 | 8 次预算烧光触发 `no_warning` | LLM planner 重复调同类 skill（去重键=skill+完整 payload，参数略不同就绕过） |
 
-> A04 有时会命中 `query_bill` 有时 `summarize_cost`（LLM 规划不稳）。
-
-### 待修清单
-1. `_summary_lines` 给 `query_bill` / `tag_audit` 补一句摘要（3 个失败用例一次修掉）
-2. planner 对非 FinOps 输入走兜底或明确拒答
+> A03/A04 同一个源：**LLM 层的两个非确定性来源**——
+> 规划层（LLM 选 skill）与执行层（AgentScope ReAct 调不调工具）。
+> 修法方向：system prompt 里硬约束「至少调 1 个工具才能出结论」，
+> 或 runtime 层补「plan 非空但 tool_calls==0 时强制按 initial_steps 跑一轮」。
 
 ## 陷阱（踩过的）
 
@@ -110,8 +133,12 @@ python3 eval/agent_eval.py --compare eval/results/agent_eval_<旧>.json
 3. **宿主机端口是 8010**（不是 8000）：`API_HOST_PORT` 映射 `127.0.0.1:8010:8000`。
 4. **`API_KEY` 从 `/opt/finops/.env` 读**，不要硬编码。
 5. 账单数据在 `data/sqlite/finops.db`（宿主机路径，也是容器 `/data/sqlite` 卷的落点）；`bills` 表列名是 `bill_date`（不是 period）。
-6. LLM 规划走百炼 `qwen-plus`，**每次跑会消耗 DashScope 额度**；18 条用例一轮约 1~2 分钟、几十次调用。
+6. LLM 规划走百炼 `qwen-plus`，**每次跑会消耗 DashScope 额度**；18 条用例一轮约 4~5 分钟、几十次调用。
 7. Milvus 若不可用，`search_best_practice` 会进 `warnings`（`MILVUS_UNAVAILABLE`），这是**真实失败**不是误报——评测会如实抓出来。
+8. **容器里写结果会 PermissionError**：`run_agent_eval.sh` 每次 `docker cp` 把宿主机 root 文件拷进容器，而容器进程是 `finops`(uid 10001) → 写不了 `agent_eval_latest.json`。脚本已在 cp 后 `docker exec -u root finops-api chown -R finops:finops /app/eval/results`。
+9. **别叠跑评测**：3 个 run 同时跑会把 DashScope 拖到超时、外层 ssh 被 kill（`Killed by signal 1`）。后台跑必须 `setsid ... </dev/null`，否则 `&` 会让 ssh 挂着。跑前先 `pgrep -f agent_eval.py` 确认没残留进程。
+10. **ECS 宿主机 python3 是 3.6**，`py_compile` 刷 `future feature annotations` 报错——语法检查要在容器内做：`docker exec finops-api python -c "import py_compile; py_compile.compile(...)"`。
+11. **单条用例 ~14s，18 条 ~4-5 分钟**。ssh 单次调用超时别设太短（600s 才稳），或放后台轮询。
 
 ## 文件清单
 
