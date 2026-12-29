@@ -11,6 +11,7 @@
 | [0004](0004-three-way-rrf.md) | 三路召回 + RRF 融合（向量 / BM25 / 图谱） | 已采纳 |
 | [0005](0005-zero-build-frontend.md) | 前端零构建（原生 ES Modules + 手写 SVG） | 已采纳 |
 | [0006](0006-llm-fact-pinning.md) | LLM 只做规划与措辞，事实参数由代码钉死 | 已采纳 |
+| [0007](0007-llm-fallback-guards.md) | L2 评测驱动的 LLM 层不确定性兜底（跳过工具调用 / 漏选 skill） | 已采纳 |
 
 ## 什么时候该写一条 ADR
 

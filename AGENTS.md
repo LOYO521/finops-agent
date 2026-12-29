@@ -164,6 +164,26 @@ g:\finops-agent\
 - 日期相关断言不依赖运行日星期几；新增 API/Skill/应用服务必须补对应单测/集成测试（`tests/unit`、`tests/integration` 分层放置），对照 `specs/008-acceptance.md`。
 - 质量门禁：`uv run ruff check src tests scripts` 必须全绿；`uv run mypy src` 目前有第三方 SDK 缺 stubs 等历史告警，不作为阻断项但不要新增类型错误。
 
+### 4.5 效果评测（L2 Agent 成功率回归）
+
+单元测试只证明「代码没写错」，证明不了「效果好不好」。`eval/` 目录补了这一层，
+**改动 Agent 链路（planner / scope_runtime / runtime / reporter / prompt）后必须跑**：
+
+```bash
+bash eval/run_agent_eval.sh                                  # 18 条用例，约 4-5 分钟
+bash eval/run_agent_eval.sh --compare eval/results/xxx.json  # 与旧结果对比
+bash eval/run_agent_eval.sh --fail-under 0.90                # CI 阈值，低于退非 0
+```
+
+- **判分口径**：一次 run 需 6 项全过才 pass —
+  `run_ok` / `plan_ok` / `tools_ok` / `no_warning` / `report_ok` / `not_idle`。
+- **基线**：中位数 94.4%（17/18），区间 94.4%–100%。**别用 100% 当基线**，那是运气好的一轮。
+- **已知缺陷**：用例里 `expect_fail: true` + `fail_note` 登记，`summarize()` 会单列成
+  `known_fail`，不污染 `new_fail` 的新回归信号。修好了就把标记摘掉。
+- **会烧 DashScope 额度**：18 条一轮几十次 `qwen-plus` 调用。
+- **别叠跑**：跑前 `pgrep -f agent_eval.py` 确认没有残留进程，否则 3 倍请求会把服务拖到超时。
+- 详细指标定义、踩坑记录见 `eval/README.md`；决策背景见 `docs/adr/0007-llm-fallback-guards.md`。
+
 ---
 
 ## 5. 常用命令

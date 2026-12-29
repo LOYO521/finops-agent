@@ -261,6 +261,20 @@ class AnalysisSession:
         self.pending_results.append(result)
         return self._chunk_for(result)
 
+    async def run_planned_steps(self) -> int:
+        """确定性兜底：LLM 对话层一个工具都没调时，按 initial_steps 顺序执行。
+
+        AgentScope 的 LLM 有权决定要不要调工具；一旦它跳过 tool-calling
+        直接出结论（tool_calls=0），报告就会空转。这里用 plan 阶段已产出的
+        initial_steps 补跑一轮，保证「plan 非空 ⇒ 至少执行一个工具」。
+
+        返回实际新增的工具调用数（0 表示 plan 也为空或无 fresh step）。
+        """
+        before = self.memory.calls
+        for step in self._fit_budget(self.initial_steps):
+            await self.run_skill(step.skill, step.input)
+        return self.memory.calls - before
+
 
 class FinOpsMiddleware(MiddlewareBase):
     """向 AgentScope 系统提示注入事实钉死、只读与预算护栏。"""

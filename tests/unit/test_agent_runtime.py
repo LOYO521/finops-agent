@@ -65,7 +65,7 @@ async def test_runtime_reports_tool_failure_without_inventing_numbers(
     assert failed, "检索不可用时应记录失败事件而不是编造内容"
     assert failed[0]["error_code"]
     final = _final(events)
-    assert "知识库" in final["answer_markdown"] or "未取得可用数据" in final["answer_markdown"]
+    assert "知识库" in final["answer_markdown"] or "未返回可用数据" in final["answer_markdown"]
 
 
 async def test_runtime_policy_model_pins_daily_anomaly_facts(seeded_client) -> None:
@@ -522,12 +522,27 @@ def test_reporter_composes_grounded_sections_and_citations() -> None:
 
 
 def test_reporter_falls_back_when_no_results() -> None:
+    """没有任何工具结果（非 FinOps 问题）时，给范围外提示而不是「请先同步账单」。"""
     memory = RunMemory(question="你好", period="2026-11")
     result = compose("你好", memory)
-    assert "本次分析未取得可用数据，请先同步账单与资源（`make sync`）。" in result.answer_markdown
+    assert "不在 FinOps 成本分析范围内" in result.answer_markdown
+    assert "请先同步" not in result.answer_markdown
     assert "## 数据依据" not in result.answer_markdown
     assert result.warnings == []
     assert result.tool_calls == 0
+
+
+def test_reporter_falls_back_when_tools_returned_nothing() -> None:
+    """有工具调用但没有可用数据时，才提示同步账单。"""
+    memory = RunMemory(question="q", period="2026-11")
+    step = PlanStep(skill="search_best_practice", input={"query": "x", "top_k": 5})
+    memory.record(
+        step,
+        ToolResult(skill="search_best_practice", ok=True, input=step.input, output={"hits": []}),
+    )
+    result = compose("q", memory)
+    assert "未返回可用数据" in result.answer_markdown
+    assert "请确认账期是否已同步账单与资源" in result.answer_markdown
 
 
 def test_reporter_records_failures_in_warnings_and_footer() -> None:
@@ -566,3 +581,138 @@ def test_reporter_marks_budget_exhaustion() -> None:
     assert result.warnings == ["已达到 1 次工具调用上限，分析未完全覆盖。"]
     assert "- 分析未完全覆盖：已达到 1 次工具调用上限。" in result.answer_markdown
     assert "结论基于已成功返回的数据，未覆盖部分请补齐数据后重试。" in result.answer_markdown
+
+
+# ---- 确定性兜底：plan 非空但 LLM 对话层一个工具都没调（tool_calls=0）----
+
+
+async def test_session_run_planned_steps_executes_initial_steps(monkeypatch) -> None:
+    """LLM 跳过 tool-calling 时，按 initial_steps 顺序补跑，且有预算/去重保护。"""
+    memory = RunMemory(question="q", period="2026-11", budget=8)
+    steps = [
+        PlanStep(skill="summarize_cost", input={"period": "2026-11"}),
+        PlanStep(skill="idle_detection", input={"cpu_threshold_pct": 5.0, "days": 7}),
+    ]
+    session = AnalysisSession(
+        question="q",
+        period="2026-11",
+        memory=memory,
+        initial_steps=steps,
+        max_reflect_rounds=2,
+    )
+    calls: list[str] = []
+
+    async def fake_execute(step: PlanStep) -> ToolResult:
+        calls.append(step.skill)
+        return ToolResult(skill=step.skill, ok=True, input=step.input, output={"ok": True})
+
+    monkeypatch.setattr(scope_runtime, "execute", fake_execute)
+
+    ran = await session.run_planned_steps()
+    assert ran == 2
+    assert calls == ["summarize_cost", "idle_detection"]
+    assert memory.calls == 2
+    assert len(session.pending_results) == 2
+
+
+async def test_session_run_planned_steps_respects_budget(monkeypatch) -> None:
+    """补跑受预算与去重约束：超出预算的步骤不执行。"""
+    memory = RunMemory(question="q", period="2026-11", budget=1)
+    steps = [
+        PlanStep(skill="summarize_cost", input={"period": "2026-11"}),
+        PlanStep(skill="idle_detection", input={"cpu_threshold_pct": 5.0, "days": 7}),
+    ]
+    session = AnalysisSession(
+        question="q",
+        period="2026-11",
+        memory=memory,
+        initial_steps=steps,
+        max_reflect_rounds=2,
+    )
+    calls: list[str] = []
+
+    async def fake_execute(step: PlanStep) -> ToolResult:
+        calls.append(step.skill)
+        return ToolResult(skill=step.skill, ok=True, input=step.input, output={})
+
+    monkeypatch.setattr(scope_runtime, "execute", fake_execute)
+
+    ran = await session.run_planned_steps()
+    assert ran == 1
+    assert calls == ["summarize_cost"]
+    assert memory.calls == 1
+
+
+async def test_session_run_planned_steps_skips_when_no_initial_steps(monkeypatch) -> None:
+    """plan 为空（非 FinOps 问题）时不应补跑任何工具。"""
+    memory = RunMemory(question="你好", period="2026-11", budget=8)
+    session = AnalysisSession(
+        question="你好",
+        period="2026-11",
+        memory=memory,
+        initial_steps=[],
+        max_reflect_rounds=2,
+    )
+    calls: list[str] = []
+
+    async def fake_execute(step: PlanStep) -> ToolResult:
+        calls.append(step.skill)
+        return ToolResult(skill=step.skill, ok=True, input=step.input, output={})
+
+    monkeypatch.setattr(scope_runtime, "execute", fake_execute)
+
+    assert await session.run_planned_steps() == 0
+    assert calls == []
+    assert memory.calls == 0
+
+
+async def test_runtime_backfills_when_llm_skips_tool_calling(monkeypatch, seeded_client) -> None:
+    """LLM 对话层只回文本不调工具（tool_calls=0）时，runtime 按 initial_steps 补跑。
+
+    这是 A03 的复现路径：plan 有步骤但 AgentScope 的 LLM 直接出结论。
+    兜底后必须至少有一次 tool 事件，报告不再空转。
+    """
+    from agentscope.credential import CredentialBase
+    from agentscope.formatter import FormatterBase
+    from agentscope.message import Msg, TextBlock
+    from agentscope.model import ChatModelBase, ChatResponse, ChatUsage, FinishedReason
+
+    class _SilentChatModel(ChatModelBase):
+        """永远只返回纯文本、不发起任何工具调用的假模型。"""
+
+        class _Fmt(FormatterBase):
+            async def format(self, *args, **kwargs):
+                return []
+
+        def __init__(self) -> None:
+            super().__init__(
+                credential=CredentialBase(name="silent"),
+                model="silent-model",
+                parameters=ChatModelBase.Parameters(),
+                stream=False,
+                max_retries=0,
+                retry_delay=0.0,
+                context_size=131072,
+            )
+            self.formatter = self._Fmt()
+
+        async def _call_api(self, model_name, messages, tools=None, tool_choice=None, **kwargs):
+            return ChatResponse(
+                content=[TextBlock(text="看起来不需要调用工具。")],
+                is_last=True,
+                usage=ChatUsage(input_tokens=0, output_tokens=0, time=0.0),
+                finished_reason=FinishedReason.COMPLETED,
+            )
+
+    monkeypatch.setattr(
+        "finops.agent.runtime.build_chat_model",
+        lambda session: (_SilentChatModel(), True),
+    )
+
+    events = [event async for event in run_analysis("上个月成本是多少")]
+    tool_events = [event.data for event in events if event.event == "tool"]
+    assert tool_events, "LLM 跳过工具调用时，兜底补跑应产生 tool 事件"
+
+    final = _final(events)
+    assert final["tool_calls"] >= 1
+    assert "未取得可用数据" not in final["answer_markdown"]

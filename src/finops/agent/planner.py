@@ -69,6 +69,10 @@ _DAILY_ANOMALY_DIMENSIONS = {"product", "instance"}
 _DAILY_MOM_THRESHOLD_PCT = 30
 _DAILY_SIGMA_THRESHOLD = 3
 _BASELINE_THRESHOLD_SIGMA = 2.0
+# 闲置判定阈值由代码钉死：LLM 每轮给的 cpu_threshold_pct/days 略有不同会绕过去重，
+# 导致同类 skill 被反复调用、烧光 8 次工具预算（见 eval 用例 A10）。
+_IDLE_CPU_THRESHOLD_PCT = 5.0
+_IDLE_DAYS = 7
 # recommendations 依赖前置工具的真实产出，只能由 reflect 基于 memory 追加
 _EXECUTION_DEPENDENT_SKILLS = {"recommendations"}
 _BILL_DETAIL_WORDS = ("明细", "每一笔", "实例费用", "实例成本", "账单行", "账单", "清单")
@@ -198,8 +202,34 @@ def pin_steps(steps: list[PlanStep], period: str, question: str) -> list[PlanSte
                 }
         if step.skill == "tag_audit":
             payload["window"] = extract_window(question)
+        if step.skill == "idle_detection":
+            payload["cpu_threshold_pct"] = _IDLE_CPU_THRESHOLD_PCT
+            payload["days"] = _IDLE_DAYS
         pinned.append(step.model_copy(update={"input": payload}))
-    return pinned
+    return _enforce_intent_keywords(pinned, question, period)
+
+
+def _enforce_intent_keywords(
+    steps: list[PlanStep], question: str, period: str
+) -> list[PlanStep]:
+    """LLM 漏掉强意图（如明确问「账单明细」却没选 query_bill）时，代码层补齐。
+
+    与 pin_steps 同属「事实钉死」：关键词意图属于用户问题事实，不能全靠模型判断。
+    """
+    start, end = parse_period(period)
+    skills = {step.skill for step in steps}
+    additions: list[PlanStep] = []
+    if _has(question, *_BILL_DETAIL_WORDS) and "query_bill" not in skills:
+        additions.append(
+            PlanStep(
+                skill="query_bill",
+                input={"start": start.isoformat(), "end": end.isoformat()},
+                reason="问题明确询问账单明细（关键词强制补步）",
+            )
+        )
+    if not additions:
+        return steps
+    return _dedup(additions + steps)
 
 
 def heuristic_plan(question: str, today: date | None = None) -> list[PlanStep]:
@@ -244,7 +274,7 @@ def heuristic_plan(question: str, today: date | None = None) -> list[PlanStep]:
         steps.append(
             PlanStep(
                 skill="idle_detection",
-                input={"cpu_threshold_pct": 5.0, "days": 7},
+                input={"cpu_threshold_pct": _IDLE_CPU_THRESHOLD_PCT, "days": _IDLE_DAYS},
                 reason="识别疑似闲置资源",
             )
         )
@@ -520,7 +550,7 @@ def trigger_catalog() -> list[dict[str, Any]]:
             "kind_label": "关键词触发",
             "keywords": list(_IDLE_WORDS),
             "when": "问题询问闲置、浪费或低负载资源",
-            "input_defaults": {"cpu_threshold_pct": 5.0, "days": 7},
+            "input_defaults": {"cpu_threshold_pct": _IDLE_CPU_THRESHOLD_PCT, "days": _IDLE_DAYS},
             "notes": "结果进入 RunMemory，可作为 reflect 生成 recommendations 的 findings 来源",
         },
         {

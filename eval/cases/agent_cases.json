@@ -44,8 +44,7 @@
       "forbidden_skills": [],
       "must_contain": [],
       "min_md_len": 80,
-      "expect_fail": true,
-      "fail_note": "已知缺陷（2026-12-30 复现）：plan 事件有步骤但 AgentScope 的 LLM 对话层 tool_calls=0，一个工具都没调就直接出结论。与 A04 同源于 LLM 层非确定性：规划层(选 skill) + 执行层(调不调工具)。3 连跑波动 100%/94.4%/94.4%，A03 在 run3 复现。"
+      "note": "已修复（2026-12-30）：run_planned_steps 兜底——LLM 跳过 tool-calling 时按 initial_steps 补跑。"
     },
     {
       "id": "A04",
@@ -57,8 +56,7 @@
       "forbidden_skills": [],
       "must_contain": [],
       "min_md_len": 80,
-      "expect_fail": true,
-      "fail_note": "已知缺陷：llm planner 选中 summarize_cost 而非 query_bill（基线跑 3 次：2 次 query_bill、1 次 summarize_cost）。归为规划不稳，记 fail 待打点。"
+      "note": "已修复（2026-12-30）：planner._enforce_intent_keywords 命中账单明细词时强制补 query_bill。"
     },
     {
       "id": "A05",
@@ -127,9 +125,7 @@
       "forbidden_skills": [],
       "must_contain": [],
       "min_md_len": 80,
-      "note": "基线实际 idle_detection+summarize_cost+tag_audit，覆盖 idle_detection 即算通过（不限制多调）",
-      "expect_fail": true,
-      "fail_note": "已知缺陷：LLM planner 重复调用同类 skill（idle_detection×3 / list_resources×3），去重键是 skill+完整 payload，模型每次给的 cpu_threshold_pct/days 等参数略有不同就绕过去重，8 次预算被烧光触发 no_warning 警告。基线(3 次调用)→run2(5 次)→本次(8 次)，是既有不稳定项，非本次 reporter 修改引入。"
+      "note": "已修复（2026-12-30）：idle 阈值提为常量并在 pin_steps 钉死，去重不再被绕过。"
     },
     {
       "id": "A11",

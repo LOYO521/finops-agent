@@ -110,21 +110,46 @@ python3 eval/agent_eval.py --compare eval/results/agent_eval_<旧>.json
 | A17/A18 非 FinOps 输入 | `report_ok` | planner 0 步 → 误导性提示「请先同步账单」 | 兜底分流：无 results → 说「不在 FinOps 范围」 |
 | A04 规划选错 skill | `plan_ok` | `_BILL_DETAIL_WORDS` 没有「账单」二字 | 关键词补 `账单`/`清单` |
 
-## 已知缺陷（`expect_fail`，3 条）
+## 已知缺陷（`expect_fail`，**已全部修复 2026-12-30**）
 
-这些失败是**已登记的已知缺陷**，`summarize()` 会把它们单列成 `known_fail`，
-不污染 `new_fail` 的新回归信号：
+这 3 条曾登记为已知缺陷（`summarize()` 会把它们单列成 `known_fail`，不污染 `new_fail`
+的新回归信号）。**2026-12-30 全部修好，`expect_fail` 标记已摘除**：
 
-| 用例 | 症状 | 根因 |
-|---|---|---|
-| A03 上个月成本是多少 | `tool_calls=0`（plan 有步骤但一个工具没调） | AgentScope 的 LLM 对话层跳过 tool-calling，直接出结论 |
-| A04 帮我看看账单明细 | planner 选 `summarize_cost` 而非 `query_bill` | LLM planner 选 skill 有概率偏差（连跑 2 对 1 错） |
-| A10 看看有没有浪费的资源 | 8 次预算烧光触发 `no_warning` | LLM planner 重复调同类 skill（去重键=skill+完整 payload，参数略不同就绕过） |
+| 用例 | 症状 | 根因 | 修法 |
+|---|---|---|---|
+| A03 上个月成本是多少 | `tool_calls=0`（plan 有步骤但一个工具没调） | AgentScope 的 LLM 对话层跳过 tool-calling，直接出结论 | `AnalysisSession.run_planned_steps()` + `runtime` 尾部兜底：`used_llm && calls==0 && initial_steps` → 按 initial_steps 补跑 |
+| A04 帮我看看账单明细 | planner 选 `summarize_cost` 而非 `query_bill` | LLM planner 选 skill 有概率偏差 | `planner._enforce_intent_keywords()`：命中 `_BILL_DETAIL_WORDS` 而无 `query_bill` → 代码层补步 |
+| A10 看看有没有浪费的资源 | 8 次预算烧光触发 `no_warning` | LLM 每轮给的 `cpu_threshold_pct`/`days` 略有不同，绕过去重键 | 阈值提为常量 `_IDLE_CPU_THRESHOLD_PCT`/`_IDLE_DAYS`，`pin_steps()` 强制覆盖 |
 
-> A03/A04 同一个源：**LLM 层的两个非确定性来源**——
-> 规划层（LLM 选 skill）与执行层（AgentScope ReAct 调不调工具）。
-> 修法方向：system prompt 里硬约束「至少调 1 个工具才能出结论」，
-> 或 runtime 层补「plan 非空但 tool_calls==0 时强制按 initial_steps 跑一轮」。
+> 根因同一族：**LLM 层的两个非确定性来源**——规划层（LLM 选 skill）与执行层
+> （AgentScope ReAct 调不调工具）。修法统一是「代码层确定性护栏」，不依赖模型听话。
+> 决策记录见 `docs/adr/0007-llm-fallback-guards.md`。
+>
+> **遗留**：A17/A18（「你好」「今天天气怎么样」）LLM planner 会返回 6 步全量计划并真实执行，
+> 用例判 pass 但语义上不该给问候语跑成本分析。后续可加「意图命中为空时计划应为空」的规则。
+
+## 修复记录（2026-12-30）
+
+| 阶段 | 成功率 | 平均工具调用 | 说明 |
+|---|---|---|---|
+| 首跑（12-29） | 77.8% (14/18) | 1.89 | 基线，4 条失败 |
+| reporter/关键词修复 | 94.4% (17/18) | 2.00 | 修 A04/A08/A17/A18 |
+| + tool-calling 兜底 | 100.0% (18/18) | 2.67 | `run_planned_steps()` 救回 A03 |
+| + planner 意图补步 & 阈值钉死 | **100.0% (18/18)** | 2.78 | 修 A04 选错 / A10 重复调用 |
+
+结果文件：`agent_eval_after_backfill1/2.json`、`agent_eval_fixed_planner.json`、
+`agent_eval_v2_run{1,2}.json`。
+
+修复后的三轮复测：**100% / 100% / 94.4%**。第三轮唯一失败 A13 是
+**milvus 在 19:58:19 重启**（`RestartCount=24`）撞出的 `MILVUS_UNAVAILABLE` 假失败，
+单独重跑 A13 通过（6 步全 ok）。**修好的 3 条已知缺陷（A03/A04/A10）在后续所有轮次均为 pass。**
+
+### 验证通过的功能（regression 就绪）
+
+- `tests/unit/test_agent_runtime.py` **25 条全绿**（新增 4 条兜底测试：
+  `test_session_run_planned_steps_*` ×3 + `test_runtime_backfills_when_llm_skips_tool_calling`）。
+- 兜底触发可观测：`docker logs finops-api | grep "未调用任何工具"`（本次跑触发 3 次）。
+- 18 条 L2 用例 100% 通过，`--fail-under 0.90` 可接 CI。
 
 ## 陷阱（踩过的）
 
@@ -135,6 +160,10 @@ python3 eval/agent_eval.py --compare eval/results/agent_eval_<旧>.json
 5. 账单数据在 `data/sqlite/finops.db`（宿主机路径，也是容器 `/data/sqlite` 卷的落点）；`bills` 表列名是 `bill_date`（不是 period）。
 6. LLM 规划走百炼 `qwen-plus`，**每次跑会消耗 DashScope 额度**；18 条用例一轮约 4~5 分钟、几十次调用。
 7. Milvus 若不可用，`search_best_practice` 会进 `warnings`（`MILVUS_UNAVAILABLE`），这是**真实失败**不是误报——评测会如实抓出来。
+   ⚠️ **milvus 会自己反复重启**（`docker inspect milvus | grep RestartCount` 截至 2026-12-30 已 24 次，
+   本机 1.7GB 内存只剩 ~470MB）。重启窗口（约 20~60s）内跑评测会撞出 `MILVUS_UNAVAILABLE`
+   的**假失败**（如 A13）。判定前先 `docker ps | grep milvus` 确认它 Up 超过 2 分钟，
+   或 `docker logs milvus | tail` 看有没有 `channel not available` 的 catch-up 日志。
 8. **容器里写结果会 PermissionError**：`run_agent_eval.sh` 每次 `docker cp` 把宿主机 root 文件拷进容器，而容器进程是 `finops`(uid 10001) → 写不了 `agent_eval_latest.json`。脚本已在 cp 后 `docker exec -u root finops-api chown -R finops:finops /app/eval/results`。
 9. **别叠跑评测**：3 个 run 同时跑会把 DashScope 拖到超时、外层 ssh 被 kill（`Killed by signal 1`）。后台跑必须 `setsid ... </dev/null`，否则 `&` 会让 ssh 挂着。跑前先 `pgrep -f agent_eval.py` 确认没残留进程。
 10. **ECS 宿主机 python3 是 3.6**，`py_compile` 刷 `future feature annotations` 报错——语法检查要在容器内做：`docker exec finops-api python -c "import py_compile; py_compile.compile(...)"`。

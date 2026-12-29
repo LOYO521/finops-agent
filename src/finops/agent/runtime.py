@@ -131,6 +131,17 @@ async def run_analysis(
     for result in session.drain_results():
         yield _tool_event(result)
 
+    # LLM 对话层跳过 tool-calling（plan 非空但一个工具没调）时，按 initial_steps 兜底补跑。
+    # 用 plan 阶段已产出的步骤，保证「plan 非空 ⇒ 至少执行一个工具」，不再空转。
+    if used_llm and memory.calls == 0 and session.initial_steps:
+        logger.warning(
+            "LLM 对话层未调用任何工具（plan 有 %d 步），按 initial_steps 确定性补跑",
+            len(session.initial_steps),
+        )
+        await session.run_planned_steps()
+        for result in session.drain_results():
+            yield _tool_event(result)
+
     final = compose(question, memory)
     for chunk in _chunks(final.answer_markdown):
         yield AgentEvent(event="delta", data={"text": chunk})
