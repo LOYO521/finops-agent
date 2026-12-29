@@ -175,7 +175,41 @@ python3 eval/agent_eval.py --compare eval/results/agent_eval_<旧>.json
 eval/
 ├── run_eval.py            # L1 RAG 检索评测（原有，本次未改）
 ├── run_eval_remote.sh     # L1 远端跑法
-├── agent_eval.py          # L2 Agent 成功率回归（新增）
-├── cases/agent_cases.json # L2 用例集（新增，18 条）
+├── agent_eval.py          # L2 Agent 成功率回归
+├── cases/agent_cases.json # L2 用例集（18 条）
+├── validate_cases.py      # 用例 schema 校验（新增，CI 门禁）
+├── SPEC.md                # 「Agent 回归评测规范 v1」方法论（新增）
 └── results/               # 评测结果落盘（gitignore）
+tests/unit/test_validate_cases.py  # 校验器自测（14 条）
 ```
+
+## 规范与方法论
+
+方法论层（与具体项目无关、可迁移）单独放在 **`eval/SPEC.md`** ——「Agent 回归评测规范 v1」，
+六条规范 + 用例 schema 校验 + kit 骨架。本文件是**本项目的落地口径**，SPEC 是**可复用的标准**。
+
+| 规范 | 落地 |
+|---|---|
+| 1 用例机检 | `validate_cases.py` + CI 步骤 `Validate eval cases (schema)` |
+| 2 逐条 AND 判分 | `agent_eval.py` 的 `CHECKS`（6 项） |
+| 3 expect_fail 分层 | `summarize()` 的 `known_fail` / `new_fail` |
+| 4 回归门禁 | `--fail-under` / `--compare` / `--replay` |
+| 5 连跑 3 次取中位 | 见上方「基线」 |
+| 6 环境健康前置检查 | 见「陷阱 7」（milvus RestartCount） |
+
+### 新增用例的流程（强制）
+
+```bash
+# 1. 写用例进 eval/cases/agent_cases.json
+# 2. 过 schema（必须 --strict）
+python3 eval/validate_cases.py --strict
+# 3. 单跑新用例验证
+python3 eval/agent_eval.py --id A19
+# 4. 跑全集 + 对比基线
+python3 eval/agent_eval.py --compare eval/results/<baseline>.json --fail-under 0.90
+```
+
+### 怎么改 schema
+
+改 `validate_cases.py` 的规则后，**必须同步改 `tests/unit/test_validate_cases.py`**，
+否则校验器自己坏了没人知道（`uv run pytest tests -q` 会跑它）。

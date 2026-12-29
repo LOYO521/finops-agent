@@ -26,5 +26,8 @@ jobs:
       - name: Lint (ruff)
         run: uv run ruff check src tests
 
+      - name: Validate eval cases (schema)
+        run: uv run python eval/validate_cases.py --strict
+
       - name: Test (pytest)
         run: uv run pytest tests -q
