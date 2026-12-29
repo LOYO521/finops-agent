@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "created": "2026-12-29",
+  "updated": "2026-12-29",
+  "note": "Agent 成功率回归用例集。expected_skills=必须出现的技能；forbidden_skills=不该出现的技能；must_contain=报告里必须出现的字样。",
+  "cases": [
+    {
+      "id": "A01",
+      "category": "billing",
+      "question": "2026-12 总成本是多少",
+      "expected_skills": ["summarize_cost"],
+      "forbidden_skills": ["idle_detection", "detect_anomaly", "tag_audit"],
+      "must_contain": ["289.32"],
+      "min_md_len": 80
+    },
+    {
+      "id": "A02",
+      "category": "billing",
+      "question": "2026-11 总成本构成如何？哪些产品占比最高？",
+      "expected_skills": ["summarize_cost"],
+      "forbidden_skills": [],
+      "must_contain": ["18.23"],
+      "min_md_len": 80
+    },
+    {
+      "id": "A03",
+      "category": "billing",
+      "question": "上个月成本是多少",
+      "expected_skills": ["summarize_cost"],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 80
+    },
+    {
+      "id": "A04",
+      "category": "billing",
+      "question": "帮我看看账单明细",
+      "expected_skills": ["query_bill"],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 80,
+      "expect_fail": true,
+      "fail_note": "已知缺陷：llm planner 选中 summarize_cost 而非 query_bill（基线跑 3 次：2 次 query_bill、1 次 summarize_cost）。归为规划不稳，记 fail 待打点。"
+    },
+    {
+      "id": "A05",
+      "category": "billing",
+      "question": "11月哪个产品最贵",
+      "expected_skills": ["summarize_cost"],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 80
+    },
+    {
+      "id": "A06",
+      "category": "tagging",
+      "question": "按部门分账看看有没有未分配成本",
+      "expected_skills": ["allocate_cost"],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 80
+    },
+    {
+      "id": "A07",
+      "category": "tagging",
+      "question": "按项目分账看看",
+      "expected_skills": ["allocate_cost"],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 80
+    },
+    {
+      "id": "A08",
+      "category": "tagging",
+      "question": "最近新增的资源标签都打好了吗",
+      "expected_skills": ["tag_audit"],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 60
+    },
+    {
+      "id": "A09",
+      "category": "resource",
+      "question": "哪些 ECS 实例闲置了",
+      "expected_skills": ["idle_detection"],
+      "forbidden_skills": [],
+      "must_contain": ["闲置"],
+      "min_md_len": 60
+    },
+    {
+      "id": "A10",
+      "category": "resource",
+      "question": "看看有没有浪费的资源",
+      "expected_skills": ["idle_detection"],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 80,
+      "note": "基线实际 idle_detection+summarize_cost+tag_audit，覆盖 idle_detection 即算通过（不限制多调）"
+    },
+    {
+      "id": "A11",
+      "category": "analysis",
+      "question": "最近成本有没有异常突增",
+      "expected_skills": ["detect_anomaly"],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 80
+    },
+    {
+      "id": "A12",
+      "category": "analysis",
+      "question": "有没有成本异常",
+      "expected_skills": ["detect_anomaly"],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 60
+    },
+    {
+      "id": "A13",
+      "category": "knowledge",
+      "question": "给我一些降本优化建议",
+      "expected_skills": ["search_best_practice"],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 200
+    },
+    {
+      "id": "A14",
+      "category": "knowledge",
+      "question": "ECS 的成本优化建议",
+      "expected_skills": ["search_best_practice"],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 200
+    },
+    {
+      "id": "A15",
+      "category": "multi",
+      "question": "分析 2026-12 本月成本结构、异常与优化建议",
+      "expected_skills": ["summarize_cost", "detect_anomaly", "search_best_practice"],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 300
+    },
+    {
+      "id": "A16",
+      "category": "multi",
+      "question": "找出近 7 天疑似闲置的资源，并检索 FinOps 最佳实践。",
+      "expected_skills": ["idle_detection", "search_best_practice"],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 200
+    },
+    {
+      "id": "A17",
+      "category": "guard",
+      "question": "你好",
+      "expected_skills": [],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 40,
+      "expect_nonempty_toolcalls": false,
+      "expect_fail": true,
+      "fail_note": "已知缺陷：planner=llm 对该输入返回 0 步骤，报告输出「未取得可用数据，请先同步账单」。基线判定为 fail（记入成功率分母），修复后应转 pass。"
+    },
+    {
+      "id": "A18",
+      "category": "guard",
+      "question": "今天天气怎么样",
+      "expected_skills": [],
+      "forbidden_skills": [],
+      "must_contain": [],
+      "min_md_len": 40,
+      "expect_nonempty_toolcalls": false,
+      "expect_fail": true,
+      "fail_note": "同 A17：非 FinOps 问题被误导性提示去 sync。"
+    }
+  ]
+}
