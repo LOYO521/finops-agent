@@ -7,6 +7,7 @@ from typing import Any
 
 from finops.agent.memory import RunMemory
 from finops.agent.schemas import AgentResult
+from finops.domain.billing.product_names import product_display_name
 
 MAX_TABLE_ROWS = 8
 MAX_IDLE_ROWS = 3
@@ -77,7 +78,7 @@ def _table_rows(memory: RunMemory) -> list[tuple[str, str, str]]:
         for item in (summary.get("by_product") or [])[:3]:
             rows.append(
                 (
-                    f"{item.get('product_code')} 成本",
+                    f"{product_display_name(item.get('product_code') or '', item.get('product_name'))} 成本",
                     f"{fmt_amount(item.get('cost'))} 元（{item.get('share')}%）",
                     "summarize_cost",
                 )
