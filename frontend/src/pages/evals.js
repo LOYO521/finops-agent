@@ -1,6 +1,7 @@
 /** 评测页：L2 Agent 成功率回归——基线趋势、逐条用例、schema 校验状态。 */
 
 import { api } from "../api/client.js";
+import { closeModal, openModal } from "../components/analysisOps.js";
 import { el, panel } from "../components/dom.js";
 import { kpiGrid } from "../components/kpi.js";
 import { errorState, loadingState, notice } from "../components/state.js";
@@ -314,6 +315,57 @@ export async function render(view) {
     }
   }
 
+  /** 二次确认：会真实消耗 LLM 额度 + 耗时 4~5 分钟，避免误点。 */
+  function confirmRun() {
+    if (polling) return;
+    const total = (latest.summary || {}).total || (cases.cases || []).length || 18;
+
+    const content = el(
+      "div",
+      { style: { display: "grid", gap: "10px" } },
+      el(
+        "div",
+        {
+          className: "tag",
+          text: `将运行 ${total} 条用例（全集），逐条调用 Agent 并判分`,
+        },
+      ),
+      el(
+        "ul",
+        { className: "small", style: { margin: "0", paddingLeft: "18px" } },
+        [
+          "预计耗时 4~5 分钟，期间每 2 秒刷新一次进度，请勿关闭或刷新页面",
+          "会真实调用 LLM（DashScope），消耗额度",
+          "同一时刻只允许一个评测任务；已有任务在跑会返回 409",
+          "结果会写入容器内 eval/results/，成为最新一条基线",
+          "跑完不会自动刷新本页，需手动刷新查看最新基线",
+        ].map((t) => el("li", { text: t })),
+      ),
+    );
+
+    const cancelBtn = el(
+      "button",
+      { className: "btn small", type: "button", onClick: () => closeModal() },
+      "取消",
+    );
+    const okBtn = el(
+      "button",
+      { className: "btn small primary", type: "button" },
+      "确认重跑",
+    );
+    okBtn.addEventListener("click", () => {
+      closeModal();
+      startRun();
+    });
+
+    openModal({
+      title: "确认重跑评测？",
+      subtitle: "会真实消耗 LLM 额度，约 4~5 分钟",
+      content,
+      footer: [cancelBtn, okBtn],
+    });
+  }
+
   async function startRun() {
     if (polling) return;
     polling = true;
@@ -339,7 +391,7 @@ export async function render(view) {
     }
   }
 
-  runBtn.addEventListener("click", startRun);
+  runBtn.addEventListener("click", confirmRun);
 
   view.append(
     el(
@@ -364,7 +416,7 @@ export async function render(view) {
             }),
           ),
         },
-        notice("点击后逐条跑这 18 条用例并判分，跑完自动落盘到 eval/results/。同一时刻只允许一个评测任务。"),
+        notice("点击后先弹确认框（会消耗 LLM 额度），确认后逐条跑这 18 条用例并判分，跑完自动落盘到 eval/results/。同一时刻只允许一个评测任务。"),
         runSlot,
       ),
       panel(
