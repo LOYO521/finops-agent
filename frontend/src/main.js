@@ -14,6 +14,7 @@ import * as monitoring from "./pages/monitoring.js";
 import * as resources from "./pages/resources.js";
 import * as graph from "./pages/graph.js";
 import * as tagSupport from "./pages/tag_support.js";
+import * as evals from "./pages/evals.js";
 
 const ROUTES = {
   "/": overview,
@@ -27,6 +28,7 @@ const ROUTES = {
   "/insights": insights,
   "/monitoring": monitoring,
   "/tag-support": tagSupport,
+  "/evals": evals,
 };
 
 const DEP_LABELS = {

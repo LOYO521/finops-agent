@@ -22,6 +22,7 @@ from finops.api.v1 import (
     resources,
     skills,
     tags,
+    evals,
 )
 from finops.core.security import require_api_key
 
@@ -46,6 +47,7 @@ for module in (
     jobs,
     monitoring,
     insights,
+    evals,
 ):
     api_router.include_router(module.router, dependencies=_AUTH)
 
