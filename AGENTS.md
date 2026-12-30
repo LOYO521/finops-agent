@@ -4,7 +4,7 @@
 
 - **项目定位**：阿里云 FinOps 智能成本分析系统 —— 账单查询、云资源盘点、标签分账、成本异常诊断、RAG 最佳实践检索、Agent 编排分析与可视化看板。
 - **三条原则**：**只读**（默认不改云上资源，仅显式 `apply_cloud` 才写云）、**可追溯**（报告中的每个金额都来自一次真实 Skill 调用，`evidence` 可回放）、**可降级**（无 LLM Key 走启发式规划；Milvus 不可用时如实披露，不编造引用）。
-- **本机约定**：中文交流；直接改源码部署验证，不反复追问细节；**绝不输出 `.env` 中 KEY/SECRET 明文**；本目录是 git 仓库，`main` 分支跟踪 `origin`（https://github.com/LOYO521/finops-agent），提交前确认不包含 `.env` / 数据库文件。
+- **本机约定**：中文交流；直接改源码部署验证，不反复追问细节；**绝不输出 `.env` 中 KEY/SECRET 明文**；本目录是 git 仓库，`main` 分支：`origin` 同时推 GitHub（`github.com/LOYO521/finops-agent`）与 Gitee（`gitee.com:topyy/finops-agent`）——**每次提交 `git push origin main` 即双推**（见 §5.1），提交前确认不包含 `.env` / 数据库文件。
 
 ---
 
@@ -202,6 +202,30 @@ uv run mypy src
 
 Makefile 目标（Git Bash/Linux 下可用）：`make install / dev / test / lint / fmt / index / sync / seed / up / stack / down / clean`（Windows PowerShell 无 make 时直接用上面的 `uv run` 命令）。
 
+### 5.1 提交与推送（GitHub + Gitee 双推）
+
+仓库托管在两处，**每次提交同时推到两边**：
+
+| remote | 地址 | 用途 |
+| --- | --- | --- |
+| `origin`（fetch） | `git@github.com:LOYO521/finops-agent.git` | 主仓库（私有） |
+| `origin`（push #1） | `git@gitee.com:topyy/finops-agent.git` | 码云镜像 |
+| `origin`（push #2） | `git@github.com:LOYO521/finops-agent.git` | GitHub |
+
+`origin` 配了两个 `pushurl`，所以 **`git push origin main` 一次就会同时推 GitHub 和 Gitee**（输出两遍 `Everything up-to-date` / 两个 `main -> main` 属正常）。另有独立 remote `gitee` 可单独只推码云。
+
+```bash
+git add -A
+git commit -m 'fix: ...'
+git push origin main          # 双推（GitHub + Gitee），不用再分别推
+```
+
+- **只推 Gitee**：`git push gitee main`
+- **只推 GitHub**：`git push git@github.com:LOYO521/finops-agent.git main`
+- **不要** 用 `git remote set-url --add --push origin ...` 重新配，会覆盖原有 pushurl（必须把两个都补齐，否则某一侧不再推）。
+- **Gitee 必须用个人公钥**（账号级、可读写）：gitee.com/profile/sshkeys。仓库级「部署公钥」只读，push 会报 `DeployKey does not support push code`。ECS 上用的是独立密钥 + `~/.ssh/config` 的 `Host gitee.com` 段。
+
+
 ---
 
 ## 6. 本机开发与验证环境
@@ -253,6 +277,8 @@ Makefile 目标（Git Bash/Linux 下可用）：`make install / dev / test / lin
 12. 宿主机 `.env` 与 `docker compose` 的 `SQLITE_PATH` 容器内固定为 `/data/sqlite/finops.db`（卷 `finops_data`），与宿主机库文件不自动同步；导入真实库的方法见 `docs/deploy/docker.md`。
 13. Attu v3 的登录/首次创建管理员页是服务端英文模板，需靠 Nginx `sub_filter` 汉化（主界面内置中文）；无默认管理员密码，忘记时可删除 ECS 的 `attu-data` 卷并重建容器重置（会清空连接/偏好）。
 14. SAG2 是 BM25 + JEV 多跳检索，不使用向量库，不能替代 Milvus；桌面/本机启用 `hybrid/sag2` 需先 `npm install -g --registry=https://registry.npmjs.org @zleap-ai/sag@1.0.3`（npmmirror 最高 0.4.0），`sag add` 会在知识目录生成 `.sagignore`；`sag2` 模式下 CLI 不可用返回 503 `MILVUS_UNAVAILABLE`（文案提示 SAG2），`hybrid` 模式下自动降级双路并在 trace 记录 `sag2.ok/error`。
+15. Gitee 推送必须用**个人公钥**（gitee.com/profile/sshkeys）；仓库级「部署公钥」只读，push 报 `DeployKey does not support push code`。
+16. `git remote set-url --add --push origin <url>` 会**覆盖**原有 pushurl —— 给 origin 加第二个 pushurl 时必须把 GitHub 那个再补回来，否则只剩一边。
 
 ---
 
