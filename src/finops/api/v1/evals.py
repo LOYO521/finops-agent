@@ -1,13 +1,16 @@
-"""eval 结果 API：把 L2 评测的产出暴露给前端展示。
+"""eval 结果 API：把 L2 评测的产出暴露给前端展示，并支持「点一下重跑」。
 
-契约：只读。数据源是 eval/results/*.json（agent_eval.py 落盘的结果文件）。
+数据源是 eval/results/*.json（agent_eval.py 落盘的结果文件）。
 
-给 ai.wuluyang.top 的「评测」页用：
-  GET /api/v1/evals/overview   → 基线与趋势（按时间序列取最近 N 份结果）
-  GET /api/v1/evals/latest     → 最新一份的明细（逐条用例）
-  GET /api/v1/evals/cases      → 用例集（含 schema 校验结果）
+  GET  /api/v1/evals/overview      → 基线与趋势（时间序列）
+  GET  /api/v1/evals/latest        → 最新一份的明细（逐条用例）
+  GET  /api/v1/evals/cases         → 用例集（含 schema 校验结果）
+  POST /api/v1/evals/run           → 开立一次评测（202 + run_id），异步跑
+  GET  /api/v1/evals/run/{run_id}  → 轮询进度（进度条）
+  GET  /api/v1/evals/runs          → 最近几次任务快照
 
 注意：评测结果文件可能缺「旧格式」（字段不同），解析做容错，遇到坏的跳过。
+⚠️ POST /evals/run 会真实调用 LLM（消耗 DashScope 配额），一次全集 4~5 分钟。
 """
 
 from __future__ import annotations
@@ -16,15 +19,16 @@ import json
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException, Query, status
 from finops.core.config import PROJECT_ROOT
+
+from finops.application import eval_run_service as er
 
 router = APIRouter(prefix="/evals", tags=["evals"])
 
 # 评测结果目录：src/finops/api/v1/ → 项目根
 RESULTS_DIR = PROJECT_ROOT / "eval" / "results"
 CASES_FILE = PROJECT_ROOT / "eval" / "cases" / "agent_cases.json"
-
 # 只展示「全集」结果（18 条），单条跑的结果（--id）不进趋势
 FULL_RUN_MIN_CASES = 15
 
@@ -157,3 +161,50 @@ def evals_cases() -> dict[str, Any]:
         "errors": errors,
         "cases": data.get("cases") or [],
     }
+
+
+# ---------------------------------------------------------------- 点一下重跑
+
+
+@router.post("/run", status_code=status.HTTP_202_ACCEPTED)
+async def evals_run(payload: dict[str, Any] | None = None) -> dict[str, Any]:
+    """开立一次评测（异步）。立即返回 run_id，前端轮询 /evals/run/{run_id}。
+
+    payload 可选：
+      {"ids": ["A03","A04"]}   只跑指定用例（不传 = 全集 18 条）
+      {"timeout": 150}         单条超时秒数
+
+    ⚠️ 会真实调用 LLM，消耗 DashScope 配额；一次全集约 4~5 分钟。
+    """
+    payload = payload or {}
+    ids = payload.get("ids") or None
+    if ids is not None and not isinstance(ids, list):
+        raise HTTPException(status_code=422, detail="ids 必须是字符串数组")
+    timeout = int(payload.get("timeout") or 150)
+
+    # 并发保护：同一时刻只允许一个评测在跑（避免叠加打满配额）
+    if await er.run_guard():
+        raise HTTPException(
+            status_code=409,
+            detail="已有评测任务正在运行，请等它结束后再试（或轮询 /evals/runs 查看进度）",
+        )
+
+    run_id = er.create_run(case_ids=ids, timeout=timeout)
+    run = er.get_run(run_id)
+    return {"run_id": run_id, "status": run.status if run else "running",
+            "total": run.total if run else 0}
+
+
+@router.get("/run/{run_id}")
+async def evals_run_status(run_id: str) -> dict[str, Any]:
+    """轮询评测进度：progress / done / total / passed / failed / current。"""
+    run = er.get_run(run_id)
+    if run is None:
+        raise HTTPException(status_code=404, detail=f"评测任务不存在: {run_id}")
+    return run.snapshot()
+
+
+@router.get("/runs")
+async def evals_runs(limit: int = Query(default=5, ge=1, le=20)) -> dict[str, Any]:
+    """最近几次评测任务快照（不含 rows）。"""
+    return {"runs": er.latest_runs(limit)}

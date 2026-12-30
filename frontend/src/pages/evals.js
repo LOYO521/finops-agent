@@ -159,6 +159,39 @@ function casesPanel(casesData) {
   );
 }
 
+/** 进度条：宽百分比 + 状态文案。 */
+function progressBar(state) {
+  const pctDone = Math.round((state.progress || 0) * 100);
+  const bar = el(
+    "div",
+    { className: "eval-progress" },
+    el("div", {
+      className: "eval-progress-fill",
+      style: { width: `${pctDone}%` },
+    }),
+  );
+  const statusText =
+    state.status === "done"
+      ? `完成：${state.passed}/${state.total} 通过`
+      : state.status === "failed"
+        ? `失败：${state.error || state.message || "未知错误"}`
+        : `运行中 ${state.done}/${state.total} · ${state.current || ""}`;
+  return el(
+    "div",
+    { style: { display: "grid", gap: "6px" } },
+    bar,
+    el(
+      "div",
+      { className: "toolbar" },
+      el("span", { className: "tag", text: statusText }),
+      el("span", { className: "muted small", text: `${pctDone}%` }),
+      state.current_question
+        ? el("span", { className: "muted small", text: state.current_question })
+        : null,
+    ),
+  );
+}
+
 export async function render(view) {
   let alive = true;
   view.append(loadingState("加载评测数据…"));
@@ -239,6 +272,75 @@ export async function render(view) {
     empty: "暂无评测结果（先在 ECS 跑 eval/run_agent_eval.sh）",
   });
 
+  // ---- 重跑：按钮 + 进度条 + 轮询
+  const runSlot = el("div", {});
+  const runBtn = el("button", { className: "btn small primary", type: "button" }, "重跑评测");
+  let pollTimer = null;
+  let polling = false;
+
+  function stopPoll() {
+    if (pollTimer) {
+      clearTimeout(pollTimer);
+      pollTimer = null;
+    }
+    polling = false;
+  }
+
+  async function poll(runId) {
+    if (!alive) return;
+    try {
+      const state = await api(`/evals/run/${runId}`);
+      runSlot.replaceChildren(progressBar(state));
+      if (state.status === "running") {
+        pollTimer = setTimeout(() => poll(runId), 2000);
+      } else {
+        polling = false;
+        runBtn.disabled = false;
+        runBtn.textContent = "重跑评测";
+        if (state.status === "done") {
+          runSlot.append(
+            el("div", {
+              className: "muted small",
+              text: `结果已落盘（${state.result_file || "-"}），刷新页面查看最新基线`,
+            }),
+          );
+        }
+      }
+    } catch (err) {
+      polling = false;
+      runBtn.disabled = false;
+      runBtn.textContent = "重跑评测";
+      runSlot.replaceChildren(el("div", { className: "state error", text: `轮询失败：${err?.message || err}` }));
+    }
+  }
+
+  async function startRun() {
+    if (polling) return;
+    polling = true;
+    runBtn.disabled = true;
+    runBtn.textContent = "评测运行中…";
+    runSlot.replaceChildren(progressBar({ status: "running", progress: 0, done: 0, total: 0, current: "排队中" }));
+    try {
+      const res = await api("/evals/run", { method: "POST", body: {} });
+      if (res.run_id) {
+        await poll(res.run_id);
+      } else {
+        polling = false;
+        runBtn.disabled = false;
+        runBtn.textContent = "重跑评测";
+      }
+    } catch (err) {
+      polling = false;
+      runBtn.disabled = false;
+      runBtn.textContent = "重跑评测";
+      runSlot.replaceChildren(
+        el("div", { className: "state error", text: `启动失败：${err?.message || err}` }),
+      );
+    }
+  }
+
+  runBtn.addEventListener("click", startRun);
+
   view.append(
     el(
       "div",
@@ -248,6 +350,22 @@ export async function render(view) {
         { actions: el("span", { className: "muted small", text: "GET /api/v1/evals/overview" }) },
         kpis,
         el("div", { className: "muted small", text: overview.note || "" }),
+      ),
+      panel(
+        "重跑评测",
+        {
+          actions: el(
+            "div",
+            { className: "chip-row" },
+            runBtn,
+            el("span", {
+              className: "muted small",
+              text: "POST /api/v1/evals/run · 约 4~5 分钟 · 会真实调用 LLM 消耗额度",
+            }),
+          ),
+        },
+        notice("点击后逐条跑这 18 条用例并判分，跑完自动落盘到 eval/results/。同一时刻只允许一个评测任务。"),
+        runSlot,
       ),
       panel(
         "成功率趋势（基线 → 最新）",
